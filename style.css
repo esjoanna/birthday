@@ -19,10 +19,9 @@
 
 html,
 body {
-  min-width: 100%;
+  width: 100%;
   min-height: 100%;
   margin: 0;
-  padding: 0;
 }
 
 body {
@@ -36,25 +35,15 @@ button {
   font: inherit;
 }
 
-/* =========================
-   背景與主畫面
-========================= */
+/* Main page */
 
 .invitation-page {
   position: relative;
   min-height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(34, 76, 100, 0.45),
-      transparent 32%
-    ),
-    radial-gradient(
-      circle at 90% 90%,
-      rgba(200, 169, 107, 0.12),
-      transparent 34%
-    ),
+    radial-gradient(circle at 14% 20%, rgba(46, 84, 105, 0.36), transparent 33%),
+    radial-gradient(circle at 88% 85%, rgba(200, 169, 107, 0.11), transparent 34%),
     var(--navy);
 }
 
@@ -64,8 +53,8 @@ button {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 20% 30%, #ffffff 0 1px, transparent 1px),
-    radial-gradient(circle at 80% 70%, #ffffff 0 1px, transparent 1px);
+    radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, #fff 0 1px, transparent 1px);
   background-size: 130px 130px, 180px 180px;
   content: '';
   opacity: 0.12;
@@ -73,18 +62,16 @@ button {
 
 .topbar {
   position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  inset: 0 0 auto;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 42px;
+  padding: 22px 40px;
   color: #a9bac4;
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 
@@ -101,9 +88,9 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 100px 20px 60px;
+  padding: 95px 20px 48px;
   text-align: center;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.7s ease;
 }
 
 .content.fade-out {
@@ -111,31 +98,29 @@ button {
 }
 
 .overline {
-  margin-bottom: 32px;
+  margin-bottom: 30px;
   color: var(--gold);
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.45em;
+  letter-spacing: 0.42em;
   text-transform: uppercase;
 }
 
 .overline::after {
   display: block;
-  width: 62px;
+  width: 60px;
   height: 1px;
-  margin: 13px auto 0;
+  margin: 12px auto 0;
   background: var(--gold);
   content: '';
 }
 
-/* =========================
-   信封
-========================= */
+/* Envelope */
 
 .envelope-wrap {
-  width: min(560px, 90vw);
-  perspective: 1200px;
-  transition: transform 0.2s ease-out;
+  width: min(550px, 90vw);
+  perspective: 1100px;
+  transition: transform 0.18s ease-out;
 }
 
 .envelope {
@@ -153,7 +138,7 @@ button {
   border: 1px solid #d9c9aa;
   border-radius: 4px;
   background: #f5eddd;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.4);
 }
 
 .envelope-body::before {
@@ -187,15 +172,10 @@ button {
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  background-image: radial-gradient(
-    #bba982 0.6px,
-    transparent 0.6px
-  );
+  background-image: radial-gradient(#bba982 0.6px, transparent 0.6px);
   background-size: 8px 8px;
   opacity: 0.25;
 }
-
-/* 信封翻蓋 */
 
 .flap {
   position: absolute;
@@ -206,9 +186,7 @@ button {
   height: 57%;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition:
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-    z-index 0s 0.5s;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flap.open {
@@ -235,9 +213,7 @@ button {
   transform: rotateY(180deg);
 }
 
-/* =========================
-   信紙
-========================= */
+/* Magazine letter in envelope */
 
 .letter {
   position: absolute;
@@ -252,19 +228,17 @@ button {
   background: var(--paper);
   box-shadow: 0 15px 38px rgba(0, 0, 0, 0.25);
   opacity: 0;
-  transform: translateY(35px) scale(0.96);
+  transform: translateY(30px) scale(0.96);
   transition:
-    opacity 0.7s ease 0.25s,
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    opacity 0.65s ease 0.2s,
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 .letter.show {
   z-index: 20;
   opacity: 1;
-  transform: translateY(-175px) scale(1);
+  transform: translateY(-170px) scale(1);
 }
-
-/* 信紙內容 */
 
 .magazine-cover {
   position: relative;
@@ -273,10 +247,7 @@ button {
   overflow: hidden;
   border: 1px solid rgba(200, 169, 107, 0.55);
   background-color: #fcf8ec;
-  background-image: radial-gradient(
-    #e0d8c5 0.5px,
-    transparent 0.5px
-  );
+  background-image: radial-gradient(#e0d8c5 0.5px, transparent 0.5px);
   background-size: 6px 6px;
 }
 
@@ -289,7 +260,7 @@ button {
   color: var(--ink);
   font-family: 'DM Sans', sans-serif;
   font-size: clamp(7px, 1.5vw, 10px);
-  letter-spacing: 0.28em;
+  letter-spacing: 0.25em;
   text-align: center;
 }
 
@@ -307,60 +278,44 @@ button {
 
 .letter-block {
   display: inline-flex;
-  width: clamp(18px, 4vw, 29px);
-  height: clamp(20px, 4vw, 31px);
+  width: clamp(17px, 4vw, 28px);
+  height: clamp(19px, 4vw, 30px);
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(15px, 3vw, 23px);
+  font-size: clamp(14px, 3vw, 22px);
   font-weight: 600;
 }
 
-.letter-block:nth-child(1) {
-  transform: rotate(-4deg);
-}
-
-.letter-block:nth-child(2) {
-  transform: rotate(3deg);
-}
-
-.letter-block:nth-child(3) {
-  transform: rotate(-2deg);
-}
-
-.letter-block:nth-child(4) {
-  transform: rotate(4deg);
-}
-
-.letter-block:nth-child(5) {
-  transform: rotate(-3deg);
-}
+.letter-block:nth-child(1) { transform: rotate(-4deg); }
+.letter-block:nth-child(2) { transform: rotate(3deg); }
+.letter-block:nth-child(3) { transform: rotate(-2deg); }
+.letter-block:nth-child(4) { transform: rotate(4deg); }
+.letter-block:nth-child(5) { transform: rotate(-3deg); }
 
 .mag-birthday {
   margin-left: 5px;
   color: var(--ink);
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(20px, 5vw, 38px);
+  font-size: clamp(19px, 5vw, 36px);
   font-style: italic;
   white-space: nowrap;
 }
 
 .mag-big-number {
   position: absolute;
-  top: 18%;
+  top: 17%;
   left: 50%;
   z-index: 1;
   color: var(--blue-gray);
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(130px, 28vw, 250px);
+  font-size: clamp(130px, 28vw, 240px);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   opacity: 0.5;
   transform: translateX(-50%);
 }
-
-/* 照片 */
 
 .mag-photo-container {
   position: absolute;
@@ -369,7 +324,7 @@ button {
   z-index: 6;
   display: flex;
   width: 43%;
-  height: 57%;
+  height: 56%;
   align-items: flex-end;
   justify-content: center;
   transform: translateX(-50%);
@@ -379,7 +334,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  border: 4px solid #ffffff;
+  border: 4px solid #fff;
   border-radius: 3px;
   object-fit: cover;
   object-position: center 30%;
@@ -390,7 +345,7 @@ button {
   position: absolute;
   top: -24px;
   z-index: 8;
-  font-size: clamp(23px, 5vw, 38px);
+  font-size: clamp(22px, 5vw, 36px);
   transform: rotate(8deg);
 }
 
@@ -399,31 +354,28 @@ button {
   bottom: -10px;
   left: 50%;
   z-index: 9;
-  padding: 3px 10px;
-  color: #ffffff;
+  padding: 3px 9px;
+  color: #fff;
   background: var(--blue-gray);
   font-family: 'DM Sans', sans-serif;
   font-size: 8px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   transform: translateX(-50%);
   white-space: nowrap;
 }
-
-/* 裝飾 */
 
 .sticker-balloon {
   position: absolute;
   z-index: 3;
   display: flex;
-  width: 36px;
-  height: 46px;
+  width: 35px;
+  height: 45px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #ffffff;
+  color: #fff;
   font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
-  font-weight: bold;
 }
 
 .balloon-string {
@@ -439,7 +391,7 @@ button {
   position: absolute;
   z-index: 3;
   color: var(--ink);
-  font-size: clamp(20px, 4vw, 32px);
+  font-size: clamp(18px, 4vw, 32px);
 }
 
 .sticker-tag {
@@ -458,8 +410,8 @@ button {
   position: absolute;
   z-index: 4;
   display: flex;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -471,22 +423,22 @@ button {
   font-size: 5px;
   line-height: 1.1;
   text-align: center;
-  transform: rotate(-14deg);
+  transform: rotate(-12deg);
 }
 
 .sticker-badge strong {
-  font-size: 10px;
+  font-size: 9px;
 }
 
 .mag-date-tag {
   position: absolute;
-  top: 21%;
+  top: 20%;
   right: 5%;
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border: 1px dashed #8c9ca6;
   background: #d9e2e7;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -497,13 +449,13 @@ button {
   color: #56697a;
   font-family: 'DM Sans', sans-serif;
   font-size: 6px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
 }
 
 .mag-date-tag strong {
   color: var(--ink);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1;
 }
 
@@ -514,7 +466,7 @@ button {
   z-index: 7;
   color: var(--ink);
   font-family: 'Caveat', cursive;
-  font-size: clamp(13px, 3vw, 23px);
+  font-size: clamp(13px, 3vw, 22px);
   transform: rotate(-6deg);
 }
 
@@ -526,15 +478,13 @@ button {
   width: 100%;
   color: var(--ink);
   font-family: 'Noto Serif TC', serif;
-  font-size: clamp(15px, 3vw, 25px);
+  font-size: clamp(15px, 3vw, 24px);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-align: center;
 }
 
-/* =========================
-   蠟燭
-========================= */
+/* Candle */
 
 .birthday-candle {
   position: absolute;
@@ -547,11 +497,10 @@ button {
   padding: 0;
   background: transparent;
   cursor: pointer;
-  transform: rotate(3deg);
 }
 
 .birthday-candle:hover {
-  transform: rotate(3deg) scale(1.08);
+  transform: scale(1.06);
 }
 
 .candle-body {
@@ -562,13 +511,11 @@ button {
   height: 51px;
   border: 1px solid #9f7d43;
   border-radius: 3px;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      #e8ce92 0 5px,
-      #d9b76e 5px 10px
-    );
-  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.18);
+  background: repeating-linear-gradient(
+    0deg,
+    #e8ce92 0 5px,
+    #d9b76e 5px 10px
+  );
 }
 
 .candle-base {
@@ -590,11 +537,9 @@ button {
   height: 22px;
   border-radius: 70% 35% 65% 35%;
   background: #f6b84b;
-  box-shadow:
-    0 0 8px #f6b84b,
-    0 0 18px rgba(246, 184, 75, 0.8);
+  box-shadow: 0 0 8px #f6b84b, 0 0 18px rgba(246, 184, 75, 0.8);
   transform: rotate(45deg);
-  animation: flame-flicker 0.7s ease-in-out infinite alternate;
+  animation: candle-flicker 0.7s ease-in-out infinite alternate;
 }
 
 .candle-flame::after {
@@ -611,27 +556,24 @@ button {
 .birthday-candle.off .candle-flame {
   opacity: 0;
   animation: none;
-  transform: translateY(8px) scale(0.2);
 }
 
 .candle-message {
   position: absolute;
-  right: 12%;
+  right: 11%;
   bottom: 5%;
   z-index: 20;
   color: #75613e;
   font-family: 'DM Sans', sans-serif;
   font-size: 7px;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
 }
 
 .candle-message.off {
   color: var(--red-dark);
 }
 
-/* =========================
-   封蠟
-========================= */
+/* Wax seal */
 
 .seal {
   position: absolute;
@@ -651,17 +593,11 @@ button {
     inset 0 2px 5px rgba(255, 255, 255, 0.25);
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition:
-    opacity 0.5s ease,
-    transform 0.3s ease;
+  transition: opacity 0.5s ease, transform 0.3s ease;
 }
 
 .seal:hover {
-  transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
-}
-
-.seal:active {
-  transform: translate(-50%, -50%) scale(0.95);
+  transform: translate(-50%, -50%) scale(1.07) rotate(-3deg);
 }
 
 .seal.hide {
@@ -692,7 +628,7 @@ button {
   color: #fff0d8;
   font-family: 'Cormorant Garamond', serif;
   font-size: 8px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 .envelope-caption {
@@ -704,23 +640,21 @@ button {
   color: #817358;
   font-family: 'DM Sans', sans-serif;
   font-size: 7px;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.3em;
   text-align: center;
   text-transform: uppercase;
 }
 
-/* =========================
-   下方標題與按鈕
-========================= */
+/* Headline and button */
 
 .title {
-  margin-top: 55px;
+  margin-top: 52px;
 }
 
 .title h1 {
   margin: 0;
-  color: #fffaf0;
-  font-size: clamp(24px, 4vw, 40px);
+  color: var(--paper);
+  font-size: clamp(23px, 4vw, 39px);
   font-weight: 500;
   line-height: 1.65;
 }
@@ -730,92 +664,100 @@ button {
   color: #a9bac4;
   font-family: 'DM Sans', sans-serif;
   font-size: 9px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
 }
 
 .open-button {
   margin-top: 27px;
   border: 1px solid var(--gold);
-  padding: 14px 31px;
+  padding: 13px 30px;
   color: var(--ink);
   background: var(--gold);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .open-button:hover {
   background: #dfc58c;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .open-button:disabled {
   cursor: wait;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .hint {
-  margin-top: 16px;
+  margin-top: 15px;
   color: rgba(169, 186, 196, 0.75);
   font-family: 'DM Sans', sans-serif;
   font-size: 8px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
-/* =========================
-   放大後的獨立閱讀模式
-========================= */
+/* Open letter backdrop */
 
-/* 獨立閱讀模式的背景遮罩 */
 body.letter-open::before {
   position: fixed;
   inset: 0;
-  z-index: 9998;
-  background: rgba(5, 15, 24, 0.9);
+  z-index: 9000;
+  display: block;
+  pointer-events: auto;
+  background: rgba(5, 15, 24, 0.88);
   content: '';
 }
 
-/* 放大的信紙固定在遮罩上方 */
+/* Open letter: JS moves .letter directly under body */
+
 body > .letter.focus {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 9999;
-  width: min(760px, 90vw);
-  height: min(850px, 84vh);
-  overflow: visible;
-  border: 9px solid #f5eddd;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  z-index: 9001 !important;
+  display: block !important;
+  width: min(760px, 90vw) !important;
+  height: min(850px, 84vh) !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 9px solid #f5eddd !important;
+  background: var(--paper) !important;
   box-shadow:
     0 35px 100px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(200, 169, 107, 0.6);
-  opacity: 1;
-  transform: translate(-50%, -50%);
-  animation: focus-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 0 0 1px rgba(200, 169, 107, 0.65) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, -50%) !important;
+  transition: none !important;
+  animation: reading-letter-in 0.7s ease both !important;
 }
 
 body > .letter.focus .magazine-cover {
+  width: 100% !important;
+  height: 100% !important;
   border: 1px solid rgba(200, 169, 107, 0.75);
 }
 
 body > .letter.focus .letter-close {
-  z-index: 10000;
-  opacity: 1;
-  pointer-events: auto;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: -48px !important;
+  z-index: 9002 !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
-.letter.focus .magazine-cover {
-  border: 1px solid rgba(200, 169, 107, 0.75);
-}
+/* Close button */
 
 .letter-close {
   position: absolute;
   right: 0;
   bottom: -48px;
-  z-index: 120;
+  z-index: 20;
   border: 1px solid var(--gold);
   padding: 8px 15px;
   color: var(--cream);
@@ -826,14 +768,6 @@ body > .letter.focus .letter-close {
   letter-spacing: 0.08em;
   opacity: 0;
   pointer-events: none;
-  transition:
-    color 0.3s ease,
-    background 0.3s ease;
-}
-
-.letter.focus .letter-close {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .letter-close:hover {
@@ -841,13 +775,14 @@ body > .letter.focus .letter-close {
   background: var(--gold);
 }
 
-/* 第二章預留 */
+/* Reserved second chapter */
 
 .chapter-two {
   display: flex;
   min-height: 100vh;
   align-items: center;
   justify-content: center;
+  padding: 24px;
   color: var(--cream);
   background: var(--navy);
   text-align: center;
@@ -856,7 +791,7 @@ body > .letter.focus .letter-close {
 .chapter-two h1 {
   margin: 0;
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(40px, 8vw, 76px);
+  font-size: clamp(38px, 8vw, 76px);
   font-weight: 400;
 }
 
@@ -866,11 +801,9 @@ body > .letter.focus .letter-close {
   letter-spacing: 0.14em;
 }
 
-/* =========================
-   動畫
-========================= */
+/* Animations */
 
-@keyframes flame-flicker {
+@keyframes candle-flicker {
   from {
     opacity: 0.8;
     transform: rotate(42deg) scale(0.94);
@@ -882,10 +815,10 @@ body > .letter.focus .letter-close {
   }
 }
 
-@keyframes focus-in {
+@keyframes reading-letter-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -46%) scale(0.88);
+    transform: translate(-50%, -46%) scale(0.9);
   }
 
   to {
@@ -894,28 +827,25 @@ body > .letter.focus .letter-close {
   }
 }
 
-/* =========================
-   手機版
-========================= */
+/* Mobile */
 
 @media (max-width: 600px) {
-  body > .letter.focus {
-    width: 92vw;
-    height: 70vh;
-    border-width: 6px;
+  .topbar {
+    padding: 18px 15px;
+    font-size: 8px;
+    letter-spacing: 0.15em;
   }
-}
 
   .topbar div:last-child {
     display: none;
   }
 
   .content {
-    padding: 88px 14px 40px;
+    padding: 85px 14px 38px;
   }
 
   .overline {
-    margin-bottom: 27px;
+    margin-bottom: 26px;
     font-size: 8px;
     letter-spacing: 0.34em;
   }
@@ -928,19 +858,19 @@ body > .letter.focus .letter-close {
     transform: translateY(-120px) scale(1);
   }
 
-  .letter.focus {
-    width: 92vw;
-    height: 70vh;
-    border-width: 6px;
+  body > .letter.focus {
+    width: 92vw !important;
+    height: 70vh !important;
+    border-width: 6px !important;
   }
 
-  .letter.focus .mag-big-number {
-    top: 19%;
+  body > .letter.focus .mag-big-number {
+    top: 18%;
     font-size: 145px;
   }
 
-  .letter.focus .mag-photo-container {
-    bottom: 15%;
+  body > .letter.focus .mag-photo-container {
+    bottom: 14%;
     width: 44%;
     height: 54%;
   }
@@ -954,17 +884,17 @@ body > .letter.focus .letter-close {
   .birthday-candle {
     right: 11%;
     bottom: 10%;
-    transform: scale(0.8) rotate(3deg);
+    transform: scale(0.82);
   }
 
   .candle-message {
-    right: 7%;
-    bottom: 5%;
+    right: 6%;
+    bottom: 4%;
     font-size: 6px;
   }
 
   .title {
-    margin-top: 43px;
+    margin-top: 42px;
   }
 
   .title h1 {
@@ -973,18 +903,16 @@ body > .letter.focus .letter-close {
 
   .subtitle {
     font-size: 7px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.17em;
   }
 
   .open-button {
-    padding: 12px 24px;
+    padding: 12px 23px;
     font-size: 17px;
   }
 
-  .letter-close {
-    right: 0;
-    bottom: -43px;
-    font-size: 10px;
+  body > .letter.focus .letter-close {
+    bottom: -43px !important;
   }
 }
 
