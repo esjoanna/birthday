@@ -58,12 +58,14 @@ document.addEventListener("DOMContentLoaded", () => {
       等信紙滑出後，
       進入獨立閱讀模式。
     */
-    setTimeout(() => {
-      isLetterFocused = true;
-      invitationPage.classList.add("letter-mode");
-      letter.classList.add("focus");
-    }, 1450);
-  }
+      setTimeout(() => {
+        isLetterFocused = true;
+      
+        document.body.appendChild(letter);
+        document.body.classList.add("letter-open");
+        letter.classList.add("focus");
+      }, 1450);
+
 
   sealBtn.addEventListener("click", startOpening);
   openBtn.addEventListener("click", startOpening);
@@ -74,11 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     isLetterFocused = false;
 
-    letter.classList.remove("focus");
-    invitationPage.classList.remove("letter-mode");
-    
-    // 關閉閱讀時，把信紙放回信封裡
-    document.querySelector(".envelope").appendChild(letter);
+        letter.classList.remove("focus");
+      document.body.classList.remove("letter-open");
+      
+      document.querySelector(".envelope").appendChild(letter);
+
       
       setTimeout(() => {
         isLetterFocused = true;
