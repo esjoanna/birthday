@@ -670,3 +670,287 @@ button {
     font-size: 17px;
   }
 }
+/* =========================
+   開信後的獨立閱讀模式
+========================= */
+
+.invitation-page.letter-mode::after {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(42, 76, 95, 0.3), transparent 45%),
+    rgba(5, 15, 24, 0.94);
+  content: '';
+  animation: background-fade-in 0.8s ease both;
+}
+
+.letter.focus {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: min(720px, 92vw);
+  height: min(820px, 88vh);
+  overflow: visible;
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(200, 169, 107, 0.4);
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: letter-focus-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.letter.focus .magazine-cover {
+  border: 8px solid #f5eddd;
+  box-shadow: inset 0 0 0 1px rgba(200, 169, 107, 0.6);
+}
+
+.letter-close {
+  position: absolute;
+  right: -3px;
+  bottom: -46px;
+  z-index: 120;
+  border: 1px solid rgba(200, 169, 107, 0.75);
+  padding: 7px 15px;
+  color: #f7f0e2;
+  background: rgba(11, 28, 42, 0.85);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    opacity 0.4s ease;
+}
+
+.letter.focus .letter-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-close:hover {
+  color: #172b3a;
+  background: #c8a96b;
+}
+
+/* =========================
+   可互動生日蠟燭
+========================= */
+
+.birthday-candle {
+  position: absolute;
+  right: 18%;
+  bottom: 9%;
+  z-index: 8;
+  width: 42px;
+  height: 95px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: rotate(3deg);
+  transition: transform 0.3s ease;
+}
+
+.birthday-candle:hover {
+  transform: rotate(3deg) scale(1.08);
+}
+
+.birthday-candle:active {
+  transform: rotate(3deg) scale(0.94);
+}
+
+.candle-body {
+  position: absolute;
+  bottom: 10px;
+  left: 11px;
+  width: 20px;
+  height: 58px;
+  border: 1px solid #9f7d43;
+  border-radius: 3px 3px 5px 5px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.15) 0 5px,
+      transparent 5px 10px
+    ),
+    #d9b76e;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.candle-body::before {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 3px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.38);
+  content: '';
+}
+
+.candle-base {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  width: 32px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c8a96b;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.candle-flame {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 3;
+  width: 13px;
+  height: 24px;
+  border-radius: 70% 35% 65% 35%;
+  background: #f6b84b;
+  box-shadow:
+    0 0 8px #f6b84b,
+    0 0 18px rgba(246, 184, 75, 0.8);
+  transform: rotate(45deg);
+  animation: flame-flicker 0.75s ease-in-out infinite alternate;
+}
+
+.candle-flame::after {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  width: 5px;
+  height: 11px;
+  border-radius: 70% 35% 65% 35%;
+  background: #fff4bd;
+  content: '';
+}
+
+.candle-message {
+  position: absolute;
+  right: 12%;
+  bottom: 5%;
+  z-index: 8;
+  color: #7d6742;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  opacity: 0.8;
+  transition: opacity 0.4s ease;
+}
+
+.birthday-candle.off .candle-flame {
+  opacity: 0;
+  animation: none;
+  transform: translateY(10px) scale(0.2);
+}
+
+.birthday-candle.off::after {
+  position: absolute;
+  top: -5px;
+  left: 17px;
+  width: 8px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(100, 113, 117, 0.5);
+  content: '';
+  animation: smoke-rise 1.5s ease-out both;
+}
+
+.candle-message.off {
+  color: #9c8051;
+  opacity: 1;
+}
+
+@keyframes flame-flicker {
+  from {
+    opacity: 0.78;
+    transform: rotate(43deg) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(48deg) scale(1.06);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0.75;
+    transform: translateY(0) scale(0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.5);
+  }
+}
+
+@keyframes letter-focus-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.88) rotate(1deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+
+@keyframes background-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .letter.focus {
+    width: 90vw;
+    height: 76vh;
+  }
+
+  .letter.focus .mag-title {
+    top: 9%;
+  }
+
+  .letter.focus .mag-big-number {
+    top: 18%;
+    font-size: 125px;
+  }
+
+  .letter.focus .mag-photo-container {
+    bottom: 15%;
+    width: 58%;
+    height: 48%;
+  }
+
+  .birthday-candle {
+    right: 12%;
+    bottom: 10%;
+    transform: scale(0.82) rotate(3deg);
+  }
+
+  .candle-message {
+    right: 7%;
+    bottom: 5%;
+    font-size: 6px;
+  }
+
+  .letter-close {
+    right: 0;
+    bottom: -42px;
+  }
+}
+
