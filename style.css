@@ -770,27 +770,21 @@ button {
    放大後的獨立閱讀模式
 ========================= */
 
-.invitation-page.letter-mode::after {
+/* 獨立閱讀模式的背景遮罩 */
+body.letter-open::before {
   position: fixed;
   inset: 0;
-  z-index: 50;
-  pointer-events: auto;
+  z-index: 9998;
   background: rgba(5, 15, 24, 0.9);
   content: '';
 }
 
-/*
-  注意：
-  script.js 開啟後會把 .letter 移到 body，
-  因此這裡使用 fixed + z-index 100，
-  信紙會浮在遮罩上方。
-*/
-
-.letter.focus {
+/* 放大的信紙固定在遮罩上方 */
+body > .letter.focus {
   position: fixed;
   top: 50%;
   left: 50%;
-  z-index: 100;
+  z-index: 9999;
   width: min(760px, 90vw);
   height: min(850px, 84vh);
   overflow: visible;
@@ -801,6 +795,16 @@ button {
   opacity: 1;
   transform: translate(-50%, -50%);
   animation: focus-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body > .letter.focus .magazine-cover {
+  border: 1px solid rgba(200, 169, 107, 0.75);
+}
+
+body > .letter.focus .letter-close {
+  z-index: 10000;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .letter.focus .magazine-cover {
@@ -895,11 +899,12 @@ button {
 ========================= */
 
 @media (max-width: 600px) {
-  .topbar {
-    padding: 19px 16px;
-    font-size: 8px;
-    letter-spacing: 0.16em;
+  body > .letter.focus {
+    width: 92vw;
+    height: 70vh;
+    border-width: 6px;
   }
+}
 
   .topbar div:last-child {
     display: none;
