@@ -5,7 +5,6 @@
   --cream: #f7f0e2;
   --paper: #fffaf0;
   --gold: #c8a96b;
-  --gold-light: #e6d29d;
   --red: #b84743;
   --red-dark: #8e302f;
   --ink: #172b3a;
@@ -48,7 +47,7 @@ button {
   z-index: 0;
   content: '';
   pointer-events: none;
-  opacity: 0.1;
+  opacity: 0.12;
   background-image:
     radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1px),
     radial-gradient(circle at 80% 70%, #fff 0 1px, transparent 1px);
@@ -61,7 +60,7 @@ button {
   z-index: 10;
   display: flex;
   justify-content: space-between;
-  padding: 25px 42px;
+  padding: 22px 40px;
   color: #a9bac4;
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
@@ -70,7 +69,7 @@ button {
 }
 
 .topbar strong {
-  color: var(--gold-light);
+  color: #e6d29d;
   font-weight: 500;
 }
 
@@ -82,38 +81,37 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 100px 20px 60px;
+  padding: 90px 20px 45px;
   text-align: center;
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition: opacity 0.8s ease;
 }
 
 .content.fade-out {
   opacity: 0;
-  transform: scale(1.04);
 }
 
 .overline {
-  margin-bottom: 34px;
+  margin-bottom: 28px;
   color: var(--gold);
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.45em;
+  letter-spacing: 0.4em;
   text-transform: uppercase;
 }
 
 .overline::after {
   display: block;
-  width: 64px;
+  width: 60px;
   height: 1px;
-  margin: 14px auto 0;
+  margin: 12px auto 0;
   background: var(--gold);
   content: '';
 }
 
 .envelope-wrap {
-  width: min(570px, 92vw);
+  width: min(550px, 88vw);
   perspective: 1200px;
-  transition: transform 0.15s ease-out, opacity 0.8s ease;
+  transition: transform 0.18s ease-out;
 }
 
 .envelope {
@@ -131,7 +129,7 @@ button {
   border: 1px solid #d9c9aa;
   border-radius: 3px;
   background: #f5eddd;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
 }
 
 .envelope-body::before {
@@ -165,7 +163,7 @@ button {
   z-index: 6;
   inset: 0;
   pointer-events: none;
-  opacity: 0.27;
+  opacity: 0.25;
   background-image: radial-gradient(#bba982 0.6px, transparent 0.6px);
   background-size: 8px 8px;
 }
@@ -179,7 +177,7 @@ button {
   height: 57%;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.45s;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flap.open {
@@ -206,7 +204,7 @@ button {
   transform: rotateY(180deg);
 }
 
-/* 雜誌封面信紙 */
+/* 信紙初始狀態 */
 .letter {
   position: absolute;
   top: 6%;
@@ -220,15 +218,16 @@ button {
   background: var(--paper);
   box-shadow: 0 15px 38px rgba(0, 0, 0, 0.25);
   opacity: 0;
-  transform: translateY(35px) scale(0.96);
+  transform: translateY(30px) scale(0.96);
   transition:
-    opacity 0.7s ease 0.25s,
-    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    opacity 0.7s ease 0.2s,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 .letter.show {
+  z-index: 20;
   opacity: 1;
-  transform: translateY(-190px) scale(1);
+  transform: translateY(-175px) scale(1);
 }
 
 .magazine-cover {
@@ -244,33 +243,37 @@ button {
 .mag-top-text {
   position: absolute;
   top: 4%;
+  left: 0;
+  z-index: 2;
   width: 100%;
   color: var(--ink);
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.3em;
+  font-size: clamp(6px, 1.5vw, 9px);
+  letter-spacing: 0.25em;
 }
 
 .mag-title {
   position: absolute;
-  top: 8%;
-  z-index: 2;
+  top: 9%;
+  left: 0;
+  z-index: 3;
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
 }
 
 .letter-block {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
+  width: clamp(17px, 4vw, 27px);
+  height: clamp(19px, 4vw, 29px);
   align-items: center;
   justify-content: center;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
+  font-size: clamp(14px, 3vw, 21px);
   font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
 }
 
 .letter-block:nth-child(1) { transform: rotate(-4deg); }
@@ -283,23 +286,23 @@ button {
   margin-left: 5px;
   color: var(--ink);
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(20px, 4vw, 30px);
+  font-size: clamp(18px, 5vw, 34px);
   font-style: italic;
+  white-space: nowrap;
 }
 
 .mag-big-number {
   position: absolute;
-  top: 15%;
+  top: 18%;
   left: 50%;
   z-index: 0;
   color: #7895a7;
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(120px, 25vw, 180px);
+  font-size: clamp(130px, 28vw, 230px);
   font-weight: 600;
-  line-height: 1;
+  line-height: 0.9;
   opacity: 0.48;
   transform: translateX(-50%);
-  white-space: nowrap;
 }
 
 .mag-photo-container {
@@ -308,8 +311,8 @@ button {
   left: 50%;
   z-index: 2;
   display: flex;
-  width: 55%;
-  height: 55%;
+  width: 42%;
+  height: 58%;
   align-items: flex-end;
   justify-content: center;
   transform: translateX(-50%);
@@ -318,30 +321,30 @@ button {
 .mag-photo {
   width: 100%;
   height: 100%;
-  border: 3px solid white;
-  border-radius: 8px;
+  border: 4px solid white;
+  border-radius: 3px;
   object-fit: cover;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  object-position: center 30%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .party-hat {
   position: absolute;
-  top: -20px;
-  z-index: 3;
-  font-size: 30px;
-  transform: rotate(10deg);
+  top: -24px;
+  z-index: 4;
+  font-size: clamp(20px, 5vw, 34px);
 }
 
 .mag-photo-tag {
   position: absolute;
   bottom: -10px;
   left: 50%;
-  z-index: 3;
-  padding: 2px 10px;
-  border-radius: 3px;
+  z-index: 5;
+  padding: 3px 9px;
   color: white;
   background: #7895a7;
-  font-size: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
   letter-spacing: 0.1em;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -349,81 +352,78 @@ button {
 
 .sticker-balloon {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   display: flex;
-  width: 35px;
-  height: 45px;
+  width: 34px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   color: white;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 15px;
 }
 
 .balloon-string {
   position: absolute;
-  bottom: -25px;
+  bottom: -24px;
   left: 50%;
   width: 1px;
-  height: 25px;
-  background: rgba(0, 0, 0, 0.3);
+  height: 24px;
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .sticker-star {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   color: var(--ink);
-  font-size: 25px;
-  transform: rotate(15deg);
+  font-size: clamp(18px, 4vw, 30px);
 }
 
 .sticker-tag {
   position: absolute;
-  z-index: 1;
-  padding: 3px 6px;
+  z-index: 3;
+  padding: 4px 6px;
   color: var(--ink);
   background: #e8dcc7;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
-  transform: rotate(-10deg);
+  font-size: 6px;
+  transform: rotate(-9deg);
 }
 
 .sticker-badge {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   display: flex;
-  width: 45px;
-  height: 45px;
+  width: 43px;
+  height: 43px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--gold);
   border-radius: 50%;
   color: var(--ink);
-  background: #e8dcc7;
+  background: #f2e8d2;
   font-family: 'DM Sans', sans-serif;
   font-size: 5px;
+  line-height: 1.1;
   text-align: center;
-  transform: rotate(-15deg);
+  transform: rotate(-12deg);
 }
 
 .sticker-badge strong {
-  margin: 1px 0;
   font-size: 9px;
 }
 
 .mag-date-tag {
   position: absolute;
-  top: 15%;
+  top: 21%;
   right: 5%;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 5px 12px;
+  padding: 5px 10px;
   border: 1px dashed #8c9ca6;
   background: #d9e2e7;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -434,37 +434,117 @@ button {
   color: #56697a;
   font-family: 'DM Sans', sans-serif;
   font-size: 6px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
 }
 
 .mag-date-tag strong {
   color: var(--ink);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  line-height: 1;
+  font-size: 23px;
 }
 
 .mag-handwritten {
   position: absolute;
-  right: 6%;
-  bottom: 24%;
-  z-index: 3;
+  right: 5%;
+  bottom: 28%;
+  z-index: 4;
   color: var(--ink);
   font-family: 'Caveat', cursive;
-  font-size: 20px;
-  transform: rotate(-5deg);
+  font-size: clamp(12px, 3vw, 21px);
+  transform: rotate(-6deg);
 }
 
 .mag-bottom-text {
   position: absolute;
-  bottom: 5%;
-  z-index: 4;
+  bottom: 4%;
+  left: 0;
+  z-index: 6;
   width: 100%;
   color: var(--ink);
   font-family: 'Noto Serif TC', serif;
-  font-size: clamp(15px, 3vw, 22px);
+  font-size: clamp(14px, 3vw, 23px);
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
+}
+
+/* 蠟燭 */
+.birthday-candle {
+  position: absolute;
+  right: 17%;
+  bottom: 9%;
+  z-index: 8;
+  width: 38px;
+  height: 75px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.candle-body {
+  position: absolute;
+  bottom: 7px;
+  left: 11px;
+  width: 17px;
+  height: 48px;
+  border: 1px solid #9f7d43;
+  border-radius: 3px;
+  background: repeating-linear-gradient(0deg, #e8ce92 0 5px, #d9b76e 5px 10px);
+}
+
+.candle-base {
+  position: absolute;
+  bottom: 2px;
+  left: 5px;
+  width: 29px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.candle-flame {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  z-index: 2;
+  width: 12px;
+  height: 20px;
+  border-radius: 70% 35% 65% 35%;
+  background: #f6b84b;
+  box-shadow: 0 0 8px #f6b84b, 0 0 16px rgba(246, 184, 75, 0.75);
+  transform: rotate(45deg);
+  animation: flicker 0.7s ease-in-out infinite alternate;
+}
+
+.candle-flame::after {
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 4px;
+  height: 9px;
+  border-radius: 70%;
+  background: #fff4bd;
+  content: '';
+}
+
+.birthday-candle.off .candle-flame {
+  opacity: 0;
+  animation: none;
+}
+
+.candle-message {
+  position: absolute;
+  right: 12%;
+  bottom: 5%;
+  z-index: 8;
+  color: #75613e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 6px;
+  letter-spacing: 0.12em;
+}
+
+.candle-message.off {
+  color: #8e302f;
 }
 
 /* 封蠟 */
@@ -474,98 +554,90 @@ button {
   left: 50%;
   z-index: 30;
   display: flex;
-  width: 100px;
-  height: 100px;
+  width: 92px;
+  height: 92px;
   align-items: center;
   justify-content: center;
   border: 5px solid var(--red-dark);
   border-radius: 50%;
   background: var(--red);
-  box-shadow:
-    0 8px 15px rgba(66, 23, 20, 0.35),
-    inset 0 2px 5px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 15px rgba(66, 23, 20, 0.35);
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: transform 0.35s ease, opacity 0.55s ease;
+  transition: opacity 0.5s ease, transform 0.3s ease;
 }
 
 .seal:hover {
-  transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 .seal.hide {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -60%) scale(0.7);
 }
 
 .seal::before {
   position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(230, 154, 135, 0.7);
+  inset: 6px;
+  border: 1px solid rgba(255, 220, 190, 0.7);
   border-radius: 50%;
   content: '';
 }
 
 .seal img {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  opacity: 0.92;
-  filter: grayscale(0.7) sepia(0.2);
 }
 
 .seal-label {
   position: absolute;
-  bottom: 13px;
-  color: #ffe5c7;
+  bottom: 10px;
+  color: #fff0d8;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 8px;
+  letter-spacing: 0.16em;
 }
 
 .envelope-caption {
   position: absolute;
   right: 0;
-  bottom: 18px;
+  bottom: 14px;
   left: 0;
   z-index: 20;
   color: #817358;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
+  font-size: 7px;
+  letter-spacing: 0.3em;
 }
 
 .title {
-  margin-top: 62px;
-  animation: rise-in 1s ease 0.45s both;
+  margin-top: 54px;
 }
 
 .title h1 {
   margin: 0;
   color: #fffaf0;
-  font-size: clamp(24px, 4vw, 39px);
+  font-size: clamp(23px, 4vw, 38px);
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .subtitle {
-  margin-top: 14px;
+  margin-top: 12px;
   color: #a9bac4;
   font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.32em;
+  font-size: 9px;
+  letter-spacing: 0.25em;
 }
 
 .open-button {
-  margin-top: 32px;
+  margin-top: 26px;
   border: 1px solid var(--gold);
-  padding: 14px 32px;
+  padding: 13px 29px;
   color: var(--ink);
   background: var(--gold);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
@@ -573,116 +645,30 @@ button {
 }
 
 .open-button:hover {
-  background: #d9bd83;
-  transform: translateY(-3px);
+  background: #dfc58c;
+  transform: translateY(-2px);
 }
 
 .open-button:disabled {
+  opacity: 0.7;
   cursor: wait;
-  opacity: 0.65;
 }
 
 .hint {
-  margin-top: 18px;
-  color: rgba(169, 186, 196, 0.7);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.18em;
-}
-
-.chapter-two {
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  color: var(--cream);
-  background: var(--navy);
-  text-align: center;
-}
-
-.chapter-two h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 8vw, 72px);
-  font-weight: 400;
-}
-
-.chapter-two p {
+  margin-top: 15px;
   color: #a9bac4;
   font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.12em;
+  font-size: 8px;
+  letter-spacing: 0.15em;
 }
 
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 600px) {
-  .topbar {
-    padding: 20px 16px;
-    font-size: 8px;
-    letter-spacing: 0.18em;
-  }
-
-  .topbar div:last-child {
-    display: none;
-  }
-
-  .content {
-    padding-top: 90px;
-  }
-
-  .letter.show {
-    transform: translateY(-120px) scale(1);
-  }
-
-  .seal {
-    width: 82px;
-    height: 82px;
-  }
-
-  .seal img {
-    width: 43px;
-    height: 43px;
-  }
-
-  .seal-label {
-    bottom: 10px;
-    font-size: 7px;
-  }
-
-  .title {
-    margin-top: 45px;
-  }
-
-  .title h1 {
-    font-size: 23px;
-  }
-
-  .subtitle {
-    font-size: 8px;
-    letter-spacing: 0.22em;
-  }
-
-  .open-button {
-    padding: 13px 25px;
-    font-size: 17px;
-  }
-}
-/* =========================
-   開信後的獨立閱讀模式
-========================= */
-
+/* 開信後獨立閱讀 */
 .invitation-page.letter-mode::after {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(42, 76, 95, 0.3), transparent 45%),
-    rgba(5, 15, 24, 0.94);
+  z-index: 50;
+  background: rgba(5, 15, 24, 0.92);
   content: '';
-  animation: background-fade-in 0.8s ease both;
 }
 
 .letter.focus {
@@ -690,44 +676,33 @@ button {
   top: 50%;
   left: 50%;
   z-index: 100;
-  width: min(720px, 92vw);
-  height: min(820px, 88vh);
+  width: min(760px, 90vw);
+  height: min(850px, 84vh);
   overflow: visible;
-  box-shadow:
-    0 35px 100px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(200, 169, 107, 0.4);
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  transition:
-    opacity 0.8s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: letter-focus-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform: translate(-50%, -50%);
+  animation: focus-in 0.7s ease both;
 }
 
 .letter.focus .magazine-cover {
-  border: 8px solid #f5eddd;
-  box-shadow: inset 0 0 0 1px rgba(200, 169, 107, 0.6);
+  border: 9px solid #f5eddd;
+  box-shadow: inset 0 0 0 1px rgba(200, 169, 107, 0.7);
 }
 
 .letter-close {
   position: absolute;
-  right: -3px;
+  right: 0;
   bottom: -46px;
   z-index: 120;
-  border: 1px solid rgba(200, 169, 107, 0.75);
-  padding: 7px 15px;
-  color: #f7f0e2;
-  background: rgba(11, 28, 42, 0.85);
+  border: 1px solid var(--gold);
+  padding: 8px 14px;
+  color: var(--cream);
+  background: var(--navy);
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
   font-size: 11px;
-  letter-spacing: 0.08em;
   opacity: 0;
   pointer-events: none;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    opacity 0.4s ease;
 }
 
 .letter.focus .letter-close {
@@ -735,222 +710,89 @@ button {
   pointer-events: auto;
 }
 
-.letter-close:hover {
-  color: #172b3a;
-  background: #c8a96b;
+@keyframes flicker {
+  from { transform: rotate(42deg) scale(0.94); }
+  to { transform: rotate(48deg) scale(1.05); }
 }
 
-/* =========================
-   可互動生日蠟燭
-========================= */
-
-.birthday-candle {
-  position: absolute;
-  right: 18%;
-  bottom: 9%;
-  z-index: 8;
-  width: 42px;
-  height: 95px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  transform: rotate(3deg);
-  transition: transform 0.3s ease;
-}
-
-.birthday-candle:hover {
-  transform: rotate(3deg) scale(1.08);
-}
-
-.birthday-candle:active {
-  transform: rotate(3deg) scale(0.94);
-}
-
-.candle-body {
-  position: absolute;
-  bottom: 10px;
-  left: 11px;
-  width: 20px;
-  height: 58px;
-  border: 1px solid #9f7d43;
-  border-radius: 3px 3px 5px 5px;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.15) 0 5px,
-      transparent 5px 10px
-    ),
-    #d9b76e;
-  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.2);
-}
-
-.candle-body::before {
-  position: absolute;
-  top: 0;
-  left: 5px;
-  width: 3px;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.38);
-  content: '';
-}
-
-.candle-base {
-  position: absolute;
-  bottom: 4px;
-  left: 5px;
-  width: 32px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c8a96b;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
-}
-
-.candle-flame {
-  position: absolute;
-  top: 0;
-  left: 16px;
-  z-index: 3;
-  width: 13px;
-  height: 24px;
-  border-radius: 70% 35% 65% 35%;
-  background: #f6b84b;
-  box-shadow:
-    0 0 8px #f6b84b,
-    0 0 18px rgba(246, 184, 75, 0.8);
-  transform: rotate(45deg);
-  animation: flame-flicker 0.75s ease-in-out infinite alternate;
-}
-
-.candle-flame::after {
-  position: absolute;
-  top: 6px;
-  left: 4px;
-  width: 5px;
-  height: 11px;
-  border-radius: 70% 35% 65% 35%;
-  background: #fff4bd;
-  content: '';
-}
-
-.candle-message {
-  position: absolute;
-  right: 12%;
-  bottom: 5%;
-  z-index: 8;
-  color: #7d6742;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
-  letter-spacing: 0.15em;
-  opacity: 0.8;
-  transition: opacity 0.4s ease;
-}
-
-.birthday-candle.off .candle-flame {
-  opacity: 0;
-  animation: none;
-  transform: translateY(10px) scale(0.2);
-}
-
-.birthday-candle.off::after {
-  position: absolute;
-  top: -5px;
-  left: 17px;
-  width: 8px;
-  height: 13px;
-  border-radius: 50%;
-  background: rgba(100, 113, 117, 0.5);
-  content: '';
-  animation: smoke-rise 1.5s ease-out both;
-}
-
-.candle-message.off {
-  color: #9c8051;
-  opacity: 1;
-}
-
-@keyframes flame-flicker {
-  from {
-    opacity: 0.78;
-    transform: rotate(43deg) scale(0.94);
-  }
-
-  to {
-    opacity: 1;
-    transform: rotate(48deg) scale(1.06);
-  }
-}
-
-@keyframes smoke-rise {
-  0% {
-    opacity: 0.75;
-    transform: translateY(0) scale(0.8);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-28px) scale(1.5);
-  }
-}
-
-@keyframes letter-focus-in {
+@keyframes focus-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -46%) scale(0.88) rotate(1deg);
+    transform: translate(-50%, -46%) scale(0.9);
   }
-
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0);
-  }
-}
-
-@keyframes background-fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
 @media (max-width: 600px) {
-  .letter.focus {
-    width: 90vw;
-    height: 76vh;
+  .topbar {
+    padding: 18px 15px;
+    font-size: 8px;
+    letter-spacing: 0.15em;
   }
 
-  .letter.focus .mag-title {
-    top: 9%;
+  .topbar div:last-child {
+    display: none;
+  }
+
+  .content {
+    padding: 85px 14px 35px;
+  }
+
+  .envelope-wrap {
+    width: min(490px, 94vw);
+  }
+
+  .letter.show {
+    transform: translateY(-120px) scale(1);
+  }
+
+  .letter.focus {
+    width: 92vw;
+    height: 68vh;
   }
 
   .letter.focus .mag-big-number {
-    top: 18%;
-    font-size: 125px;
+    top: 19%;
   }
 
   .letter.focus .mag-photo-container {
-    bottom: 15%;
-    width: 58%;
-    height: 48%;
+    width: 43%;
+    height: 55%;
   }
 
   .birthday-candle {
     right: 12%;
     bottom: 10%;
-    transform: scale(0.82) rotate(3deg);
+    transform: scale(0.8);
   }
 
-  .candle-message {
-    right: 7%;
-    bottom: 5%;
-    font-size: 6px;
+  .title {
+    margin-top: 42px;
   }
 
-  .letter-close {
-    right: 0;
-    bottom: -42px;
+  .title h1 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 7px;
+    letter-spacing: 0.18em;
+  }
+
+  .open-button {
+    padding: 12px 23px;
+    font-size: 16px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
