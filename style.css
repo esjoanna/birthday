@@ -2156,7 +2156,3 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-/* 點擊按鈕後顯示第三章 */
-.wish-chapter.wish-open {
-  display: block !important;
-}
