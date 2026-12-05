@@ -215,10 +215,200 @@
 
 
   <!-- 第二章預留 -->
-  <section class="chapter-two" id="chapterTwo">
-    <h2>回憶扭蛋機</h2>
-    <p>CHAPTER 02 · MEMORIES CAPSULE</p>
-  </section>
+<section class="chapter-two" id="chapterTwo">
+
+  <header class="memory-header">
+    <div class="memory-small-title">
+      MEMORY CAPSULE · 02
+    </div>
+
+    <h2>
+      轉出一顆屬於我們的回憶
+    </h2>
+
+    <p>
+      每一顆扭蛋裡，都藏著一件只屬於我們的小事。
+    </p>
+  </header>
+
+  <div class="memory-layout">
+
+    <!-- 粉色扭蛋機 -->
+    <div class="capsule-machine-area">
+
+      <div class="capsule-machine">
+
+        <div class="machine-globe">
+          <div class="globe-shine"></div>
+
+          <div class="capsule capsule-pink capsule-1">
+            <span>♡</span>
+          </div>
+
+          <div class="capsule capsule-yellow capsule-2">
+            <span>18</span>
+          </div>
+
+          <div class="capsule capsule-purple capsule-3">
+            <span>✦</span>
+          </div>
+
+          <div class="capsule capsule-blue capsule-4">
+            <span>★</span>
+          </div>
+
+          <div class="capsule capsule-coral capsule-5">
+            <span>1</span>
+          </div>
+
+          <div class="capsule capsule-rose capsule-6">
+            <span>♡</span>
+          </div>
+        </div>
+
+        <div class="machine-body">
+
+          <div class="machine-decoration"></div>
+
+          <button
+            class="machine-handle"
+            id="machineHandle"
+            type="button"
+            aria-label="轉動扭蛋機"
+          >
+            <span>↻</span>
+          </button>
+
+          <div class="machine-handle-label">
+            TURN TO REMEMBER
+          </div>
+
+          <div class="machine-output">
+            <span>MEMORY</span>
+          </div>
+
+        </div>
+
+        <div class="machine-base">
+          <span>♡</span>
+          <strong>MEMORY MACHINE</strong>
+          <span>♡</span>
+        </div>
+
+      </div>
+
+      <p class="machine-hint">
+        TURN THE HANDLE TO RELEASE A MEMORY
+      </p>
+
+    </div>
+
+    <!-- 回憶收藏冊 -->
+    <div class="memory-board">
+
+      <div class="board-top">
+        <span>COLLECTION SHELF</span>
+        <strong>
+          <span id="openedCount">00</span> / 06
+        </strong>
+      </div>
+
+      <div class="memory-grid">
+
+        <button class="memory-slot" data-memory-id="0">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+        <button class="memory-slot" data-memory-id="1">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+        <button class="memory-slot" data-memory-id="2">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+        <button class="memory-slot" data-memory-id="3">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+        <button class="memory-slot" data-memory-id="4">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+        <button class="memory-slot" data-memory-id="5">
+          <span>?</span>
+          <small>LOCKED</small>
+        </button>
+
+      </div>
+
+      <div class="empty-board-message" id="emptyBoardMessage">
+        轉動扭蛋機，開始收藏我們的回憶。
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 回憶信 Modal -->
+<div
+  class="memory-letter-modal"
+  id="memoryLetterModal"
+  aria-hidden="true"
+>
+  <div class="memory-letter-backdrop"></div>
+
+  <article class="memory-letter-card">
+
+    <button
+      class="memory-letter-close"
+      id="memoryLetterClose"
+      type="button"
+    >
+      ×
+    </button>
+
+    <div class="memory-letter-image-wrap">
+      <img
+        id="memoryLetterImage"
+        src=""
+        alt="回憶照片"
+      >
+    </div>
+
+    <div class="memory-letter-content">
+      <div class="memory-letter-kicker" id="memoryLetterKicker">
+        MEMORY 01
+      </div>
+
+      <h3 id="memoryLetterTitle">
+        回憶標題
+      </h3>
+
+      <div class="memory-letter-date" id="memoryLetterDate">
+        2024.08.18
+      </div>
+
+      <div class="memory-letter-line"></div>
+
+      <p id="memoryLetterText">
+        這裡會顯示你的回憶內容。
+      </p>
+
+      <div class="memory-letter-footer">
+        WITH LOVE · W.L.
+      </div>
+    </div>
+
+  </article>
+</div>
+
 
 
   <script src="./script.js"></script>
