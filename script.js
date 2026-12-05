@@ -639,9 +639,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (wishChapter) {
-    wishChapter.style.display = 'none';
+    wishChapter.classList.remove('wish-open');
+    wishChapter.setAttribute('aria-hidden', 'true');
   }
-
   if (releaseWishButton) {
     releaseWishButton.disabled = true;
   }
