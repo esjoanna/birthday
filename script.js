@@ -76,22 +76,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     letter.classList.remove("focus");
     invitationPage.classList.remove("letter-mode");
+    
+    // 關閉閱讀時，把信紙放回信封裡
+    document.querySelector(".envelope").appendChild(letter);
 
     setTimeout(() => {
-      letter.classList.remove("show");
-      flap.classList.remove("open");
-      sealBtn.classList.remove("hide");
-
-      openBtn.textContent = "拆開這份禮物 →";
-      openBtn.disabled = false;
-
-      envelopeWrap.style.transform =
-        "rotateX(0deg) rotateY(0deg)";
-
-      isOpening = false;
-    }, 500);
-  });
-
+      isLetterFocused = true;
+    
+      // 將信紙移到 body 最上層，避免被信封或遮罩蓋住
+      document.body.appendChild(letter);
+    
+      invitationPage.classList.add("letter-mode");
+      letter.classList.add("focus");
+    }, 1450);
+    
   /* 點擊生日蠟燭熄滅 */
   birthdayCandle.addEventListener("click", (event) => {
     event.stopPropagation();
