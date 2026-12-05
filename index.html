@@ -534,6 +534,40 @@
     </article>
   </div>
 
-  <script src="./script.js"></script>
+<script src="./script.js"></script>
+
+<!-- 獨立開信功能：不影響原本的動畫與其他章節 -->
+<script>
+(function () {
+  const waxSeal = document.getElementById('waxSeal');
+  const openGiftButton = document.getElementById('openGiftButton');
+  const magazineModal = document.getElementById('magazineModal');
+
+  function showMagazine() {
+    if (!magazineModal) {
+      console.error('找不到 magazineModal');
+      return;
+    }
+
+    /* 保留原本信封翻開的時間 */
+    window.setTimeout(function () {
+      magazineModal.classList.add('is-visible');
+      magazineModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }, 1050);
+  }
+
+  if (waxSeal) {
+    waxSeal.addEventListener('click', showMagazine);
+  }
+
+  if (openGiftButton) {
+    openGiftButton.addEventListener('click', showMagazine);
+  }
+})();
+</script>
+
+</body>
+
 </body>
 </html>
