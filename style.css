@@ -2160,3 +2160,16 @@ button:focus-visible {
 .wish-chapter.wish-open {
   display: block !important;
 }
+/* 確保生日特刊開啟時顯示在所有內容上方 */
+.magazine-modal.is-visible {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+}
+
+.magazine-modal.is-visible .magazine-card {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
