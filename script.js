@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const chapterTwo = document.getElementById("chapterTwo");
 
   let isOpening = false;
-
   // 滑鼠移動視差效果
   if (window.matchMedia("(pointer: fine)").matches) {
     envelopeWrap.addEventListener("mousemove", (e) => {
