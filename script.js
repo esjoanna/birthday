@@ -486,3 +486,18 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 初始化 */
   updateMemoryBoard();
 });
+const goWishButton =
+  document.getElementById('goWishButton');
+
+const wishChapter =
+  document.getElementById('wishChapter');
+
+if (goWishButton && wishChapter) {
+  goWishButton.addEventListener('click', function () {
+    wishChapter.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+}
+
