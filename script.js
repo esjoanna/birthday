@@ -136,3 +136,88 @@ document.addEventListener("DOMContentLoaded", function () {
     { passive: true }
   );
 });
+/* =================================
+   最終版：獨立閱讀模式
+================================= */
+
+/* 暗色背景遮罩 */
+body.letter-open::before {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: block;
+  background: rgba(5, 15, 24, 0.88);
+  content: '';
+}
+
+/* 確保被移到 body 的信紙可以顯示 */
+body > .letter.focus {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  z-index: 9001 !important;
+  display: block !important;
+  width: min(760px, 90vw) !important;
+  height: min(850px, 84vh) !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 9px solid #f5eddd !important;
+  background: #fffaf0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, -50%) !important;
+  transition: none !important;
+  animation: letter-reading-in 0.7s ease both !important;
+}
+
+/* 信紙內容必須正常填滿 */
+body > .letter.focus > .magazine-cover {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 關閉按鈕 */
+body > .letter.focus .letter-close {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: -48px !important;
+  z-index: 9999 !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* 放大閱讀時隱藏原本的封面內容 */
+body.letter-open .invitation-page {
+  overflow: visible !important;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  body > .letter.focus {
+    width: 92vw !important;
+    height: 70vh !important;
+    border-width: 6px !important;
+  }
+
+  body > .letter.focus .letter-close {
+    bottom: -43px !important;
+  }
+}
+
+@keyframes letter-reading-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.88) !important;
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+}
