@@ -1680,6 +1680,26 @@ button:focus-visible {
     font-size: 9px;
   }
 }
+.go-wish-button {
+  display: block;
+  margin: 28px auto 0;
+  border: 1px solid #bd7188;
+  padding: 12px 20px;
+  color: #754f63;
+  background: #fff5e9;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+  transition: .3s ease;
+}
+
+.go-wish-button:hover {
+  color: white;
+  background: #bd7188;
+  transform: translateY(-2px);
+}
+
 /* ===================================
    第三章：18歲生日願望
 =================================== */
