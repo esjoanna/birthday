@@ -1059,17 +1059,7 @@ body {
   left: 50% !important;
   z-index: 9 !important;
   transform: translateX(-50%)
-生成回覆時出了問題，請重試。
-
-æªå 2026-12-05 æä¸8.53.05.png
-放大會變這樣
-GPT-6.1 Sol
-看到了。信紙其實已經放大了，問題是深色遮罩蓋在整個畫面上，所以信和按鈕都被壓暗了。
-
-請把這段 貼到 style.css 最底部，覆蓋原本閱讀模式的層級設定：
-
-css
-複製
+    
 /* 修正放大閱讀時遮罩蓋住信紙的問題 */
 .invitation-page.letter-mode {
   overflow: visible;
