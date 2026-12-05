@@ -453,17 +453,28 @@ document.addEventListener('DOMContentLoaded', function () {
   let isWishLaunching = false;
 
   if (goWishButton && wishChapter) {
-    goWishButton.addEventListener('click', function () {
+    goWishButton.addEventListener('click', function (event) {
+      event.preventDefault();
+  
+      wishChapter.classList.add('wish-open');
       wishChapter.style.display = 'block';
-
+      wishChapter.setAttribute('aria-hidden', 'false');
+  
+      document.body.style.overflow = '';
+  
       setTimeout(function () {
-        wishChapter.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+        const targetTop =
+          wishChapter.getBoundingClientRect().top +
+          window.pageYOffset;
+  
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
         });
-      }, 100);
+      }, 120);
     });
   }
+
 
   wishStyles.forEach(function (styleButton) {
     styleButton.addEventListener('click', function () {
