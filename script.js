@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const magazineModal = document.getElementById('magazineModal');
   const closeMagazine = document.getElementById('closeMagazine');
+  const magazineBackdrop = document.querySelector(
+    '.magazine-modal .modal-backdrop'
+  );
 
   const birthdayCandle = document.getElementById('birthdayCandle');
   const wishText = document.getElementById('wishText');
@@ -23,7 +26,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (event.pointerType === 'touch') return;
 
       const rect = envelopeWrap.getBoundingClientRect();
-
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
 
@@ -114,30 +116,9 @@ document.addEventListener('DOMContentLoaded', function () {
     closeMagazine.addEventListener('click', closeInvitation);
   }
 
-  const magazineBackdrop = document.querySelector(
-    '.magazine-modal .modal-backdrop'
-  );
-
   if (magazineBackdrop) {
-    magazineBackdrop.addEventListener(
-      'click',
-      closeInvitation
-    );
+    magazineBackdrop.addEventListener('click', closeInvitation);
   }
-
-  /* ESC 關閉生日特刊 */
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      if (
-        magazineModal &&
-        magazineModal.classList.contains('is-visible')
-      ) {
-        closeInvitation();
-      }
-
-      closeMemoryLetter();
-    }
-  });
 
   /* 蠟燭熄滅 */
   if (birthdayCandle) {
@@ -163,13 +144,13 @@ document.addEventListener('DOMContentLoaded', function () {
   ===================================================== */
 
   /*
-    你只需要修改這裡的內容：
+    修改回憶時，只需要修改這裡：
 
-    title ＝ 回憶標題
-    date   ＝ 日期
-    text   ＝ 信裡的文字
-    image  ＝ 照片檔名
-    color  ＝ 扭蛋顏色
+    title：回憶標題
+    date：日期
+    text：回憶信內容
+    image：照片檔名
+    color：收藏冊編號顏色
   */
 
   const memoryData = [
@@ -244,6 +225,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const memoryLetterClose =
     document.getElementById('memoryLetterClose');
 
+  const memoryLetterBackdrop =
+    document.querySelector(
+      '.memory-letter-modal .memory-letter-backdrop'
+    );
+
   const memoryLetterImage =
     document.getElementById('memoryLetterImage');
 
@@ -260,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('memoryLetterKicker');
 
   let openedMemories = [];
-
+  let isCapsuleOpening = false;
 
   /* 更新右側收藏冊 */
   function updateMemoryBoard() {
@@ -270,11 +256,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     memorySlots.forEach(function (slot, index) {
-      const isOpened =
-        openedMemories.includes(index);
-
-      const memory =
-        memoryData[index];
+      const memory = memoryData[index];
+      const isOpened = openedMemories.includes(index);
 
       const numberElement =
         slot.querySelector('span');
@@ -286,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function () {
         slot.classList.add('is-opened');
 
         if (numberElement) {
-          numberElement.textContent = index + 1;
+          numberElement.textContent = String(index + 1);
           numberElement.style.background = memory.color;
         }
 
@@ -308,21 +291,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (emptyBoardMessage) {
-      if (openedMemories.length === 0) {
-        emptyBoardMessage.textContent =
-          '轉動扭蛋機，開始收藏我們的回憶。';
-      } else {
-        emptyBoardMessage.textContent =
-          '點擊已解鎖的回憶，可以再次閱讀。';
-      }
+      emptyBoardMessage.textContent =
+        openedMemories.length === 0
+          ? '轉動扭蛋機，開始收藏我們的回憶。'
+          : '點擊已解鎖的回憶，可以再次閱讀。';
     }
   }
 
-
-  /* 顯示某一封回憶信 */
+  /* 顯示回憶信 */
   function showMemory(memoryIndex) {
-    const memory =
-      memoryData[memoryIndex];
+    const memory = memoryData[memoryIndex];
 
     if (!memory) return;
 
@@ -331,12 +309,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     updateMemoryBoard();
-
-    /*
-      這裡使用 textContent，
-      所以你在 memoryData 裡修改文字後，
-      信件內容會立即更新。
-    */
 
     if (memoryLetterImage) {
       memoryLetterImage.src = memory.image;
@@ -366,7 +338,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-
   /* 關閉回憶信 */
   function closeMemoryLetter() {
     if (!memoryLetterModal) return;
@@ -375,10 +346,17 @@ document.addEventListener('DOMContentLoaded', function () {
     memoryLetterModal.setAttribute('aria-hidden', 'true');
   }
 
-
-  /* 隨機抽取一顆尚未開啟的扭蛋 */
+  /* 隨機抽取尚未解鎖的扭蛋 */
   function openCapsule() {
-    if (!capsuleMachine) return;
+    if (
+      !capsuleMachine ||
+      isCapsuleOpening ||
+      memoryData.length === 0
+    ) {
+      return;
+    }
+
+    isCapsuleOpening = true;
 
     let targetIndex;
 
@@ -386,14 +364,13 @@ document.addEventListener('DOMContentLoaded', function () {
       targetIndex =
         Math.floor(Math.random() * memoryData.length);
     } else {
-      const unopenedIndexes =
-        memoryData
-          .map(function (_, index) {
-            return index;
-          })
-          .filter(function (index) {
-            return !openedMemories.includes(index);
-          });
+      const unopenedIndexes = memoryData
+        .map(function (_, index) {
+          return index;
+        })
+        .filter(function (index) {
+          return !openedMemories.includes(index);
+        });
 
       targetIndex =
         unopenedIndexes[
@@ -403,51 +380,42 @@ document.addEventListener('DOMContentLoaded', function () {
 
     capsuleMachine.classList.remove('is-spinning');
 
-    /*
-      強制重播動畫
-    */
+    /* 強制重新播放扭蛋機動畫 */
     void capsuleMachine.offsetWidth;
 
     capsuleMachine.classList.add('is-spinning');
 
     setTimeout(function () {
       capsuleMachine.classList.remove('is-spinning');
+      isCapsuleOpening = false;
       showMemory(targetIndex);
     }, 850);
   }
 
-
   /* 從第一章進入第二章 */
   if (nextChapterButton) {
     nextChapterButton.addEventListener('click', function () {
-      if (magazineModal) {
-        magazineModal.classList.remove('is-visible');
-        magazineModal.setAttribute('aria-hidden', 'true');
-      }
+      closeInvitation();
 
-      document.body.style.overflow = '';
+      if (!chapterTwo) return;
 
-      if (chapterTwo) {
-        chapterTwo.style.display = 'block';
+      chapterTwo.style.display = 'block';
 
-        setTimeout(function () {
-          chapterTwo.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }, 100);
-      }
+      setTimeout(function () {
+        chapterTwo.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 120);
     });
   }
-
 
   /* 扭蛋機拉桿 */
   if (machineHandle) {
     machineHandle.addEventListener('click', openCapsule);
   }
 
-
-  /* 六格回憶收藏 */
+  /* 收藏冊六格 */
   memorySlots.forEach(function (slot) {
     slot.addEventListener('click', function () {
       const memoryIndex =
@@ -461,8 +429,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-
-  /* 回憶信關閉 */
+  /* 關閉回憶信 */
   if (memoryLetterClose) {
     memoryLetterClose.addEventListener(
       'click',
@@ -470,34 +437,247 @@ document.addEventListener('DOMContentLoaded', function () {
     );
   }
 
-  const memoryBackdrop =
-    document.querySelector(
-      '.memory-letter-modal .memory-letter-backdrop'
-    );
-
-  if (memoryBackdrop) {
-    memoryBackdrop.addEventListener(
+  if (memoryLetterBackdrop) {
+    memoryLetterBackdrop.addEventListener(
       'click',
       closeMemoryLetter
     );
   }
 
 
-  /* 初始化 */
-  updateMemoryBoard();
-});
-const goWishButton =
-  document.getElementById('goWishButton');
+  /* =====================================================
+     第三章：18 歲生日願望
+  ===================================================== */
 
-const wishChapter =
-  document.getElementById('wishChapter');
+  const goWishButton =
+    document.getElementById('goWishButton');
 
-if (goWishButton && wishChapter) {
-  goWishButton.addEventListener('click', function () {
-    wishChapter.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+  const wishChapter =
+    document.getElementById('wishChapter');
+
+  const wishInput =
+    document.getElementById('wishInput');
+
+  const wishCounter =
+    document.getElementById('wishCounter');
+
+  const wishBalloonPreview =
+    document.getElementById('wishBalloonPreview');
+
+  const previewWish =
+    document.getElementById('previewWish');
+
+  const releaseWishButton =
+    document.getElementById('releaseWishButton');
+
+  const wishResult =
+    document.getElementById('wishResult');
+
+  const wishNote =
+    document.getElementById('wishNote');
+
+  const writeAnotherWish =
+    document.getElementById('writeAnotherWish');
+
+  const wishStyles =
+    document.querySelectorAll('.wish-style');
+
+  let selectedWishStyle = 'heart';
+  let selectedWishSymbol = '♥';
+  let isWishLaunching = false;
+
+  /* 前往第三章 */
+  if (goWishButton && wishChapter) {
+    goWishButton.addEventListener('click', function () {
+      wishChapter.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  }
+
+  /* 選擇氣球樣式 */
+  wishStyles.forEach(function (styleButton) {
+    styleButton.addEventListener('click', function () {
+      wishStyles.forEach(function (button) {
+        button.classList.remove('is-selected');
+      });
+
+      styleButton.classList.add('is-selected');
+
+      selectedWishStyle =
+        styleButton.dataset.style || 'heart';
+
+      selectedWishSymbol =
+        styleButton.dataset.symbol || '♥';
+
+      if (wishBalloonPreview) {
+        wishBalloonPreview.className =
+          `wish-balloon-preview balloon-${selectedWishStyle}`;
+
+        const symbol =
+          wishBalloonPreview.querySelector('.preview-symbol');
+
+        if (symbol) {
+          symbol.textContent = selectedWishSymbol;
+        }
+      }
     });
   });
-}
 
+  /* 輸入願望 */
+  if (wishInput) {
+    wishInput.addEventListener('input', function () {
+      const value = wishInput.value.trim();
+
+      if (wishCounter) {
+        wishCounter.textContent =
+          String(wishInput.value.length);
+      }
+
+      if (previewWish) {
+        previewWish.textContent =
+          value || '你的願望';
+      }
+
+      if (releaseWishButton) {
+        releaseWishButton.disabled =
+          value.length === 0 || isWishLaunching;
+      }
+    });
+  }
+
+  /* 放飛願望 */
+  if (
+    releaseWishButton &&
+    wishInput &&
+    wishBalloonPreview
+  ) {
+    releaseWishButton.addEventListener('click', function () {
+      const wish = wishInput.value.trim();
+
+      if (!wish || isWishLaunching) {
+        wishInput.focus();
+        return;
+      }
+
+      isWishLaunching = true;
+
+      releaseWishButton.disabled = true;
+      wishInput.disabled = true;
+
+      wishBalloonPreview.classList.remove('is-launching');
+
+      /* 強制重新播放上升動畫 */
+      void wishBalloonPreview.offsetWidth;
+
+      wishBalloonPreview.classList.add('is-launching');
+
+      if (wishNote) {
+        wishNote.textContent =
+          '願望正在飛往 18 歲的星空……';
+      }
+
+      try {
+        localStorage.setItem(
+          'birthday-wish-18',
+          wish
+        );
+      } catch (error) {
+        console.warn('無法儲存生日願望。', error);
+      }
+
+      setTimeout(function () {
+        if (wishResult) {
+          wishResult.classList.add('is-visible');
+        }
+
+        if (wishNote) {
+          wishNote.textContent =
+            '你的願望已經被好好收藏。';
+        }
+      }, 1900);
+    });
+  }
+
+  /* 重新寫願望 */
+  if (writeAnotherWish) {
+    writeAnotherWish.addEventListener('click', function () {
+      if (wishResult) {
+        wishResult.classList.remove('is-visible');
+      }
+
+      if (wishInput) {
+        wishInput.value = '';
+        wishInput.disabled = false;
+      }
+
+      if (wishCounter) {
+        wishCounter.textContent = '0';
+      }
+
+      if (previewWish) {
+        previewWish.textContent = '你的願望';
+      }
+
+      if (wishBalloonPreview) {
+        wishBalloonPreview.className =
+          `wish-balloon-preview balloon-${selectedWishStyle}`;
+      }
+
+      if (releaseWishButton) {
+        releaseWishButton.disabled = true;
+      }
+
+      if (wishNote) {
+        wishNote.textContent =
+          '願望會被好好收藏在這片天空裡。';
+      }
+
+      isWishLaunching = false;
+
+      if (wishInput) {
+        wishInput.focus();
+      }
+    });
+  }
+
+
+  /* =====================================================
+     鍵盤操作
+  ===================================================== */
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+
+    if (
+      magazineModal &&
+      magazineModal.classList.contains('is-visible')
+    ) {
+      closeInvitation();
+    }
+
+    if (
+      memoryLetterModal &&
+      memoryLetterModal.classList.contains('is-visible')
+    ) {
+      closeMemoryLetter();
+    }
+  });
+
+
+  /* 初始化 */
+  if (chapterTwo) {
+    chapterTwo.style.display = 'none';
+  }
+
+  if (wishResult) {
+    wishResult.classList.remove('is-visible');
+  }
+
+  if (releaseWishButton) {
+    releaseWishButton.disabled = true;
+  }
+
+  updateMemoryBoard();
+});
