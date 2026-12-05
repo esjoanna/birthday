@@ -1,88 +1,146 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const invitationPage = document.getElementById("invitationPage");
   const envelopeWrap = document.getElementById("envelopeWrap");
   const sealBtn = document.getElementById("sealBtn");
   const flap = document.getElementById("flap");
   const letter = document.getElementById("letter");
   const openBtn = document.getElementById("openBtn");
   const mainContent = document.getElementById("mainContent");
-  const invitationPage = document.getElementById("invitationPage");
-  const chapterTwo = document.getElementById("chapterTwo");
+  const letterClose = document.getElementById("letterClose");
+
+  const birthdayCandle = document.getElementById("birthdayCandle");
+  const candleMessage = document.getElementById("candleMessage");
 
   let isOpening = false;
-  // 滑鼠移動視差效果
+  let isLetterFocused = false;
+
+  /* 滑鼠視差 */
   if (window.matchMedia("(pointer: fine)").matches) {
-    envelopeWrap.addEventListener("mousemove", (e) => {
-      if (isOpening) return;
+    envelopeWrap.addEventListener("mousemove", (event) => {
+      if (isOpening || isLetterFocused) return;
+
       const rect = envelopeWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
 
       const rotateY = (x / rect.width - 0.5) * 8;
       const rotateX = (y / rect.height - 0.5) * -6;
 
-      envelopeWrap.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      envelopeWrap.style.transition = "transform 0.1s ease-out";
+      envelopeWrap.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
 
     envelopeWrap.addEventListener("mouseleave", () => {
-      if (isOpening) return;
-      envelopeWrap.style.transform = `rotateX(0deg) rotateY(0deg)`;
-      envelopeWrap.style.transition = "transform 0.5s ease-out";
+      if (isOpening || isLetterFocused) return;
+
+      envelopeWrap.style.transform =
+        "rotateX(0deg) rotateY(0deg)";
     });
   }
 
-  // 點擊開啟信封
+  /* 開啟信封 */
   function startOpening() {
     if (isOpening) return;
+
     isOpening = true;
 
-    envelopeWrap.style.transform = `rotateX(0deg) rotateY(0deg)`;
+    // 取消視差
+    envelopeWrap.style.transform = "none";
 
     sealBtn.classList.add("hide");
     flap.classList.add("open");
     letter.classList.add("show");
+
     openBtn.textContent = "正在打開這份禮物…";
     openBtn.disabled = true;
 
+    /*
+      等信紙滑出後，
+      進入獨立閱讀模式。
+    */
     setTimeout(() => {
-      mainContent.classList.add("fade-out");
-    }, 2200);
-
-    setTimeout(() => {
-      invitationPage.style.display = "none";
-      chapterTwo.style.display = "flex";
-    }, 3100);
+      isLetterFocused = true;
+      invitationPage.classList.add("letter-mode");
+      letter.classList.add("focus");
+    }, 1450);
   }
 
   sealBtn.addEventListener("click", startOpening);
   openBtn.addEventListener("click", startOpening);
 
-  // 手機觸控視差
+  /* 關閉獨立閱讀模式 */
+  letterClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    isLetterFocused = false;
+
+    letter.classList.remove("focus");
+    invitationPage.classList.remove("letter-mode");
+
+    setTimeout(() => {
+      letter.classList.remove("show");
+      flap.classList.remove("open");
+      sealBtn.classList.remove("hide");
+
+      openBtn.textContent = "拆開這份禮物 →";
+      openBtn.disabled = false;
+
+      envelopeWrap.style.transform =
+        "rotateX(0deg) rotateY(0deg)";
+
+      isOpening = false;
+    }, 500);
+  });
+
+  /* 點擊生日蠟燭熄滅 */
+  birthdayCandle.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const isOff = birthdayCandle.classList.toggle("off");
+
+    if (isOff) {
+      candleMessage.textContent = "WISH SEALED";
+      candleMessage.classList.add("off");
+    } else {
+      candleMessage.textContent = "MAKE A WISH";
+      candleMessage.classList.remove("off");
+    }
+  });
+
+  /* 手機觸控視差 */
   if (window.matchMedia("(pointer: coarse)").matches) {
-    document.addEventListener("touchmove", (e) => {
-      if (isOpening) return;
-      const touch = e.touches[0];
-      const rect = envelopeWrap.getBoundingClientRect();
-      
-      if (
-        touch.clientX >= rect.left && touch.clientX <= rect.right &&
-        touch.clientY >= rect.top && touch.clientY <= rect.bottom
-      ) {
-        const x = touch.clientX - rect.left;
-        const y = touch.clientY - rect.top;
+    envelopeWrap.addEventListener(
+      "touchmove",
+      (event) => {
+        if (isOpening || isLetterFocused) return;
 
-        const rotateY = (x / rect.width - 0.5) * 10;
-        const rotateX = (y / rect.height - 0.5) * -8;
+        const touch = event.touches[0];
+        const rect = envelopeWrap.getBoundingClientRect();
 
-        envelopeWrap.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        envelopeWrap.style.transition = "transform 0.1s ease-out";
-      }
-    }, { passive: true });
+        if (
+          touch.clientX >= rect.left &&
+          touch.clientX <= rect.right &&
+          touch.clientY >= rect.top &&
+          touch.clientY <= rect.bottom
+        ) {
+          const x = touch.clientX - rect.left;
+          const y = touch.clientY - rect.top;
 
-    document.addEventListener("touchend", () => {
-      if (isOpening) return;
-      envelopeWrap.style.transform = `rotateX(0deg) rotateY(0deg)`;
-      envelopeWrap.style.transition = "transform 0.5s ease-out";
+          const rotateY = (x / rect.width - 0.5) * 8;
+          const rotateX = (y / rect.height - 0.5) * -6;
+
+          envelopeWrap.style.transform =
+            `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+      },
+      { passive: true }
+    );
+
+    envelopeWrap.addEventListener("touchend", () => {
+      if (isOpening || isLetterFocused) return;
+
+      envelopeWrap.style.transform =
+        "rotateX(0deg) rotateY(0deg)";
     });
   }
 });
