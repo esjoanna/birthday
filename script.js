@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const magazineModal = document.getElementById('magazineModal');
   const closeMagazine = document.getElementById('closeMagazine');
+
   const magazineBackdrop = document.querySelector(
     '.magazine-modal .modal-backdrop'
   );
@@ -19,11 +20,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   let isOpening = false;
 
-  /* 信封滑鼠視差 */
   if (envelopeWrap) {
     envelopeWrap.addEventListener('pointermove', function (event) {
-      if (isOpening) return;
-      if (event.pointerType === 'touch') return;
+      if (isOpening || event.pointerType === 'touch') return;
 
       const rect = envelopeWrap.getBoundingClientRect();
       const x = event.clientX - rect.left;
@@ -44,7 +43,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* 開啟生日特刊 */
   function openInvitation() {
     if (isOpening) return;
 
@@ -77,15 +75,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 1050);
   }
 
-  if (waxSeal) {
-    waxSeal.addEventListener('click', openInvitation);
-  }
-
-  if (openGiftButton) {
-    openGiftButton.addEventListener('click', openInvitation);
-  }
-
-  /* 關閉生日特刊 */
   function closeInvitation() {
     if (!magazineModal) return;
 
@@ -112,6 +101,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 650);
   }
 
+  if (waxSeal) {
+    waxSeal.addEventListener('click', openInvitation);
+  }
+
+  if (openGiftButton) {
+    openGiftButton.addEventListener('click', openInvitation);
+  }
+
   if (closeMagazine) {
     closeMagazine.addEventListener('click', closeInvitation);
   }
@@ -120,7 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
     magazineBackdrop.addEventListener('click', closeInvitation);
   }
 
-  /* 蠟燭熄滅 */
   if (birthdayCandle) {
     birthdayCandle.addEventListener('click', function () {
       const isOff =
@@ -128,13 +124,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (!wishText) return;
 
-      if (isOff) {
-        wishText.textContent = 'WISH SEALED';
-        wishText.classList.add('is-off');
-      } else {
-        wishText.textContent = 'MAKE A WISH';
-        wishText.classList.remove('is-off');
-      }
+      wishText.textContent =
+        isOff ? 'WISH SEALED' : 'MAKE A WISH';
+
+      wishText.classList.toggle('is-off', isOff);
     });
   }
 
@@ -142,16 +135,6 @@ document.addEventListener('DOMContentLoaded', function () {
   /* =====================================================
      第二章：回憶扭蛋機
   ===================================================== */
-
-  /*
-    修改回憶時，只需要修改這裡：
-
-    title：回憶標題
-    date：日期
-    text：回憶信內容
-    image：照片檔名
-    color：收藏冊編號顏色
-  */
 
   const memoryData = [
     {
@@ -248,7 +231,6 @@ document.addEventListener('DOMContentLoaded', function () {
   let openedMemories = [];
   let isCapsuleOpening = false;
 
-  /* 更新右側收藏冊 */
   function updateMemoryBoard() {
     if (openedCount) {
       openedCount.textContent =
@@ -259,15 +241,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const memory = memoryData[index];
       const isOpened = openedMemories.includes(index);
 
-      const numberElement =
-        slot.querySelector('span');
+      const numberElement = slot.querySelector('span');
+      const statusElement = slot.querySelector('small');
 
-      const statusElement =
-        slot.querySelector('small');
+      slot.classList.toggle('is-opened', isOpened);
 
       if (isOpened) {
-        slot.classList.add('is-opened');
-
         if (numberElement) {
           numberElement.textContent = String(index + 1);
           numberElement.style.background = memory.color;
@@ -277,8 +256,6 @@ document.addEventListener('DOMContentLoaded', function () {
           statusElement.textContent = 'OPENED';
         }
       } else {
-        slot.classList.remove('is-opened');
-
         if (numberElement) {
           numberElement.textContent = '?';
           numberElement.style.background = '';
@@ -298,7 +275,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* 顯示回憶信 */
   function showMemory(memoryIndex) {
     const memory = memoryData[memoryIndex];
 
@@ -338,7 +314,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* 關閉回憶信 */
   function closeMemoryLetter() {
     if (!memoryLetterModal) return;
 
@@ -346,7 +321,6 @@ document.addEventListener('DOMContentLoaded', function () {
     memoryLetterModal.setAttribute('aria-hidden', 'true');
   }
 
-  /* 隨機抽取尚未解鎖的扭蛋 */
   function openCapsule() {
     if (
       !capsuleMachine ||
@@ -379,10 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     capsuleMachine.classList.remove('is-spinning');
-
-    /* 強制重新播放扭蛋機動畫 */
     void capsuleMachine.offsetWidth;
-
     capsuleMachine.classList.add('is-spinning');
 
     setTimeout(function () {
@@ -392,7 +363,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 850);
   }
 
-  /* 從第一章進入第二章 */
   if (nextChapterButton) {
     nextChapterButton.addEventListener('click', function () {
       closeInvitation();
@@ -410,16 +380,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* 扭蛋機拉桿 */
   if (machineHandle) {
     machineHandle.addEventListener('click', openCapsule);
   }
 
-  /* 收藏冊六格 */
   memorySlots.forEach(function (slot) {
     slot.addEventListener('click', function () {
-      const memoryIndex =
-        Number(slot.dataset.memoryId);
+      const memoryIndex = Number(slot.dataset.memoryId);
 
       if (openedMemories.includes(memoryIndex)) {
         showMemory(memoryIndex);
@@ -427,9 +394,8 @@ document.addEventListener('DOMContentLoaded', function () {
         openCapsule();
       }
     });
-  });
+  }
 
-  /* 關閉回憶信 */
   if (memoryLetterClose) {
     memoryLetterClose.addEventListener(
       'click',
@@ -486,17 +452,19 @@ document.addEventListener('DOMContentLoaded', function () {
   let selectedWishSymbol = '♥';
   let isWishLaunching = false;
 
-  /* 前往第三章 */
   if (goWishButton && wishChapter) {
     goWishButton.addEventListener('click', function () {
-      wishChapter.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      wishChapter.style.display = 'block';
+
+      setTimeout(function () {
+        wishChapter.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 100);
     });
   }
 
-  /* 選擇氣球樣式 */
   wishStyles.forEach(function (styleButton) {
     styleButton.addEventListener('click', function () {
       wishStyles.forEach(function (button) {
@@ -525,7 +493,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* 輸入願望 */
   if (wishInput) {
     wishInput.addEventListener('input', function () {
       const value = wishInput.value.trim();
@@ -547,7 +514,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* 放飛願望 */
   if (
     releaseWishButton &&
     wishInput &&
@@ -562,15 +528,11 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       isWishLaunching = true;
-
       releaseWishButton.disabled = true;
       wishInput.disabled = true;
 
       wishBalloonPreview.classList.remove('is-launching');
-
-      /* 強制重新播放上升動畫 */
       void wishBalloonPreview.offsetWidth;
-
       wishBalloonPreview.classList.add('is-launching');
 
       if (wishNote) {
@@ -579,12 +541,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       try {
-        localStorage.setItem(
-          'birthday-wish-18',
-          wish
-        );
+        localStorage.setItem('birthday-wish-18', wish);
       } catch (error) {
-        console.warn('無法儲存生日願望。', error);
+        console.warn('目前無法儲存生日願望。', error);
       }
 
       setTimeout(function () {
@@ -600,7 +559,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* 重新寫願望 */
   if (writeAnotherWish) {
     writeAnotherWish.addEventListener('click', function () {
       if (wishResult) {
@@ -644,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   /* =====================================================
-     鍵盤操作
+     共用功能與初始化
   ===================================================== */
 
   document.addEventListener('keydown', function (event) {
@@ -665,14 +623,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-
-  /* 初始化 */
   if (chapterTwo) {
     chapterTwo.style.display = 'none';
   }
 
-  if (wishResult) {
-    wishResult.classList.remove('is-visible');
+  if (wishChapter) {
+    wishChapter.style.display = 'none';
   }
 
   if (releaseWishButton) {
