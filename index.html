@@ -334,132 +334,142 @@
   </section>
 
 
-  <!-- 第三章：18 歲生日願望 -->
-  <section class="wish-chapter" id="wishChapter">
+<!-- 第三章：18 歲願望氣球 -->
+<section class="wish-chapter" id="wishChapter">
 
-    <header class="wish-header">
-      <div class="wish-kicker">
-        BIRTHDAY WISH POOL · 03
+  <header class="wish-header">
+    <div class="wish-kicker">
+      BIRTHDAY WISH POOL · 03
+    </div>
+
+    <h2>把 18 歲的願望放飛</h2>
+
+    <p>
+      選一顆氣球，寫下想送給未來的願望。
+    </p>
+  </header>
+
+  <div class="wish-layout">
+
+    <!-- 氣球天空 -->
+    <div class="wish-sky">
+
+      <div class="sky-cloud cloud-one"></div>
+      <div class="sky-cloud cloud-two"></div>
+
+      <div
+        class="wish-balloon balloon-heart"
+        id="wishBalloonPreview"
+      >
+        <span class="preview-symbol">♥</span>
+
+        <span class="preview-wish" id="previewWish">
+          你的願望
+        </span>
       </div>
 
-      <h2>把 18 歲的願望放飛</h2>
+      <div class="sky-label">
+        WISHES IN THE SKY · 18
+      </div>
+    </div>
 
-      <p>
-        選一顆氣球，寫下你想送給未來的願望。
-      </p>
-    </header>
+    <!-- 願望設定 -->
+    <div class="wish-panel">
 
-    <div class="wish-layout">
-
-      <div class="wish-sky">
-        <div class="sky-cloud cloud-one"></div>
-        <div class="sky-cloud cloud-two"></div>
-
-        <div class="sky-label">
-          WISHES IN THE SKY · 18
-        </div>
-
-        <div
-          class="wish-balloon-preview balloon-heart"
-          id="wishBalloonPreview"
-        >
-          <span class="preview-symbol">♥</span>
-          <span class="preview-wish" id="previewWish">
-            你的願望
-          </span>
-        </div>
-
-        <div class="sky-ground"></div>
+      <div class="wish-step">
+        01 · 選擇你的氣球
       </div>
 
-      <div class="wish-panel">
-
-        <div class="wish-step">
-          01 · 選擇你的氣球
-        </div>
-
-        <div class="wish-style-list">
-
-          <button
-            class="wish-style is-selected"
-            type="button"
-            data-style="heart"
-            data-symbol="♥"
-          >
-            <span class="style-icon">♥</span>
-            <small>小願望</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="round"
-            data-symbol="●"
-          >
-            <span class="style-icon">●</span>
-            <small>安心球</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="star"
-            data-symbol="★"
-          >
-            <span class="style-icon">★</span>
-            <small>星星球</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="diamond"
-            data-symbol="◆"
-          >
-            <span class="style-icon">◆</span>
-            <small>長大球</small>
-          </button>
-        </div>
-
-        <div class="wish-step">
-          02 · 寫下 18 歲的願望
-        </div>
-
-        <textarea
-          class="wish-input"
-          id="wishInput"
-          maxlength="80"
-          placeholder="例如：希望新的 18 歲，可以一直做喜歡的事……"
-        ></textarea>
-
-        <div class="wish-counter">
-          <span id="wishCounter">0</span> / 80
-        </div>
+      <div class="wish-style-list">
 
         <button
-          class="release-wish-button"
-          id="releaseWishButton"
+          class="wish-style is-selected"
           type="button"
-          disabled
+          data-style="heart"
+          data-symbol="♥"
         >
-          放飛願望，成為星星 →
+          <span class="style-icon">♥</span>
+          <small>愛心氣球</small>
         </button>
 
-        <p class="wish-note" id="wishNote">
-          願望會被好好收藏在這片天空裡。
-        </p>
+        <button
+          class="wish-style"
+          type="button"
+          data-style="round"
+          data-symbol="●"
+        >
+          <span class="style-icon">●</span>
+          <small>圓形氣球</small>
+        </button>
+
+        <button
+          class="wish-style"
+          type="button"
+          data-style="star"
+          data-symbol="★"
+        >
+          <span class="style-icon">★</span>
+          <small>星星氣球</small>
+        </button>
+
+        <button
+          class="wish-style"
+          type="button"
+          data-style="diamond"
+          data-symbol="◆"
+        >
+          <span class="style-icon">◆</span>
+          <small>菱形氣球</small>
+        </button>
       </div>
-    </div>
 
-    <div class="wish-result" id="wishResult">
-      <span>18 YEARS OLD</span>
-      <strong>你的願望已經飛上天空。</strong>
+      <div class="wish-step">
+        02 · 寫下 18 歲的願望
+      </div>
 
-      <button id="writeAnotherWish" type="button">
-        再寫一個願望
+      <textarea
+        class="wish-input"
+        id="wishInput"
+        maxlength="80"
+        placeholder="例如：希望 18 歲的自己，可以一直做喜歡的事……"
+      ></textarea>
+
+      <div class="wish-counter">
+        <span id="wishCounter">0</span> / 80
+      </div>
+
+      <button
+        class="release-wish-button"
+        id="releaseWishButton"
+        type="button"
+        disabled
+      >
+        放飛願望，成為星星 →
       </button>
+
+      <p class="wish-note" id="wishNote">
+        願望會被好好收藏在這片天空裡。
+      </p>
     </div>
-  </section>
+  </div>
+
+  <div class="wish-result" id="wishResult">
+    <span>18 YEARS OLD</span>
+
+    <strong>
+      你的願望已經飛上天空。
+    </strong>
+
+    <p>
+      願 18 歲的你，勇敢、自由，也被溫柔以待。
+    </p>
+
+    <button id="writeAnotherWish" type="button">
+      再寫一個願望
+    </button>
+  </div>
+</section>
+
 
 
   <!-- 第二章：回憶信 -->
