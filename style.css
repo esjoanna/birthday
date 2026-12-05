@@ -3,14 +3,15 @@
 :root {
   --navy: #0b1c2a;
   --navy-light: #17364b;
-  --cream: #f7f0e2;
+  --cream: #f8f0e1;
   --paper: #fffaf0;
   --gold: #c8a96b;
-  --gold-light: #e6d29d;
+  --gold-light: #e3c994;
   --red: #b84743;
-  --red-dark: #8e302f;
+  --red-dark: #872d2d;
   --ink: #172b3a;
-  --blue-gray: #7895a7;
+  --mist-blue: #a9bac4;
+  --soft-blue: #7895a7;
 }
 
 * {
@@ -35,52 +36,66 @@ button {
   font: inherit;
 }
 
-/* Main page */
+button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* =========================
+   第一畫面
+========================= */
 
 .invitation-page {
   position: relative;
   min-height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 14% 20%, rgba(46, 84, 105, 0.36), transparent 33%),
-    radial-gradient(circle at 88% 85%, rgba(200, 169, 107, 0.11), transparent 34%),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(37, 78, 100, 0.44),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(200, 169, 107, 0.12),
+      transparent 35%
+    ),
     var(--navy);
 }
 
 .invitation-page::before {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
   background-image:
     radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1px),
     radial-gradient(circle at 80% 70%, #fff 0 1px, transparent 1px);
   background-size: 130px 130px, 180px 180px;
   content: '';
-  opacity: 0.12;
+  opacity: 0.13;
 }
 
 .topbar {
   position: absolute;
-  inset: 0 0 auto;
-  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 22px 40px;
-  color: #a9bac4;
+  padding: 24px 42px;
+  color: var(--mist-blue);
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.27em;
   text-transform: uppercase;
 }
 
-.topbar strong {
+.club-name {
   color: var(--gold-light);
-  font-weight: 500;
 }
 
-.content {
+.hero {
   position: relative;
   z-index: 2;
   display: flex;
@@ -88,21 +103,16 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 95px 20px 48px;
+  padding: 90px 20px 45px;
   text-align: center;
-  transition: opacity 0.7s ease;
-}
-
-.content.fade-out {
-  opacity: 0;
 }
 
 .overline {
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   color: var(--gold);
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.42em;
+  letter-spacing: 0.45em;
   text-transform: uppercase;
 }
 
@@ -110,17 +120,19 @@ button {
   display: block;
   width: 60px;
   height: 1px;
-  margin: 12px auto 0;
+  margin: 13px auto 0;
   background: var(--gold);
   content: '';
 }
 
-/* Envelope */
+/* =========================
+   信封
+========================= */
 
 .envelope-wrap {
   width: min(550px, 90vw);
   perspective: 1100px;
-  transition: transform 0.18s ease-out;
+  transition: transform 0.2s ease-out;
 }
 
 .envelope {
@@ -135,53 +147,84 @@ button {
   inset: 0;
   z-index: 3;
   overflow: hidden;
-  border: 1px solid #d9c9aa;
+  border: 1px solid #d7c49f;
   border-radius: 4px;
   background: #f5eddd;
-  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
 }
 
-.envelope-body::before {
+.envelope-left-fold,
+.envelope-right-fold,
+.envelope-bottom-fold {
   position: absolute;
   inset: 0;
+}
+
+.envelope-left-fold {
   z-index: 1;
   background: #eee2cc;
   clip-path: polygon(0 0, 50% 53%, 0 100%);
-  content: '';
 }
 
-.envelope-body::after {
-  position: absolute;
-  inset: 0;
+.envelope-right-fold {
   z-index: 2;
   background: #e8dcc7;
   clip-path: polygon(100% 0, 50% 53%, 100% 100%);
-  content: '';
 }
 
-.bottom-fold {
-  position: absolute;
-  inset: 0;
+.envelope-bottom-fold {
   z-index: 4;
   background: #f8f1e5;
   clip-path: polygon(0 100%, 50% 48%, 100% 100%);
 }
 
-.paper-texture {
+.envelope-texture {
   position: absolute;
   inset: 0;
   z-index: 6;
   pointer-events: none;
   background-image: radial-gradient(#bba982 0.6px, transparent 0.6px);
   background-size: 8px 8px;
-  opacity: 0.25;
+  opacity: 0.26;
 }
 
-.flap {
+/* 信封內的預覽文字 */
+
+.envelope-letter {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  z-index: 2;
+  width: 80%;
+  height: 80%;
+  background: var(--paper);
+  opacity: 0.3;
+}
+
+.preview-paper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(200, 169, 107, 0.5);
+}
+
+.preview-paper span {
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 42px);
+  font-style: italic;
+  letter-spacing: 0.12em;
+}
+
+/* 翻蓋 */
+
+.envelope-flap {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 12;
+  z-index: 15;
   width: 100%;
   height: 57%;
   transform-origin: top center;
@@ -189,7 +232,7 @@ button {
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.flap.open {
+.envelope-flap.is-open {
   z-index: 1;
   transform: rotateX(-178deg);
 }
@@ -213,400 +256,42 @@ button {
   transform: rotateY(180deg);
 }
 
-/* Magazine letter in envelope */
+/* 封蠟 */
 
-.letter {
-  position: absolute;
-  top: 6%;
-  left: 7%;
-  z-index: 2;
-  width: 86%;
-  height: 88%;
-  overflow: hidden;
-  padding: 0;
-  color: var(--ink);
-  background: var(--paper);
-  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.25);
-  opacity: 0;
-  transform: translateY(30px) scale(0.96);
-  transition:
-    opacity 0.65s ease 0.2s,
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-
-.letter.show {
-  z-index: 20;
-  opacity: 1;
-  transform: translateY(-170px) scale(1);
-}
-
-.magazine-cover {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(200, 169, 107, 0.55);
-  background-color: #fcf8ec;
-  background-image: radial-gradient(#e0d8c5 0.5px, transparent 0.5px);
-  background-size: 6px 6px;
-}
-
-.mag-top-text {
-  position: absolute;
-  top: 4%;
-  left: 0;
-  z-index: 4;
-  width: 100%;
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(7px, 1.5vw, 10px);
-  letter-spacing: 0.25em;
-  text-align: center;
-}
-
-.mag-title {
-  position: absolute;
-  top: 9%;
-  left: 0;
-  z-index: 5;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-}
-
-.letter-block {
-  display: inline-flex;
-  width: clamp(17px, 4vw, 28px);
-  height: clamp(19px, 4vw, 30px);
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(14px, 3vw, 22px);
-  font-weight: 600;
-}
-
-.letter-block:nth-child(1) { transform: rotate(-4deg); }
-.letter-block:nth-child(2) { transform: rotate(3deg); }
-.letter-block:nth-child(3) { transform: rotate(-2deg); }
-.letter-block:nth-child(4) { transform: rotate(4deg); }
-.letter-block:nth-child(5) { transform: rotate(-3deg); }
-
-.mag-birthday {
-  margin-left: 5px;
-  color: var(--ink);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(19px, 5vw, 36px);
-  font-style: italic;
-  white-space: nowrap;
-}
-
-.mag-big-number {
-  position: absolute;
-  top: 17%;
-  left: 50%;
-  z-index: 1;
-  color: var(--blue-gray);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(130px, 28vw, 240px);
-  font-weight: 600;
-  line-height: 0.95;
-  opacity: 0.5;
-  transform: translateX(-50%);
-}
-
-.mag-photo-container {
-  position: absolute;
-  bottom: 13%;
-  left: 50%;
-  z-index: 6;
-  display: flex;
-  width: 43%;
-  height: 56%;
-  align-items: flex-end;
-  justify-content: center;
-  transform: translateX(-50%);
-}
-
-.mag-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 4px solid #fff;
-  border-radius: 3px;
-  object-fit: cover;
-  object-position: center 30%;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
-
-.party-hat {
-  position: absolute;
-  top: -24px;
-  z-index: 8;
-  font-size: clamp(22px, 5vw, 36px);
-  transform: rotate(8deg);
-}
-
-.mag-photo-tag {
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  z-index: 9;
-  padding: 3px 9px;
-  color: #fff;
-  background: var(--blue-gray);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.sticker-balloon {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  width: 35px;
-  height: 45px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #fff;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 16px;
-}
-
-.balloon-string {
-  position: absolute;
-  bottom: -25px;
-  left: 50%;
-  width: 1px;
-  height: 25px;
-  background: rgba(0, 0, 0, 0.35);
-}
-
-.sticker-star {
-  position: absolute;
-  z-index: 3;
-  color: var(--ink);
-  font-size: clamp(18px, 4vw, 32px);
-}
-
-.sticker-tag {
-  position: absolute;
-  z-index: 4;
-  padding: 4px 7px;
-  color: var(--ink);
-  background: #e8dcc7;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
-  transform: rotate(-9deg);
-}
-
-.sticker-badge {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  width: 46px;
-  height: 46px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--ink);
-  background: #f2e8d2;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 5px;
-  line-height: 1.1;
-  text-align: center;
-  transform: rotate(-12deg);
-}
-
-.sticker-badge strong {
-  font-size: 9px;
-}
-
-.mag-date-tag {
-  position: absolute;
-  top: 20%;
-  right: 5%;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 5px 10px;
-  border: 1px dashed #8c9ca6;
-  background: #d9e2e7;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transform: rotate(4deg);
-}
-
-.mag-date-tag span {
-  color: #56697a;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 6px;
-  letter-spacing: 0.14em;
-}
-
-.mag-date-tag strong {
-  color: var(--ink);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  line-height: 1;
-}
-
-.mag-handwritten {
-  position: absolute;
-  right: 5%;
-  bottom: 28%;
-  z-index: 7;
-  color: var(--ink);
-  font-family: 'Caveat', cursive;
-  font-size: clamp(13px, 3vw, 22px);
-  transform: rotate(-6deg);
-}
-
-.mag-bottom-text {
-  position: absolute;
-  bottom: 4%;
-  left: 0;
-  z-index: 10;
-  width: 100%;
-  color: var(--ink);
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(15px, 3vw, 24px);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-align: center;
-}
-
-/* Candle */
-
-.birthday-candle {
-  position: absolute;
-  right: 17%;
-  bottom: 9%;
-  z-index: 20;
-  width: 42px;
-  height: 82px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.birthday-candle:hover {
-  transform: scale(1.06);
-}
-
-.candle-body {
-  position: absolute;
-  bottom: 8px;
-  left: 12px;
-  width: 18px;
-  height: 51px;
-  border: 1px solid #9f7d43;
-  border-radius: 3px;
-  background: repeating-linear-gradient(
-    0deg,
-    #e8ce92 0 5px,
-    #d9b76e 5px 10px
-  );
-}
-
-.candle-base {
-  position: absolute;
-  bottom: 2px;
-  left: 5px;
-  width: 32px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.candle-flame {
-  position: absolute;
-  top: 0;
-  left: 16px;
-  z-index: 3;
-  width: 13px;
-  height: 22px;
-  border-radius: 70% 35% 65% 35%;
-  background: #f6b84b;
-  box-shadow: 0 0 8px #f6b84b, 0 0 18px rgba(246, 184, 75, 0.8);
-  transform: rotate(45deg);
-  animation: candle-flicker 0.7s ease-in-out infinite alternate;
-}
-
-.candle-flame::after {
-  position: absolute;
-  top: 5px;
-  left: 4px;
-  width: 5px;
-  height: 10px;
-  border-radius: 70%;
-  background: #fff4bd;
-  content: '';
-}
-
-.birthday-candle.off .candle-flame {
-  opacity: 0;
-  animation: none;
-}
-
-.candle-message {
-  position: absolute;
-  right: 11%;
-  bottom: 5%;
-  z-index: 20;
-  color: #75613e;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
-  letter-spacing: 0.12em;
-}
-
-.candle-message.off {
-  color: var(--red-dark);
-}
-
-/* Wax seal */
-
-.seal {
+.wax-seal {
   position: absolute;
   top: 42%;
   left: 50%;
-  z-index: 30;
+  z-index: 25;
   display: flex;
-  width: 94px;
-  height: 94px;
+  width: 96px;
+  height: 96px;
   align-items: center;
   justify-content: center;
   border: 5px solid var(--red-dark);
   border-radius: 50%;
   background: var(--red);
   box-shadow:
-    0 8px 15px rgba(66, 23, 20, 0.35),
-    inset 0 2px 5px rgba(255, 255, 255, 0.25);
+    0 8px 16px rgba(60, 20, 20, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.24);
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: opacity 0.5s ease, transform 0.3s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.35s ease;
 }
 
-.seal:hover {
-  transform: translate(-50%, -50%) scale(1.07) rotate(-3deg);
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
 }
 
-.seal.hide {
+.wax-seal.is-hidden {
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -60%) scale(0.7);
 }
 
-.seal::before {
+.wax-seal::before {
   position: absolute;
   inset: 7px;
   border: 1px solid rgba(255, 220, 190, 0.7);
@@ -614,24 +299,24 @@ button {
   content: '';
 }
 
-.seal img {
-  width: 50px;
-  height: 50px;
+.wax-seal img {
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
-  filter: grayscale(0.6) sepia(0.2);
+  filter: grayscale(0.7) sepia(0.2);
 }
 
-.seal-label {
+.wax-seal span {
   position: absolute;
-  bottom: 11px;
-  color: #fff0d8;
+  bottom: 10px;
+  color: #ffe8c9;
   font-family: 'Cormorant Garamond', serif;
   font-size: 8px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
 }
 
-.envelope-caption {
+.envelope-label {
   position: absolute;
   right: 0;
   bottom: 15px;
@@ -640,207 +325,535 @@ button {
   color: #817358;
   font-family: 'DM Sans', sans-serif;
   font-size: 7px;
-  letter-spacing: 0.3em;
-  text-align: center;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
 }
 
-/* Headline and button */
+/* 標題 */
 
-.title {
-  margin-top: 52px;
+.main-title {
+  margin-top: 55px;
 }
 
-.title h1 {
+.main-title h1 {
   margin: 0;
   color: var(--paper);
-  font-size: clamp(23px, 4vw, 39px);
+  font-size: clamp(24px, 4vw, 40px);
   font-weight: 500;
   line-height: 1.65;
 }
 
-.subtitle {
-  margin-top: 13px;
-  color: #a9bac4;
+.main-title p {
+  margin: 14px 0 0;
+  color: var(--mist-blue);
   font-family: 'DM Sans', sans-serif;
   font-size: 9px;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.28em;
 }
 
-.open-button {
-  margin-top: 27px;
+.open-gift-button {
+  margin-top: 28px;
   border: 1px solid var(--gold);
-  padding: 13px 30px;
+  padding: 14px 31px;
   color: var(--ink);
   background: var(--gold);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
-  transition: transform 0.3s ease, background 0.3s ease;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
-.open-button:hover {
+.open-gift-button:hover {
   background: #dfc58c;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
-.open-button:disabled {
+.open-gift-button:disabled {
   cursor: wait;
   opacity: 0.7;
 }
 
 .hint {
-  margin-top: 15px;
+  margin-top: 16px;
   color: rgba(169, 186, 196, 0.75);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+/* =========================
+   生日特刊 Modal
+========================= */
+
+.magazine-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.magazine-modal.is-visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 15, 24, 0.9);
+}
+
+.magazine-card {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 92vw);
+  height: min(850px, 84vh);
+  transform: translateY(28px) scale(0.88);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magazine-modal.is-visible .magazine-card {
+  transform: translateY(0) scale(1);
+}
+
+.magazine-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 9px solid var(--cream);
+  background-color: #fcf8ec;
+  background-image: radial-gradient(#ddd2bd 0.6px, transparent 0.6px);
+  background-size: 7px 7px;
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(200, 169, 107, 0.6);
+}
+
+/* 雜誌文字 */
+
+.magazine-topline {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(8px, 1.5vw, 11px);
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.magazine-title {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.happy-letter {
+  display: inline-flex;
+  width: clamp(24px, 4.5vw, 42px);
+  height: clamp(27px, 5vw, 46px);
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 4vw, 35px);
+  font-weight: 600;
+}
+
+.navy-letter {
+  color: white;
+  background: var(--ink);
+}
+
+.blue-letter {
+  color: white;
+  background: var(--soft-blue);
+}
+
+.cream-letter {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.birthday-word {
+  margin-left: 6px;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 5vw, 50px);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.big-eighteen {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  z-index: 1;
+  color: var(--soft-blue);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(220px, 31vw, 360px);
+  font-weight: 600;
+  line-height: 0.85;
+  opacity: 0.46;
+  transform: translateX(-50%);
+}
+
+/* 人物照片 */
+
+.portrait-frame {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  z-index: 8;
+  width: 43%;
+  height: 56%;
+  transform: translateX(-50%);
+}
+
+.portrait-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 5px solid white;
+  object-fit: cover;
+  object-position: center 30%;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.party-hat {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  z-index: 10;
+  font-size: clamp(28px, 5vw, 48px);
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.portrait-tag {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  z-index: 12;
+  padding: 4px 13px;
+  color: white;
+  background: var(--soft-blue);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* 貼紙 */
+
+.balloon {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  width: 51px;
+  height: 65px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.balloon::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 48px;
+  background: rgba(23, 43, 58, 0.5);
+  content: '';
+}
+
+.balloon-one {
+  top: 10%;
+  left: 10%;
+  background: var(--gold);
+}
+
+.balloon-two {
+  top: 25%;
+  right: 10%;
+  background: var(--soft-blue);
+}
+
+.sticker-label {
+  position: absolute;
+  top: 31%;
+  left: 8%;
+  z-index: 7;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: #e8dcc7;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  transform: rotate(-9deg);
+}
+
+.sticker-badge {
+  position: absolute;
+  bottom: 33%;
+  left: 9%;
+  z-index: 7;
+  display: flex;
+  width: 66px;
+  height: 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--ink);
+  background: #f2e8d2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-14deg);
+}
+
+.sticker-badge strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+
+.date-card {
+  position: absolute;
+  top: 23%;
+  right: 6%;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px dashed #8497a3;
+  color: var(--ink);
+  background: #d9e2e7;
+  transform: rotate(4deg);
+}
+
+.date-card span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.17em;
+}
+
+.date-card strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.star {
+  position: absolute;
+  z-index: 6;
+  color: var(--ink);
+  font-size: clamp(28px, 5vw, 48px);
+}
+
+.star-one {
+  top: 43%;
+  left: 12%;
+}
+
+.star-two {
+  right: 12%;
+  bottom: 18%;
+}
+
+.star-three {
+  top: 17%;
+  right: 29%;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.handwritten-text {
+  position: absolute;
+  right: 8%;
+  bottom: 28%;
+  z-index: 9;
+  color: var(--ink);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(18px, 3vw, 30px);
+  transform: rotate(-6deg);
+}
+
+/* 蠟燭 */
+
+.birthday-candle {
+  position: absolute;
+  right: 17%;
+  bottom: 9%;
+  z-index: 20;
+  width: 48px;
+  height: 95px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.birthday-candle:hover {
+  transform: scale(1.08);
+}
+
+.candle-stick {
+  position: absolute;
+  bottom: 9px;
+  left: 14px;
+  width: 20px;
+  height: 58px;
+  border: 1px solid #a17d43;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    0deg,
+    #ead195 0 6px,
+    #d8b66d 6px 12px
+  );
+}
+
+.candle-base {
+  position: absolute;
+  bottom: 2px;
+  left: 5px;
+  width: 38px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.flame {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  z-index: 2;
+  width: 15px;
+  height: 26px;
+  border-radius: 70% 35% 65% 35%;
+  background: #f6b84b;
+  box-shadow:
+    0 0 10px #f6b84b,
+    0 0 23px rgba(246, 184, 75, 0.8);
+  transform: rotate(45deg);
+  animation: flicker 0.75s ease-in-out infinite alternate;
+}
+
+.flame::after {
+  position: absolute;
+  top: 6px;
+  left: 5px;
+  width: 5px;
+  height: 12px;
+  border-radius: 70%;
+  background: #fff5bd;
+  content: '';
+}
+
+.birthday-candle.is-off .flame {
+  opacity: 0;
+  animation: none;
+}
+
+.wish-text {
+  position: absolute;
+  right: 12%;
+  bottom: 5%;
+  z-index: 20;
+  color: #75613e;
   font-family: 'DM Sans', sans-serif;
   font-size: 8px;
   letter-spacing: 0.16em;
 }
 
-/* Open letter backdrop */
-
-body.letter-open::before {
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  display: block;
-  pointer-events: auto;
-  background: rgba(5, 15, 24, 0.88);
-  content: '';
+.wish-text.is-off {
+  color: var(--red-dark);
 }
 
-/* Open letter: JS moves .letter directly under body */
+/* 底部文字 */
 
-body > .letter.focus {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  z-index: 9001 !important;
-  display: block !important;
-  width: min(760px, 90vw) !important;
-  height: min(850px, 84vh) !important;
-  margin: 0 !important;
-  overflow: visible !important;
-  border: 9px solid #f5eddd !important;
-  background: var(--paper) !important;
-  box-shadow:
-    0 35px 100px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(200, 169, 107, 0.65) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translate(-50%, -50%) !important;
-  transition: none !important;
-  animation: reading-letter-in 0.7s ease both !important;
+.bottom-message {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  z-index: 12;
+  width: 100%;
+  color: var(--ink);
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
 }
 
-body > .letter.focus .magazine-cover {
-  width: 100% !important;
-  height: 100% !important;
-  border: 1px solid rgba(200, 169, 107, 0.75);
-}
+/* 關閉按鈕 */
 
-body > .letter.focus .letter-close {
-  position: absolute !important;
-  right: 0 !important;
-  bottom: -48px !important;
-  z-index: 9002 !important;
-  display: block !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-
-/* Close button */
-
-.letter-close {
+.close-magazine {
   position: absolute;
   right: 0;
-  bottom: -48px;
-  z-index: 20;
+  bottom: -52px;
+  z-index: 5;
   border: 1px solid var(--gold);
-  padding: 8px 15px;
+  padding: 9px 16px;
   color: var(--cream);
   background: var(--navy);
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  opacity: 0;
-  pointer-events: none;
 }
 
-.letter-close:hover {
+.close-magazine:hover {
   color: var(--ink);
   background: var(--gold);
 }
 
-/* Reserved second chapter */
+/* 第二章先隱藏 */
 
 .chapter-two {
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  color: var(--cream);
-  background: var(--navy);
-  text-align: center;
+  display: none;
 }
 
-.chapter-two h1 {
-  margin: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 8vw, 76px);
-  font-weight: 400;
-}
-
-.chapter-two p {
-  color: #a9bac4;
-  font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.14em;
-}
-
-/* Animations */
-
-@keyframes candle-flicker {
-  from {
-    opacity: 0.8;
-    transform: rotate(42deg) scale(0.94);
-  }
-
-  to {
-    opacity: 1;
-    transform: rotate(48deg) scale(1.06);
-  }
-}
-
-@keyframes reading-letter-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -46%) scale(0.9);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-/* Mobile */
+/* =========================
+   手機版
+========================= */
 
 @media (max-width: 600px) {
   .topbar {
-    padding: 18px 15px;
+    padding: 19px 16px;
     font-size: 8px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
   }
 
-  .topbar div:last-child {
+  .edition-number {
     display: none;
   }
 
-  .content {
+  .hero {
     padding: 85px 14px 38px;
   }
 
@@ -851,68 +864,132 @@ body > .letter.focus .letter-close {
   }
 
   .envelope-wrap {
-    width: min(490px, 94vw);
+    width: 94vw;
   }
 
-  .letter.show {
-    transform: translateY(-120px) scale(1);
+  .wax-seal {
+    width: 82px;
+    height: 82px;
   }
 
-  body > .letter.focus {
-    width: 92vw !important;
-    height: 70vh !important;
-    border-width: 6px !important;
+  .wax-seal img {
+    width: 43px;
+    height: 43px;
   }
 
-  body > .letter.focus .mag-big-number {
-    top: 18%;
-    font-size: 145px;
+  .main-title {
+    margin-top: 43px;
   }
 
-  body > .letter.focus .mag-photo-container {
-    bottom: 14%;
-    width: 44%;
-    height: 54%;
-  }
-
-  .mag-handwritten {
-    right: 4%;
-    bottom: 29%;
-    font-size: 13px;
-  }
-
-  .birthday-candle {
-    right: 11%;
-    bottom: 10%;
-    transform: scale(0.82);
-  }
-
-  .candle-message {
-    right: 6%;
-    bottom: 4%;
-    font-size: 6px;
-  }
-
-  .title {
-    margin-top: 42px;
-  }
-
-  .title h1 {
+  .main-title h1 {
     font-size: 22px;
   }
 
-  .subtitle {
+  .main-title p {
     font-size: 7px;
-    letter-spacing: 0.17em;
+    letter-spacing: 0.18em;
   }
 
-  .open-button {
+  .open-gift-button {
     padding: 12px 23px;
     font-size: 17px;
   }
 
-  body > .letter.focus .letter-close {
-    bottom: -43px !important;
+  .magazine-modal {
+    padding: 22px 10px;
+  }
+
+  .magazine-card {
+    width: 94vw;
+    height: 76vh;
+  }
+
+  .magazine-cover {
+    border-width: 6px;
+  }
+
+  .magazine-topline {
+    font-size: 6px;
+  }
+
+  .big-eighteen {
+    top: 18%;
+    font-size: 155px;
+  }
+
+  .portrait-frame {
+    bottom: 14%;
+    width: 46%;
+    height: 53%;
+  }
+
+  .date-card {
+    top: 23%;
+    right: 4%;
+    padding: 5px 9px;
+  }
+
+  .date-card span {
+    font-size: 5px;
+  }
+
+  .date-card strong {
+    font-size: 23px;
+  }
+
+  .sticker-badge {
+    left: 5%;
+    width: 44px;
+    height: 44px;
+    font-size: 5px;
+  }
+
+  .sticker-badge strong {
+    font-size: 15px;
+  }
+
+  .sticker-label {
+    left: 5%;
+    font-size: 5px;
+  }
+
+  .handwritten-text {
+    right: 4%;
+    bottom: 29%;
+    font-size: 14px;
+  }
+
+  .birthday-candle {
+    right: 9%;
+    bottom: 9%;
+    transform: scale(0.72);
+  }
+
+  .wish-text {
+    right: 5%;
+    bottom: 4%;
+    font-size: 5px;
+  }
+
+  .bottom-message {
+    font-size: 20px;
+  }
+
+  .close-magazine {
+    bottom: -46px;
+    font-size: 10px;
+  }
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.78;
+    transform: rotate(42deg) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(48deg) scale(1.06);
   }
 }
 
