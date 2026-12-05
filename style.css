@@ -796,3 +796,310 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+/* ===== 強制修正版：請貼在 style.css 最下面 ===== */
+
+html,
+body {
+  margin: 0 !important;
+  min-height: 100% !important;
+}
+
+body {
+  background: #0b1c2a !important;
+  overflow-x: hidden !important;
+}
+
+.invitation-page {
+  position: relative !important;
+  display: block !important;
+  min-height: 100vh !important;
+  overflow: hidden !important;
+  background: #0b1c2a !important;
+}
+
+.topbar {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  z-index: 50 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 24px 40px !important;
+  color: #a9bac4 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.content {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  min-height: 100vh !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 90px 20px 50px !important;
+  text-align: center !important;
+}
+
+.overline {
+  display: block !important;
+  margin-bottom: 28px !important;
+  color: #c8a96b !important;
+  font-size: 11px !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+}
+
+.envelope-wrap {
+  position: relative !important;
+  display: block !important;
+  width: min(560px, 90vw) !important;
+  height: auto !important;
+  perspective: 1000px !important;
+}
+
+.envelope {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 0 !important;
+  padding-bottom: 60.6% !important;
+  transform-style: preserve-3d !important;
+}
+
+.envelope-body {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: block !important;
+  overflow: hidden !important;
+  background: #f5eddd !important;
+  border: 1px solid #d9c9aa !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45) !important;
+}
+
+.envelope-body::before {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  background: #eee2cc !important;
+  clip-path: polygon(0 0, 50% 53%, 0 100%) !important;
+  content: '' !important;
+}
+
+.envelope-body::after {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: block !important;
+  background: #e8dcc7 !important;
+  clip-path: polygon(100% 0, 50% 53%, 100% 100%) !important;
+  content: '' !important;
+}
+
+.bottom-fold {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  display: block !important;
+  background: #f8f1e5 !important;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%) !important;
+}
+
+.paper-texture {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 6 !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+.flap {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 12 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 57% !important;
+  transform-origin: top center !important;
+  transform-style: preserve-3d !important;
+}
+
+.flap-front,
+.flap-back {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  backface-visibility: hidden !important;
+}
+
+.flap-front {
+  background: #f8f0e1 !important;
+  border: 1px solid #d0bd98 !important;
+  clip-path: polygon(0 0, 100% 0, 50% 100%) !important;
+}
+
+.flap-back {
+  background: #eadfc9 !important;
+  clip-path: polygon(0 0, 100% 0, 50% 92%) !important;
+  transform: rotateY(180deg) !important;
+}
+
+.letter {
+  position: absolute !important;
+  top: 6% !important;
+  left: 7% !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 86% !important;
+  height: 88% !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  background: #fffaf0 !important;
+  transform: translateY(30px) scale(0.96) !important;
+  transition: opacity 0.7s ease, transform 1.2s ease !important;
+}
+
+.letter.show {
+  z-index: 20 !important;
+  opacity: 1 !important;
+  transform: translateY(-175px) scale(1) !important;
+}
+
+.magazine-cover {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: #fcf8ec !important;
+}
+
+.mag-top-text,
+.mag-title,
+.mag-big-number,
+.mag-photo-container,
+.sticker-balloon,
+.sticker-star,
+.sticker-tag,
+.sticker-badge,
+.mag-date-tag,
+.mag-handwritten,
+.mag-bottom-text,
+.birthday-candle,
+.candle-message {
+  position: absolute !important;
+}
+
+.mag-top-text {
+  top: 4% !important;
+  left: 0 !important;
+  width: 100% !important;
+  color: #172b3a !important;
+  text-align: center !important;
+}
+
+.mag-title {
+  top: 9% !important;
+  left: 0 !important;
+  z-index: 5 !important;
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+.mag-big-number {
+  top: 17% !important;
+  left: 50% !important;
+  z-index: 1 !important;
+  color: #7895a7 !important;
+  font-size: 190px !important;
+  line-height: 1 !important;
+  opacity: 0.45 !important;
+  transform: translateX(-50%) !important;
+}
+
+.mag-photo-container {
+  bottom: 13% !important;
+  left: 50% !important;
+  z-index: 5 !important;
+  display: flex !important;
+  width: 42% !important;
+  height: 57% !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  transform: translateX(-50%) !important;
+}
+
+.mag-photo {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 4px solid white !important;
+  object-fit: cover !important;
+}
+
+.party-hat {
+  position: absolute !important;
+  top: -25px !important;
+  z-index: 8 !important;
+}
+
+.mag-photo-tag {
+  position: absolute !important;
+  bottom: -10px !important;
+  left: 50% !important;
+  z-index: 9 !important;
+  transform: translateX(-50%)
+生成回覆時出了問題，請重試。
+
+æªå 2026-12-05 æä¸8.53.05.png
+放大會變這樣
+GPT-6.1 Sol
+看到了。信紙其實已經放大了，問題是深色遮罩蓋在整個畫面上，所以信和按鈕都被壓暗了。
+
+請把這段 貼到 style.css 最底部，覆蓋原本閱讀模式的層級設定：
+
+css
+複製
+/* 修正放大閱讀時遮罩蓋住信紙的問題 */
+.invitation-page.letter-mode {
+  overflow: visible;
+}
+
+.invitation-page.letter-mode::after {
+  z-index: 1;
+}
+
+.invitation-page.letter-mode .content {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.invitation-page.letter-mode .envelope-wrap {
+  perspective: none;
+}
+
+.invitation-page.letter-mode .letter.focus {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: min(760px, 90vw);
+  height: min(850px, 84vh);
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.invitation-page.letter-mode .letter-close {
+  z-index: 110;
+}
