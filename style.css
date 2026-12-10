@@ -2156,21 +2156,511 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-/* 點擊按鈕後顯示第三章 */
-.wish-chapter.wish-open {
-  display: block !important;
-}
-/* 確保生日特刊開啟時顯示在所有內容上方 */
-.magazine-modal.is-visible {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  z-index: 9999 !important;
+/* =====================================================
+   第三章：18 歲願望氣球
+===================================================== */
+
+.go-wish-button {
+  position: relative;
+  z-index: 3;
+  display: block;
+  margin: 45px auto 0;
+  border: 1px solid #bd7188;
+  padding: 13px 24px;
+  color: #754f63;
+  background: #fff5e9;
+  box-shadow: 5px 6px 0 rgba(170, 102, 127, 0.18);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  transition: 0.3s ease;
 }
 
-.magazine-modal.is-visible .magazine-card {
-  visibility: visible !important;
-  opacity: 1 !important;
+.go-wish-button:hover {
+  color: white;
+  background: #bd7188;
+  transform: translateY(-2px);
 }
 
+.wish-chapter {
+  position: relative;
+  display: none;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 80px 5vw 100px;
+  color: #405b72;
+  background:
+    linear-gradient(
+      180deg,
+      #a8d3e8 0%,
+      #cde7ef 58%,
+      #f3e7d0 58%,
+      #f3e7d0 100%
+    );
+}
+
+.wish-chapter::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 20%, white 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 32%, white 0 1px, transparent 1px);
+  background-size: 120px 120px, 180px 180px;
+  content: '';
+  opacity: 0.35;
+}
+
+.wish-header {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.wish-kicker {
+  color: #6d8ba0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.42em;
+}
+
+.wish-header h2 {
+  margin: 14px 0 8px;
+  color: #3d5a72;
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(34px, 5vw, 62px);
+  font-weight: 500;
+}
+
+.wish-header p {
+  margin: 0;
+  color: #718b9d;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.wish-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  max-width: 1120px;
+  margin: 0 auto;
+  grid-template-columns: minmax(360px, 1fr) minmax(350px, 0.85fr);
+  align-items: center;
+  gap: clamp(35px, 7vw, 85px);
+}
+
+/* 天空 */
+
+.wish-sky {
+  position: relative;
+  height: 530px;
+  overflow: hidden;
+  border: 8px solid #f8f0df;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(127, 191, 220, 0.58),
+      rgba(225, 242, 245, 0.95)
+    );
+  box-shadow: 9px 12px 0 rgba(86, 123, 145, 0.2);
+}
+
+.sky-label {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: #628095;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.24em;
+}
+
+.sky-cloud {
+  position: absolute;
+  width: 105px;
+  height: 37px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.sky-cloud::before,
+.sky-cloud::after {
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+  content: '';
+}
+
+.sky-cloud::before {
+  top: -24px;
+  left: 19px;
+  width: 55px;
+  height: 55px;
+}
+
+.sky-cloud::after {
+  top: -17px;
+  right: 10px;
+  width: 43px;
+  height: 43px;
+}
+
+.cloud-one {
+  top: 75px;
+  left: 38px;
+}
+
+.cloud-two {
+  top: 180px;
+  right: 36px;
+  transform: scale(0.75);
+}
+
+/* 氣球 */
+
+.wish-balloon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  width: 150px;
+  height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff7ed;
+  background: #d95e7d;
+  filter: drop-shadow(10px 16px 12px rgba(83, 101, 125, 0.22));
+  transform: translate(-50%, -50%);
+}
+
+.wish-balloon::before {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 55px;
+  background: #718b9d;
+  content: '';
+}
+
+.balloon-heart {
+  clip-path: polygon(
+    50% 100%,
+    7% 53%,
+    4% 33%,
+    11% 16%,
+    26% 8%,
+    39% 10%,
+    50% 23%,
+    61% 10%,
+    74% 8%,
+    89% 16%,
+    96% 33%,
+    93% 53%
+  );
+}
+
+.balloon-round {
+  border-radius: 50%;
+  background: #d9a5b6;
+}
+
+.balloon-star {
+  background: #d5a548;
+  clip-path: polygon(
+    50% 0%,
+    61% 32%,
+    96% 32%,
+    68% 52%,
+    79% 88%,
+    50% 67%,
+    21% 88%,
+    32% 52%,
+    4% 32%,
+    39% 32%
+  );
+}
+
+.balloon-diamond {
+  background: #a97dbc;
+  clip-path: polygon(
+    50% 0%,
+    100% 50%,
+    50% 100%,
+    0% 50%
+  );
+}
+
+.preview-symbol {
+  margin-top: -12px;
+  font-size: 31px;
+}
+
+.preview-wish {
+  max-width: 105px;
+  margin-top: 13px;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.wish-balloon.is-launching {
+  animation: balloon-launch 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* 右側表單 */
+
+.wish-panel {
+  padding: 28px;
+  border: 1px solid #c4a7a1;
+  background: rgba(255, 249, 238, 0.95);
+  box-shadow: 10px 12px 0 rgba(86, 123, 145, 0.18);
+}
+
+.wish-step {
+  margin-bottom: 14px;
+  color: #806073;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.wish-style-list {
+  display: grid;
+  margin-bottom: 28px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.wish-style {
+  display: flex;
+  min-height: 82px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  color: #7b6370;
+  background: #f2eee5;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.wish-style:hover,
+.wish-style.is-selected {
+  border-color: #63809a;
+  background: #f9e0e6;
+  box-shadow: 0 3px 0 #63809a;
+  transform: translateY(-3px);
+}
+
+.style-icon {
+  color: #bd5272;
+  font-size: 27px;
+}
+
+.wish-style small {
+  margin-top: 8px;
+  font-size: 9px;
+}
+
+.wish-input {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border: 2px solid #574c4c;
+  padding: 15px;
+  outline: none;
+  color: #5d4853;
+  background: #fffdf7;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.wish-input:focus {
+  border-color: #bd6f88;
+  box-shadow: 0 0 0 3px rgba(189, 111, 136, 0.16);
+}
+
+.wish-counter {
+  margin-top: 6px;
+  color: #9b7b88;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  text-align: right;
+}
+
+.release-wish-button {
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  padding: 16px;
+  color: #fff8f1;
+  background: #d59aa8;
+  cursor: pointer;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.release-wish-button:hover:not(:disabled) {
+  background: #b86d84;
+  transform: translateY(-2px);
+}
+
+.release-wish-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.wish-note {
+  margin: 17px 0 0;
+  color: #9d7a89;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 完成訊息 */
+
+.wish-result {
+  position: relative;
+  z-index: 5;
+  display: none;
+  max-width: 500px;
+  margin: 50px auto 0;
+  padding: 28px;
+  border: 1px solid #c48ca0;
+  color: #6d4b5d;
+  background: rgba(255, 250, 239, 0.96);
+  text-align: center;
+}
+
+.wish-result.is-visible {
+  display: block;
+  animation: wish-result-in 0.7s ease both;
+}
+
+.wish-result span {
+  color: #b16a82;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.wish-result strong {
+  display: block;
+  margin: 12px 0;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.wish-result p {
+  color: #8a6878;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.wish-result button {
+  margin-top: 10px;
+  border: 1px solid #c48ca0;
+  padding: 9px 17px;
+  color: #754f63;
+  background: transparent;
+  cursor: pointer;
+}
+
+@keyframes balloon-launch {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  18% {
+    transform: translate(-50%, -45%) scale(1.08) rotate(-4deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -430%) scale(0.45) rotate(8deg);
+  }
+}
+
+@keyframes wish-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .wish-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .wish-sky,
+  .wish-panel {
+    width: min(560px, 94vw);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .wish-sky {
+    height: 460px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wish-chapter {
+    padding: 70px 14px;
+  }
+
+  .wish-header h2 {
+    font-size: 36px;
+  }
+
+  .wish-header p {
+    font-size: 11px;
+  }
+
+  .wish-sky {
+    height: 400px;
+  }
+
+  .wish-balloon {
+    width: 120px;
+    height: 145px;
+  }
+
+  .wish-panel {
+    padding: 19px;
+  }
+
+  .wish-style-list {
+    gap: 5px;
+  }
+
+  .wish-style {
+    min-height: 70px;
+  }
+
+  .wish-style small {
+    font-size: 8px;
+  }
+
+  .wish-input {
+    min-height: 125px;
+    font-size: 14px;
+  }
+}
