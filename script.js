@@ -79,5 +79,409 @@ document.addEventListener('DOMContentLoaded', function () {
   if(chapterTwo) chapterTwo.style.display='none';
   if(wishChapter) wishChapter.style.display='none';
   if(fortuneChapter) fortuneChapter.style.display='none';
+  /* =====================================================
+   第五、六章：包裝、裝飾拖曳與最後信件
+===================================================== */
+
+(function initGiftAndFinalLetter() {
+  const giftChapter =
+    document.getElementById('giftChapter');
+
+  const letterChapter =
+    document.getElementById('letterChapter');
+
+  const giftBoxWrapper =
+    document.getElementById('giftBoxWrapper');
+
+  const giftDecorLayer =
+    document.getElementById('giftDecorLayer');
+
+  const previewBox =
+    document.getElementById('previewBox');
+
+  const previewRibbonV =
+    document.getElementById('previewRibbonV');
+
+  const previewRibbonH =
+    document.getElementById('previewRibbonH');
+
+  const previewSticker =
+    document.getElementById('previewSticker');
+
+  const optionButtons =
+    document.querySelectorAll('.option-btn');
+
+  const decorSources =
+    document.querySelectorAll('.decor-source');
+
+  const clearDecorButton =
+    document.getElementById('clearDecorButton');
+
+  const finalEnvelopeWrapper =
+    document.getElementById('finalEnvelopeWrapper');
+
+  /* 初次進入網站時，不提前顯示第五、六章 */
+  if (
+    giftChapter &&
+    window.location.hash !== '#giftChapter'
+  ) {
+    giftChapter.style.display = 'none';
+  }
+
+  if (
+    letterChapter &&
+    window.location.hash !== '#letterChapter'
+  ) {
+    letterChapter.style.display = 'none';
+  }
+
+  /* 包裝紙、緞帶與中央貼紙 */
+  optionButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      const type = button.dataset.type;
+      const value = button.dataset.value;
+
+      document
+        .querySelectorAll(
+          `.option-btn[data-type="${type}"]`
+        )
+        .forEach(function (item) {
+          item.classList.remove('active');
+        });
+
+      button.classList.add('active');
+
+      if (type === 'paper' && previewBox) {
+        previewBox.style.setProperty(
+          '--box-color',
+          value
+        );
+      }
+
+      if (type === 'ribbon') {
+        if (previewRibbonV) {
+          previewRibbonV.style.setProperty(
+            '--ribbon-color',
+            value
+          );
+        }
+
+        if (previewRibbonH) {
+          previewRibbonH.style.setProperty(
+            '--ribbon-color',
+            value
+          );
+        }
+      }
+
+      if (type === 'sticker' && previewSticker) {
+        previewSticker.textContent = value;
+      }
+    });
+  });
+
+  if (!giftDecorLayer || !giftBoxWrapper) {
+    return;
+  }
+
+  const decorText = {
+    lace: '',
+    bow: '',
+    flower: '✿',
+    pearls: '',
+    star: '✦',
+    cloud: '☁',
+    label: 'WITH LOVE',
+    stamp: '18'
+  };
+
+  /* 限制裝飾位置，避免完全跑出禮物 */
+  function moveDecoration(item, x, y) {
+    const rect =
+      giftDecorLayer.getBoundingClientRect();
+
+    const xPercent = Math.max(
+      5,
+      Math.min(95, (x / rect.width) * 100)
+    );
+
+    const yPercent = Math.max(
+      5,
+      Math.min(95, (y / rect.height) * 100)
+    );
+
+    item.style.left = `${xPercent}%`;
+    item.style.top = `${yPercent}%`;
+  }
+
+  /* 新增一個裝飾 */
+  function addDecoration(type, x, y) {
+    const item = document.createElement('div');
+
+    item.className =
+      `placed-decor decor-${type}`;
+
+    item.innerHTML = `
+      <span class="decor-art">${decorText[type] || ''}</span>
+      <button
+        class="decor-remove"
+        type="button"
+        aria-label="刪除裝飾"
+      >×</button>
+    `;
+
+    giftDecorLayer.appendChild(item);
+
+    moveDecoration(item, x, y);
+
+    const removeButton =
+      item.querySelector('.decor-remove');
+
+    removeButton.addEventListener(
+      'pointerdown',
+      function (event) {
+        event.stopPropagation();
+      }
+    );
+
+    removeButton.addEventListener(
+      'click',
+      function (event) {
+        event.stopPropagation();
+        item.remove();
+      }
+    );
+
+    /* 雙擊也可以刪除 */
+    item.addEventListener(
+      'dblclick',
+      function () {
+        item.remove();
+      }
+    );
+
+    /* 移動已放置的裝飾 */
+    item.addEventListener(
+      'pointerdown',
+      function (event) {
+        if (
+          event.target.closest('.decor-remove')
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        const layerRect =
+          giftDecorLayer.getBoundingClientRect();
+
+        const itemRect =
+          item.getBoundingClientRect();
+
+        const offsetX =
+          event.clientX -
+          itemRect.left -
+          itemRect.width / 2;
+
+        const offsetY =
+          event.clientY -
+          itemRect.top -
+          itemRect.height / 2;
+
+        item.setPointerCapture(event.pointerId);
+
+        function onMove(moveEvent) {
+          moveDecoration(
+            item,
+            moveEvent.clientX -
+              layerRect.left -
+              offsetX,
+            moveEvent.clientY -
+              layerRect.top -
+              offsetY
+          );
+        }
+
+        function onUp() {
+          item.removeEventListener(
+            'pointermove',
+            onMove
+          );
+
+          item.removeEventListener(
+            'pointerup',
+            onUp
+          );
+
+          item.removeEventListener(
+            'pointercancel',
+            onUp
+          );
+        }
+
+        item.addEventListener(
+          'pointermove',
+          onMove
+        );
+
+        item.addEventListener(
+          'pointerup',
+          onUp
+        );
+
+        item.addEventListener(
+          'pointercancel',
+          onUp
+        );
+      }
+    );
+  }
+
+  /* 從貼紙庫點擊或拖曳 */
+  decorSources.forEach(function (source) {
+    source.addEventListener(
+      'pointerdown',
+      function (event) {
+        event.preventDefault();
+
+        const type =
+          source.dataset.decor;
+
+        const startX = event.clientX;
+        const startY = event.clientY;
+
+        let hasMoved = false;
+
+        source.setPointerCapture(
+          event.pointerId
+        );
+
+        function onMove(moveEvent) {
+          const distance = Math.hypot(
+            moveEvent.clientX - startX,
+            moveEvent.clientY - startY
+          );
+
+          if (distance > 7) {
+            hasMoved = true;
+          }
+        }
+
+        function onUp(upEvent) {
+          source.removeEventListener(
+            'pointermove',
+            onMove
+          );
+
+          source.removeEventListener(
+            'pointerup',
+            onUp
+          );
+
+          source.removeEventListener(
+            'pointercancel',
+            onUp
+          );
+
+          const layerRect =
+            giftDecorLayer.getBoundingClientRect();
+
+          const isInside =
+            upEvent.clientX >= layerRect.left &&
+            upEvent.clientX <= layerRect.right &&
+            upEvent.clientY >= layerRect.top &&
+            upEvent.clientY <= layerRect.bottom;
+
+          if (isInside) {
+            addDecoration(
+              type,
+              upEvent.clientX - layerRect.left,
+              upEvent.clientY - layerRect.top
+            );
+            return;
+          }
+
+          /* 單純點擊：放在中央附近 */
+          if (!hasMoved) {
+            addDecoration(
+              type,
+              layerRect.width *
+                (0.38 + Math.random() * 0.24),
+              layerRect.height *
+                (0.38 + Math.random() * 0.24)
+            );
+          }
+        }
+
+        source.addEventListener(
+          'pointermove',
+          onMove
+        );
+
+        source.addEventListener(
+          'pointerup',
+          onUp
+        );
+
+        source.addEventListener(
+          'pointercancel',
+          onUp
+        );
+      }
+    );
+  });
+
+  /* 清除全部裝飾 */
+  if (clearDecorButton) {
+    clearDecorButton.addEventListener(
+      'click',
+      function () {
+        giftDecorLayer.innerHTML = '';
+      }
+    );
+  }
+
+  /* 打開最後的信封 */
+  if (finalEnvelopeWrapper && letterChapter) {
+    function openFinalLetter() {
+      if (
+        letterChapter.classList.contains(
+          'is-opening'
+        ) ||
+        letterChapter.classList.contains(
+          'is-open'
+        )
+      ) {
+        return;
+      }
+
+      letterChapter.classList.add('is-opening');
+
+      setTimeout(function () {
+        letterChapter.classList.add('is-open');
+      }, 620);
+    }
+
+    finalEnvelopeWrapper.addEventListener(
+      'click',
+      openFinalLetter
+    );
+
+    /* 鍵盤 Enter／空白鍵也能開啟 */
+    finalEnvelopeWrapper.addEventListener(
+      'keydown',
+      function (event) {
+        if (
+          event.key === 'Enter' ||
+          event.key === ' '
+        ) {
+          event.preventDefault();
+          openFinalLetter();
+        }
+      }
+    );
+  }
+})();
+
   updateMemoryBoard();
 });
