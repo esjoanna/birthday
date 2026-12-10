@@ -197,85 +197,281 @@
     </div>
   </section>
 
-  <!-- 第五章：包裝禮物 -->
   <section class="gift-chapter" id="giftChapter">
-    <header class="gift-header">
-      <div class="gift-kicker">BIRTHDAY WORKSHOP · 05</div>
-      <h2>親手包裝最後一份禮物</h2>
-      <p>選一張包裝紙、一條緞帶和一枚貼紙，把最後的心意慢慢包好。</p>
-    </header>
 
-    <div class="gift-layout">
-      <!-- 左側預覽 -->
-      <div class="gift-preview-area">
-        <div class="gift-frame">
-          <div class="tape-sticker">HANDMADE<br>WITH LOVE</div>
-          <div class="gift-box-wrapper">
-            <div class="box-body" id="previewBox">
-              <div class="box-ribbon-v" id="previewRibbonV"></div>
-              <div class="box-ribbon-h" id="previewRibbonH"></div>
-              <div class="box-sticker" id="previewSticker">A·E</div>
+  <header class="gift-header">
+    <div class="gift-kicker">BIRTHDAY WORKSHOP · 05</div>
+    <h2>親手包裝最後一份禮物</h2>
+    <p>選好包裝，再把蕾絲、蝴蝶結和小裝飾拖到禮物上。</p>
+  </header>
+
+  <div class="gift-layout">
+
+    <!-- 禮物預覽 -->
+    <div class="gift-preview-area">
+      <div class="gift-frame">
+        <div class="tape-sticker">
+          HANDMADE<br>
+          WITH LOVE
+        </div>
+
+        <div class="gift-box-wrapper" id="giftBoxWrapper">
+          <div class="box-body" id="previewBox">
+
+            <div
+              class="box-ribbon-v"
+              id="previewRibbonV"
+            ></div>
+
+            <div
+              class="box-ribbon-h"
+              id="previewRibbonH"
+            ></div>
+
+            <div class="box-sticker" id="previewSticker">
+              A·E
             </div>
+
+            <!-- 拖曳裝飾會放在這裡 -->
+            <div
+              class="gift-decor-layer"
+              id="giftDecorLayer"
+            ></div>
           </div>
         </div>
       </div>
 
-      <!-- 右側選項 -->
-      <div class="gift-controls">
-        <!-- 包裝紙 -->
-        <div class="control-group">
-          <div class="control-title"><span>01 包裝紙</span><span class="check-icon">✓</span></div>
-          <div class="options-row">
-            <button class="option-btn active" data-type="paper" data-value="#e2e8ef"><div class="color-circle" style="background:#e2e8ef"></div><span>霧霾藍</span></button>
-            <button class="option-btn" data-type="paper" data-value="#f6dcd7"><div class="color-circle" style="background:#f6dcd7"></div><span>玫瑰粉</span></button>
-            <button class="option-btn" data-type="paper" data-value="#ebe2cf"><div class="color-circle" style="background:#ebe2cf"></div><span>奶油黃</span></button>
-          </div>
-        </div>
-
-        <!-- 緞帶 -->
-        <div class="control-group">
-          <div class="control-title"><span>02 緞帶</span><span class="check-icon">✓</span></div>
-          <div class="options-row">
-            <button class="option-btn active" data-type="ribbon" data-value="#2d4a6b"><div class="color-circle" style="background:#2d4a6b"></div><span>深海藍</span></button>
-            <button class="option-btn" data-type="ribbon" data-value="#d4af37"><div class="color-circle" style="background:#d4af37"></div><span>金色緞帶</span></button>
-            <button class="option-btn" data-type="ribbon" data-value="#c26a8a"><div class="color-circle" style="background:#c26a8a"></div><span>玫瑰緞帶</span></button>
-          </div>
-        </div>
-
-        <!-- 貼紙 -->
-        <div class="control-group">
-          <div class="control-title"><span>03 貼紙</span><span class="check-icon">✓</span></div>
-          <div class="options-row">
-            <button class="option-btn active" data-type="sticker" data-value="★"><div class="symbol-icon">★</div><span>幸運星</span></button>
-            <button class="option-btn" data-type="sticker" data-value="♥"><div class="symbol-icon">♥</div><span>小愛心</span></button>
-            <button class="option-btn" data-type="sticker" data-value="A·E"><div class="symbol-icon" style="font-size:12px">A·E</div><span>專屬印記</span></button>
-          </div>
-        </div>
-
-        <a href="#letterChapter" class="claim-gift-btn">去領取禮物 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 第六章：信封與信件 -->
-  <section class="letter-chapter" id="letterChapter">
-    
-    <!-- 信封畫面 (點擊後加上 is-open) -->
-    <div class="final-envelope-wrapper" id="finalEnvelopeWrapper">
-      <div class="final-envelope">
-        <div class="env-flap-top"></div>
-        <div class="env-body">
-          <div class="env-seal">W.L</div>
-        </div>
-        <p class="env-hint">點擊打開信封</p>
-      </div>
+      <p class="gift-preview-hint">
+        點擊裝飾可直接放上禮物，也可以拖曳調整位置。
+      </p>
     </div>
 
-    <!-- 米色信紙 -->
-    <div class="final-letter-content" id="finalLetterContent">
-      <div class="letter-header">
-        <span class="letter-date">2026.08.18 · FOR YOUR 18TH</span>
+    <!-- 包裝選項 -->
+    <div class="gift-controls">
+
+      <!-- 包裝紙 -->
+      <div class="control-group">
+        <div class="control-title">
+          <span>01 · 包裝紙</span>
+          <span>✓</span>
+        </div>
+
+        <div class="options-row">
+          <button class="option-btn active" type="button" data-type="paper" data-value="#b9cddd">
+            <span class="color-circle" style="background:#b9cddd"></span>
+            <span>霧霾藍</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="paper" data-value="#f2cbd3">
+            <span class="color-circle" style="background:#f2cbd3"></span>
+            <span>玫瑰粉</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="paper" data-value="#eee2c8">
+            <span class="color-circle" style="background:#eee2c8"></span>
+            <span>奶油黃</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="paper" data-value="#f8f4ec">
+            <span class="color-circle" style="background:#f8f4ec"></span>
+            <span>蕾絲白</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="paper" data-value="#d8cde4">
+            <span class="color-circle" style="background:#d8cde4"></span>
+            <span>薰衣草</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="paper" data-value="#ccd8ca">
+            <span class="color-circle" style="background:#ccd8ca"></span>
+            <span>鼠尾草</span>
+          </button>
+        </div>
       </div>
+
+      <!-- 緞帶 -->
+      <div class="control-group">
+        <div class="control-title">
+          <span>02 · 緞帶</span>
+          <span>✓</span>
+        </div>
+
+        <div class="options-row">
+          <button class="option-btn active" type="button" data-type="ribbon" data-value="#2d4a6b">
+            <span class="color-circle" style="background:#2d4a6b"></span>
+            <span>深海藍</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="ribbon" data-value="#c7a55a">
+            <span class="color-circle" style="background:#c7a55a"></span>
+            <span>奶油金</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="ribbon" data-value="#c98298">
+            <span class="color-circle" style="background:#c98298"></span>
+            <span>玫瑰粉</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="ribbon" data-value="#fffaf4">
+            <span class="color-circle" style="background:#fffaf4"></span>
+            <span>雪白色</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="ribbon" data-value="#a78fbd">
+            <span class="color-circle" style="background:#a78fbd"></span>
+            <span>夢幻紫</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="ribbon" data-value="#8d6b5b">
+            <span class="color-circle" style="background:#8d6b5b"></span>
+            <span>可可棕</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 中央貼紙 -->
+      <div class="control-group">
+        <div class="control-title">
+          <span>03 · 專屬貼紙</span>
+          <span>✓</span>
+        </div>
+
+        <div class="options-row">
+          <button class="option-btn active" type="button" data-type="sticker" data-value="A·E">
+            <span class="symbol-icon">A·E</span>
+            <span>專屬印記</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="sticker" data-value="★">
+            <span class="symbol-icon">★</span>
+            <span>幸運星</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="sticker" data-value="♥">
+            <span class="symbol-icon">♥</span>
+            <span>小愛心</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="sticker" data-value="18">
+            <span class="symbol-icon">18</span>
+            <span>十八歲</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="sticker" data-value="W.L">
+            <span class="symbol-icon">W.L</span>
+            <span>她的名字</span>
+          </button>
+
+          <button class="option-btn" type="button" data-type="sticker" data-value="♡">
+            <span class="symbol-icon">♡</span>
+            <span>蕾絲愛心</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 裝飾貼紙庫 -->
+  <div class="decor-workshop">
+    <div class="decor-workshop-title">
+      <span>04 · 蕾絲與裝飾貼紙</span>
+      <small>韓系 × 日系 × WISH CORE</small>
+    </div>
+
+    <div class="decor-palette">
+
+      <button class="decor-source" type="button" data-decor="lace">
+        <span class="decor-preview decor-lace"></span>
+        <small>蕾絲框</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="bow">
+        <span class="decor-preview decor-bow"></span>
+        <small>白蝴蝶結</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="flower">
+        <span class="decor-preview decor-flower">
+          <span class="decor-art">✿</span>
+        </span>
+        <small>小雛菊</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="pearls">
+        <span class="decor-preview decor-pearls"></span>
+        <small>珍珠鏈</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="star">
+        <span class="decor-preview decor-star">
+          <span class="decor-art">✦</span>
+        </span>
+        <small>許願星</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="cloud">
+        <span class="decor-preview decor-cloud">
+          <span class="decor-art">☁</span>
+        </span>
+        <small>夢幻雲</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="label">
+        <span class="decor-preview decor-label">
+          <span class="decor-art">WITH LOVE</span>
+        </span>
+        <small>手作標籤</small>
+      </button>
+
+      <button class="decor-source" type="button" data-decor="stamp">
+        <span class="decor-preview decor-stamp">
+          <span class="decor-art">18</span>
+        </span>
+        <small>生日郵戳</small>
+      </button>
+    </div>
+
+    <button
+      class="clear-decor-button"
+      id="clearDecorButton"
+      type="button"
+    >
+      清除所有裝飾
+    </button>
+  </div>
+
+  <a href="#letterChapter" class="claim-gift-btn">
+    包裝完成，去領取禮物 →
+  </a>
+</section>
+  
+ <!-- 第六章：最後的信封與信 -->
+<section class="letter-chapter" id="letterChapter">
+
+  <div
+    class="final-envelope-wrapper"
+    id="finalEnvelopeWrapper"
+    role="button"
+    tabindex="0"
+    aria-label="打開最後的信封"
+  >
+    <div class="final-envelope">
+      <div class="env-flap-top"></div>
+      <div class="env-body"></div>
+      <div class="env-seal">W.L</div>
+    </div>
+
+    <p class="env-hint">
+      點擊信封，打開最後的祝福
+    </p>
+  </div>
+
+  <article class="final-letter-content" id="finalLetterContent">
+    <div class="letter-header">
+      <span class="letter-date">
+        2026.12.11 · FOR YOUR 18TH
+      </span>
+    </div>
       <h2>親愛的王韋琳：</h2>
       <div class="letter-body">
           <p>在這個萬籟俱寂的深夜，看著桌上倒數的日期，我突然驚覺，你居然就要十八歲了。在這個人生的十字路口，在這個被試卷和焦慮填滿的備考期，有些話哪怕當面說會顯得肉麻，我也一定要寫在信里，慢慢講給你聽。</p>
