@@ -1101,3 +1101,131 @@ button:focus-visible {
   .letter-paper { padding: 40px 25px; }
   .letter-body { font-size: 14px; line-height: 2; }
 }
+/* =====================================================
+   第五章：包裝禮物
+===================================================== */
+.gift-chapter {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 5vw;
+  background: #f9f5ec;
+  background-image: radial-gradient(#d4c5b7 0.6px, transparent 0.6px);
+  background-size: 15px 15px;
+}
+.gift-chapter:target { display: block !important; }
+
+.gift-header { text-align: center; margin-bottom: 40px; }
+.gift-kicker { color: #8a6b57; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.42em; }
+.gift-header h2 { margin: 14px 0 7px; color: #574438; font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5vw, 68px); font-weight: 500; }
+.gift-header p { margin: 0; color: #8a786b; font-family: 'Noto Serif TC', serif; font-size: 13px; }
+
+.gift-layout { display: grid; max-width: 1000px; margin: 0 auto; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+/* 左側預覽 */
+.gift-preview-area { display: flex; justify-content: center; }
+.gift-frame {
+  position: relative;
+  width: 100%; max-width: 380px;
+  aspect-ratio: 1 / 1;
+  border: 12px solid #9e6d51;
+  background: #fff9ed;
+  box-shadow: 10px 10px 0 rgba(158, 109, 81, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tape-sticker {
+  position: absolute; top: -15px; left: -15px;
+  background: #fef08a; color: #854d0e;
+  padding: 10px 15px; font-family: 'Caveat', cursive; font-size: 20px;
+  transform: rotate(-10deg); box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+.gift-box-wrapper { width: 60%; aspect-ratio: 1; position: relative; perspective: 600px; }
+.box-body {
+  width: 100%; height: 100%;
+  background: var(--box-color, #e2e8ef);
+  box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.1);
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.box-ribbon-v { position: absolute; top: 0; bottom: 0; left: 40%; width: 20%; background: var(--ribbon-color, #2d4a6b); transition: background 0.3s; }
+.box-ribbon-h { position: absolute; top: 40%; left: 0; right: 0; height: 20%; background: var(--ribbon-color, #2d4a6b); transition: background 0.3s; }
+.box-sticker {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 50px; height: 50px; background: #fffaf0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #573b4c; font-weight: bold; font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 2; transition: 0.3s;
+}
+
+/* 右側選單 */
+.gift-controls { background: #fdfaf3; border: 1px solid #dcd2c3; padding: 30px; box-shadow: 8px 8px 0 rgba(0,0,0,0.05); }
+.control-group { margin-bottom: 25px; }
+.control-title { display: flex; justify-content: space-between; font-size: 12px; color: #7a685b; margin-bottom: 12px; letter-spacing: 0.1em; }
+.options-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.option-btn { background: #f3efe5; border: 1px solid transparent; padding: 12px 5px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; }
+.option-btn:hover { background: #ebe5d8; }
+.option-btn.active { border-color: #2d4a6b; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.color-circle { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+.symbol-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: #573b4c; font-size: 16px; }
+.option-btn span { font-size: 10px; color: #7a685b; }
+.claim-gift-btn {
+  display: block; text-align: center; text-decoration: none;
+  margin-top: 30px; padding: 16px; background: #a8bccf; color: #fff;
+  font-family: 'Noto Serif TC', serif; font-size: 15px; border: 1px solid #819db5; transition: 0.3s;
+}
+.claim-gift-btn:hover { background: #819db5; transform: translateY(-2px); }
+
+/* =====================================================
+   第六章：信封與信
+===================================================== */
+.letter-chapter {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: #eae0d5;
+  background-image: radial-gradient(#d4c5b7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.letter-chapter:target { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+
+/* 信封設計 */
+.final-envelope-wrapper { cursor: pointer; transition: 0.5s ease; position: relative; z-index: 2; }
+.final-envelope {
+  position: relative; width: min(500px, 90vw); aspect-ratio: 1.6 / 1;
+  background: #f4ead5; border: 2px solid #d8c8b3; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.env-flap-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 55%;
+  background: #ebdcc5; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top; transition: transform 0.8s ease; z-index: 3;
+}
+.env-body { position: absolute; inset: 0; background: #f4ead5; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.env-seal { width: 60px; height: 60px; background: #b84743; color: #ffe8c9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; box-shadow: inset 0 2px 5px rgba(255,255,255,0.2); }
+.env-hint { text-align: center; margin-top: 20px; color: #8a6b57; font-size: 12px; letter-spacing: 0.2em; }
+
+/* 點擊後打開的狀態 */
+.letter-chapter.is-open .env-flap-top { transform: rotateX(180deg); z-index: 1; }
+.letter-chapter.is-open .final-envelope-wrapper { transform: translateY(-50px) scale(0.9); opacity: 0; pointer-events: none; position: absolute; }
+
+/* 信紙出現 */
+.final-letter-content {
+  width: min(700px, 95vw); background: #fffaf2; padding: 60px clamp(30px, 8vw, 80px);
+  box-shadow: 0 20px 50px rgba(90, 70, 50, 0.15), 0 0 0 1px rgba(200, 180, 160, 0.3);
+  color: #4a3b32; opacity: 0; transform: translateY(50px); transition: 0.8s ease 0.4s; position: absolute;
+}
+.letter-chapter.is-open .final-letter-content { opacity: 1; transform: translateY(0); position: relative; }
+
+.letter-header { text-align: right; margin-bottom: 40px; border-bottom: 1px solid #e0d4c8; padding-bottom: 15px; }
+.letter-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #9c8270; }
+.final-letter-content h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 4vw, 36px); color: #573b4c; margin-bottom: 30px; }
+.letter-body { font-size: 15px; line-height: 2.2; color: #5a4a41; }
+.letter-body p { margin-bottom: 20px; text-indent: 2em; }
+.letter-footer { margin-top: 60px; text-align: right; font-size: 15px; color: #5a4a41; }
+.signature { font-family: 'Caveat', cursive; font-size: 32px; color: #573b4c; margin-top: 10px; }
+
+@media (max-width: 800px) {
+  .gift-layout { grid-template-columns: 1fr; }
+  .gift-frame { max-width: 300px; margin: 0 auto; }
+}
+
