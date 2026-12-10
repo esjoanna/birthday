@@ -13,7 +13,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=21">
 </head>
 
 <body>
@@ -27,7 +27,6 @@
     </header>
 
     <section class="hero">
-
       <div class="overline">A Private Invitation</div>
 
       <div class="envelope-wrap" id="envelopeWrap">
@@ -89,7 +88,7 @@
   </main>
 
 
-  <!-- 第一章：放大生日特刊 -->
+  <!-- 第一章：生日特刊 -->
   <section
     class="magazine-modal"
     id="magazineModal"
@@ -335,7 +334,11 @@
 
 
   <!-- 第三章：18 歲生日願望 -->
-  <section class="wish-chapter" id="wishChapter">
+  <section
+    class="wish-chapter"
+    id="wishChapter"
+    aria-hidden="true"
+  >
 
     <header class="wish-header">
       <div class="wish-kicker">
@@ -364,6 +367,7 @@
           id="wishBalloonPreview"
         >
           <span class="preview-symbol">♥</span>
+
           <span class="preview-wish" id="previewWish">
             你的願望
           </span>
@@ -455,146 +459,16 @@
       <span>18 YEARS OLD</span>
       <strong>你的願望已經飛上天空。</strong>
 
+      <p>
+        願 18 歲的你，勇敢、自由，成為你想成為的人。
+      </p>
+
       <button id="writeAnotherWish" type="button">
         再寫一個願望
       </button>
     </div>
   </section>
-<!-- 第三章：18 歲願望氣球 -->
-<section class="wish-chapter" id="wishChapter">
 
-  <header class="wish-header">
-    <div class="wish-kicker">
-      BIRTHDAY WISH POOL · 03
-    </div>
-
-    <h2>把 18 歲的願望放飛</h2>
-
-    <p>
-      選一顆氣球，寫下想送給未來的願望。
-    </p>
-  </header>
-
-  <div class="wish-layout">
-
-    <!-- 氣球天空 -->
-    <div class="wish-sky">
-
-      <div class="sky-cloud cloud-one"></div>
-      <div class="sky-cloud cloud-two"></div>
-
-      <div
-        class="wish-balloon balloon-heart"
-        id="wishBalloonPreview"
-      >
-        <span class="preview-symbol">♥</span>
-
-        <span class="preview-wish" id="previewWish">
-          你的願望
-        </span>
-      </div>
-
-      <div class="sky-label">
-        WISHES IN THE SKY · 18
-      </div>
-    </div>
-
-    <!-- 願望設定 -->
-    <div class="wish-panel">
-
-      <div class="wish-step">
-        01 · 選擇你的氣球
-      </div>
-
-      <div class="wish-style-list">
-
-        <button
-          class="wish-style is-selected"
-          type="button"
-          data-style="heart"
-          data-symbol="♥"
-        >
-          <span class="style-icon">♥</span>
-          <small>愛心氣球</small>
-        </button>
-
-        <button
-          class="wish-style"
-          type="button"
-          data-style="round"
-          data-symbol="●"
-        >
-          <span class="style-icon">●</span>
-          <small>圓形氣球</small>
-        </button>
-
-        <button
-          class="wish-style"
-          type="button"
-          data-style="star"
-          data-symbol="★"
-        >
-          <span class="style-icon">★</span>
-          <small>星星氣球</small>
-        </button>
-
-        <button
-          class="wish-style"
-          type="button"
-          data-style="diamond"
-          data-symbol="◆"
-        >
-          <span class="style-icon">◆</span>
-          <small>菱形氣球</small>
-        </button>
-      </div>
-
-      <div class="wish-step">
-        02 · 寫下 18 歲的願望
-      </div>
-
-      <textarea
-        class="wish-input"
-        id="wishInput"
-        maxlength="80"
-        placeholder="例如：希望 18 歲的自己，可以一直做喜歡的事……"
-      ></textarea>
-
-      <div class="wish-counter">
-        <span id="wishCounter">0</span> / 80
-      </div>
-
-      <button
-        class="release-wish-button"
-        id="releaseWishButton"
-        type="button"
-        disabled
-      >
-        放飛願望，成為星星 →
-      </button>
-
-      <p class="wish-note" id="wishNote">
-        願望會被好好收藏在這片天空裡。
-      </p>
-    </div>
-  </div>
-
-  <div class="wish-result" id="wishResult">
-    <span>18 YEARS OLD</span>
-
-    <strong>
-      你的願望已經飛上天空。
-    </strong>
-
-    <p>
-      願 18 歲的你，勇敢、自由，成為你想成為的人。
-    </p>
-
-    <button id="writeAnotherWish" type="button">
-      再寫一個願望
-    </button>
-  </div>
-</section>
 
   <!-- 第二章：回憶信 -->
   <div
@@ -653,6 +527,6 @@
     </article>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=21"></script>
 </body>
 </html>
