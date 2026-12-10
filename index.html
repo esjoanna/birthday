@@ -235,9 +235,13 @@
     </div>
 
     <div class="chapter-navigation">
-      <button class="go-fortune-button" id="goFortuneButton" type="button">
-        抽 3 支幸運籤 →
-      </button>
+<a
+  class="go-fortune-button"
+  href="#fortuneChapter"
+>
+  抽 3 支幸運籤 →
+</a>
+
     </div>
   </section>
 
@@ -315,48 +319,6 @@
   </div>
 
 <script src="./script.js?v=22"></script>
-
-<script>
-(function () {
-  const fortuneButton = document.getElementById('goFortuneButton');
-  const fortuneChapter = document.getElementById('fortuneChapter');
-
-  if (!fortuneButton || !fortuneChapter) {
-    console.error('找不到抽籤按鈕或 fortuneChapter');
-    return;
-  }
-
-  fortuneButton.onclick = function (event) {
-    event.preventDefault();
-
-    /* 顯示第四章 */
-    fortuneChapter.classList.add('fortune-open');
-    fortuneChapter.style.setProperty(
-      'display',
-      'block',
-      'important'
-    );
-    fortuneChapter.setAttribute('aria-hidden', 'false');
-
-    /* 避免前一章的 Modal 鎖住捲動 */
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
-
-    /* 顯示後再計算位置並跳轉 */
-    setTimeout(function () {
-      const targetTop =
-        fortuneChapter.getBoundingClientRect().top +
-        window.pageYOffset;
-
-      window.scrollTo({
-        top: targetTop,
-        behavior: 'smooth'
-      });
-    }, 150);
-  };
-})();
-</script>
-
 </body>
 
 </html>
