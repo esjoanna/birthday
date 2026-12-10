@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>王韋琳的生日特刊</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,26 +11,17 @@
 </head>
 
 <body>
-
-  <!-- ===================================================== -->
   <!-- 第一章：生日邀請函 -->
-  <!-- ===================================================== -->
   <main class="invitation-page" id="invitationPage">
     <header class="topbar">
       <div class="club-name">The Birthday Club</div>
       <div class="edition-number">No. 01 / Invitation</div>
     </header>
-
     <section class="hero">
       <div class="overline">A Private Invitation</div>
-
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope">
-          <div class="envelope-letter">
-            <div class="preview-paper">
-              <span>FOR YOU</span>
-            </div>
-          </div>
+          <div class="envelope-letter"><div class="preview-paper"><span>FOR YOU</span></div></div>
           <div class="envelope-body">
             <div class="envelope-left-fold"></div>
             <div class="envelope-right-fold"></div>
@@ -39,128 +29,83 @@
             <div class="envelope-texture"></div>
           </div>
           <div class="envelope-flap" id="envelopeFlap">
-            <div class="flap-front"></div>
-            <div class="flap-back"></div>
+            <div class="flap-front"></div><div class="flap-back"></div>
           </div>
-
           <button class="wax-seal" id="waxSeal" type="button" aria-label="打開生日邀請函">
-            <img src="wailin.jpg" alt="王韋琳童年照片">
-            <span>W · L</span>
+            <img src="wailin.jpg" alt="王韋琳童年照片"><span>W · L</span>
           </button>
-
-          <div class="envelope-label">
-            Private Correspondence
-          </div>
+          <div class="envelope-label">Private Correspondence</div>
         </div>
       </div>
-
       <div class="main-title">
         <h1>一份只為「王韋琳」<br>發行的生日特刊</h1>
         <p>A SPECIAL EDITION JUST FOR YOU</p>
       </div>
-
-      <button class="open-gift-button" id="openGiftButton" type="button">
-        拆開這份禮物 →
-      </button>
-
+      <button class="open-gift-button" id="openGiftButton" type="button">拆開這份禮物 →</button>
       <div class="hint">TAP THE SEAL TO BEGIN</div>
     </section>
   </main>
 
-  <!-- 第一章：放大生日特刊 Modal -->
+  <!-- 第一章：生日特刊 Modal -->
   <section class="magazine-modal" id="magazineModal" aria-hidden="true">
     <div class="modal-backdrop"></div>
     <div class="magazine-card" role="dialog" aria-label="王韋琳的生日特刊">
       <div class="magazine-cover">
         <div class="magazine-topline">✦ HEY, BIRTHDAY GIRL! ✦</div>
         <div class="magazine-title">
-          <span class="happy-letter navy-letter">H</span>
-          <span class="happy-letter blue-letter">A</span>
-          <span class="happy-letter cream-letter">P</span>
-          <span class="happy-letter navy-letter">P</span>
-          <span class="happy-letter blue-letter">Y</span>
-          <span class="birthday-word">birthday!</span>
+          <span class="happy-letter navy-letter">H</span><span class="happy-letter blue-letter">A</span>
+          <span class="happy-letter cream-letter">P</span><span class="happy-letter navy-letter">P</span>
+          <span class="happy-letter blue-letter">Y</span><span class="birthday-word">birthday!</span>
         </div>
         <div class="big-eighteen">18</div>
-        <div class="balloon balloon-one"><span>18</span></div>
-        <div class="balloon balloon-two"><span>★</span></div>
+        <div class="balloon balloon-one"><span>18</span></div><div class="balloon balloon-two"><span>★</span></div>
         <div class="sticker-label">BEAUTIFUL GIRL</div>
         <div class="sticker-badge">ORIGINAL<strong>18</strong>LIMITED</div>
         <div class="date-card"><span>BIRTHDAY</span><strong>18</strong></div>
-        <div class="star star-one">★</div>
-        <div class="star star-two">★</div>
-        <div class="star star-three">✦</div>
+        <div class="star star-one">★</div><div class="star star-two">★</div><div class="star star-three">✦</div>
         <div class="handwritten-text">Still my favorite...</div>
-        
         <div class="portrait-frame">
           <img src="wailin.jpg" alt="王韋琳童年照片">
-          <div class="party-hat">🎉</div>
-          <div class="portrait-tag">MY BABY</div>
+          <div class="party-hat">🎉</div><div class="portrait-tag">MY BABY</div>
         </div>
-
         <button class="birthday-candle" id="birthdayCandle" type="button" aria-label="熄滅生日蠟燭">
-          <span class="flame"></span>
-          <span class="candle-stick"></span>
-          <span class="candle-base"></span>
+          <span class="flame"></span><span class="candle-stick"></span><span class="candle-base"></span>
         </button>
-
         <div class="wish-text" id="wishText">MAKE A WISH</div>
         <div class="bottom-message">給 我的寶貝</div>
       </div>
-
-      <button class="next-chapter-button" id="nextChapterButton" type="button">
-        進入回憶扭蛋機 →
-      </button>
-      <button class="close-magazine" id="closeMagazine" type="button">
-        關閉信件 ×
-      </button>
+      <button class="next-chapter-button" id="nextChapterButton" type="button">進入回憶扭蛋機 →</button>
+      <button class="close-magazine" id="closeMagazine" type="button">關閉信件 ×</button>
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 第二章：粉色回憶扭蛋機 -->
-  <!-- ===================================================== -->
+  <!-- 第二章：扭蛋機 -->
   <section class="chapter-two" id="chapterTwo">
     <header class="memory-header">
       <div class="memory-small-title">MEMORY CAPSULE · 02</div>
       <h2>轉出一顆屬於我們的回憶</h2>
       <p>每一顆扭蛋裡，都藏著一件只屬於我們的小事。</p>
     </header>
-
     <div class="memory-layout">
       <div class="capsule-machine-area">
         <div class="capsule-machine">
           <div class="machine-globe">
             <div class="globe-shine"></div>
-            <div class="capsule capsule-pink capsule-1"><span>♡</span></div>
-            <div class="capsule capsule-yellow capsule-2"><span>18</span></div>
-            <div class="capsule capsule-purple capsule-3"><span>✦</span></div>
-            <div class="capsule capsule-blue capsule-4"><span>★</span></div>
-            <div class="capsule capsule-coral capsule-5"><span>1</span></div>
-            <div class="capsule capsule-rose capsule-6"><span>♡</span></div>
+            <div class="capsule capsule-pink capsule-1"><span>♡</span></div><div class="capsule capsule-yellow capsule-2"><span>18</span></div>
+            <div class="capsule capsule-purple capsule-3"><span>✦</span></div><div class="capsule capsule-blue capsule-4"><span>★</span></div>
+            <div class="capsule capsule-coral capsule-5"><span>1</span></div><div class="capsule capsule-rose capsule-6"><span>♡</span></div>
           </div>
           <div class="machine-body">
             <div class="machine-decoration"></div>
-            <button class="machine-handle" id="machineHandle" type="button" aria-label="轉動扭蛋機">
-              <span>↻</span>
-            </button>
-            <div class="machine-handle-label">TURN TO REMEMBER</div>
-            <div class="machine-output"><span>MEMORY</span></div>
+            <button class="machine-handle" id="machineHandle" type="button" aria-label="轉動扭蛋機"><span>↻</span></button>
+            <div class="machine-handle-label">TURN TO REMEMBER</div><div class="machine-output"><span>MEMORY</span></div>
           </div>
-          <div class="machine-base">
-            <span>♡</span>
-            <strong>MEMORY MACHINE</strong>
-            <span>♡</span>
-          </div>
+          <div class="machine-base"><span>♡</span><strong>MEMORY MACHINE</strong><span>♡</span></div>
         </div>
         <p class="machine-hint">TURN THE HANDLE TO RELEASE A MEMORY</p>
       </div>
-
       <div class="memory-board">
-        <div class="board-top">
-          <span>COLLECTION SHELF</span>
-          <strong><span id="openedCount">00</span> / 06</strong>
-        </div>
+        <div class="board-top"><span>COLLECTION SHELF</span><strong><span id="openedCount">00</span> / 06</strong></div>
         <div class="memory-grid">
           <button class="memory-slot" data-memory-id="0" type="button"><span>?</span><small>LOCKED</small></button>
           <button class="memory-slot" data-memory-id="1" type="button"><span>?</span><small>LOCKED</small></button>
@@ -169,151 +114,170 @@
           <button class="memory-slot" data-memory-id="4" type="button"><span>?</span><small>LOCKED</small></button>
           <button class="memory-slot" data-memory-id="5" type="button"><span>?</span><small>LOCKED</small></button>
         </div>
-        <div class="empty-board-message" id="emptyBoardMessage">
-          轉動扭蛋機，開始收藏我們的回憶。
-        </div>
+        <div class="empty-board-message" id="emptyBoardMessage">轉動扭蛋機，開始收藏我們的回憶。</div>
       </div>
     </div>
-
-    <button class="go-wish-button" id="goWishButton" type="button">
-      寫下 18 歲的願望 →
-    </button>
+    <button class="go-wish-button" id="goWishButton" type="button">寫下 18 歲的願望 →</button>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 第三章：18 歲生日願望 -->
-  <!-- ===================================================== -->
+  <!-- 第三章：願望氣球 -->
   <section class="wish-chapter" id="wishChapter">
     <header class="wish-header">
       <div class="wish-kicker">BIRTHDAY WISH POOL · 03</div>
       <h2>把 18 歲的願望放飛</h2>
       <p>選一顆氣球，寫下你想送給未來的願望。</p>
     </header>
-
     <div class="wish-layout">
       <div class="wish-sky">
-        <div class="sky-cloud cloud-one"></div>
-        <div class="sky-cloud cloud-two"></div>
+        <div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div>
         <div class="sky-label">WISHES IN THE SKY · 18</div>
         <div class="wish-balloon-preview balloon-heart" id="wishBalloonPreview">
-          <span class="preview-symbol">♥</span>
-          <span class="preview-wish" id="previewWish">你的願望</span>
+          <span class="preview-symbol">♥</span><span class="preview-wish" id="previewWish">你的願望</span>
         </div>
         <div class="sky-ground"></div>
       </div>
-
       <div class="wish-panel">
         <div class="wish-step">01 · 選擇你的氣球</div>
         <div class="wish-style-list">
-          <button class="wish-style is-selected" type="button" data-style="heart" data-symbol="♥">
-            <span class="style-icon">♥</span><small>愛心氣球</small>
-          </button>
-          <button class="wish-style" type="button" data-style="round" data-symbol="●">
-            <span class="style-icon">●</span><small>圓形氣球</small>
-          </button>
-          <button class="wish-style" type="button" data-style="star" data-symbol="★">
-            <span class="style-icon">★</span><small>星星氣球</small>
-          </button>
-          <button class="wish-style" type="button" data-style="diamond" data-symbol="◆">
-            <span class="style-icon">◆</span><small>菱形氣球</small>
-          </button>
+          <button class="wish-style is-selected" type="button" data-style="heart" data-symbol="♥"><span class="style-icon">♥</span><small>愛心氣球</small></button>
+          <button class="wish-style" type="button" data-style="round" data-symbol="●"><span class="style-icon">●</span><small>圓形氣球</small></button>
+          <button class="wish-style" type="button" data-style="star" data-symbol="★"><span class="style-icon">★</span><small>星星氣球</small></button>
+          <button class="wish-style" type="button" data-style="diamond" data-symbol="◆"><span class="style-icon">◆</span><small>菱形氣球</small></button>
         </div>
-
         <div class="wish-step">02 · 寫下 18 歲的願望</div>
         <textarea class="wish-input" id="wishInput" maxlength="80" placeholder="例如：希望新的 18 歲，可以一直做喜歡的事……"></textarea>
         <div class="wish-counter"><span id="wishCounter">0</span> / 80</div>
-
-        <button class="release-wish-button" id="releaseWishButton" type="button" disabled>
-          放飛願望，成為星星 →
-        </button>
+        <button class="release-wish-button" id="releaseWishButton" type="button" disabled>放飛願望，成為星星 →</button>
         <p class="wish-note" id="wishNote">願望會被好好收藏在這片天空裡。</p>
       </div>
     </div>
-
     <div class="wish-result" id="wishResult">
-      <span>18 YEARS OLD</span>
-      <strong>你的願望已經飛上天空。</strong>
+      <span>18 YEARS OLD</span><strong>你的願望已經飛上天空。</strong>
       <button id="writeAnotherWish" type="button">再寫一個願望</button>
     </div>
-
     <div class="chapter-navigation">
-      <button class="go-fortune-button" id="goFortuneButton" type="button">抽 3 支幸運籤 →</button>
+      <a href="#fortuneChapter" class="go-fortune-button">抽 3 支幸運籤 →</a>
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 第四章：幸運籤與信 -->
-  <!-- ===================================================== -->
+  <!-- 第四章：幸運籤 -->
   <section class="fortune-chapter" id="fortuneChapter">
     <header class="fortune-header">
       <div class="fortune-kicker">BIRTHDAY FORTUNE · 04</div>
       <h2>抽取 18 歲的三支幸運籤</h2>
       <p>從籤筒中隨機抽取，收下新一歲的好運。</p>
     </header>
-
     <div class="fortune-layout">
       <div class="fortune-sticks-area">
         <div class="sticks-container" id="sticksContainer">
-          <div class="fortune-stick stick-1"><span>籤號一</span></div>
-          <div class="fortune-stick stick-2"><span>籤號二</span></div>
-          <div class="fortune-stick stick-3"><span>籤號三</span></div>
+          <div class="fortune-stick stick-1"><span>成績up</span></div>
+          <div class="fortune-stick stick-2"><span>越來越可愛</span></div>
+          <div class="fortune-stick stick-3"><span>財源滾滾</span></div>
         </div>
-
         <div class="fortune-cup">
-          <div class="cup-number">18</div>
-          <div class="cup-label">BIRTHDAY</div>
-          <div class="cup-label">FORTUNE</div>
+          <div class="cup-number">18</div><div class="cup-label">BIRTHDAY</div><div class="cup-label">FORTUNE</div>
         </div>
-
-        <button class="draw-fortune-button" id="drawFortuneButton" type="button">
-          抽第一支籤
-        </button>
+        <button class="draw-fortune-button" id="drawFortuneButton" type="button">抽第一支籤</button>
       </div>
-
       <div class="fortune-result-area">
-        <div class="archive-top">
-          <span>FORTUNE ARCHIVE</span>
-          <strong><span id="drawnCount">00</span> / 03</strong>
-        </div>
-
+        <div class="archive-top"><span>FORTUNE ARCHIVE</span><strong><span id="drawnCount">00</span> / 03</strong></div>
         <div class="fortune-card" id="fortuneCard">
-          <div class="card-icon">↑</div>
-          <div class="card-small-title">YOUR WORD FOR AGE 18</div>
+          <div class="card-icon">↑</div><div class="card-small-title">YOUR WORD FOR AGE 18</div>
           <h3 id="fortuneCardTitle">等待你的幸運籤</h3>
           <p id="fortuneCardText">點擊左側的籤筒，抽出一份祝福。</p>
           <div class="card-footer">FOR 王韋琳 · 18</div>
         </div>
-
         <div class="fortune-history">
-          <div class="history-slot" id="history-0"></div>
-          <div class="history-slot" id="history-1"></div>
-          <div class="history-slot" id="history-2"></div>
+          <div class="history-slot" id="history-0"></div><div class="history-slot" id="history-1"></div><div class="history-slot" id="history-2"></div>
         </div>
       </div>
     </div>
-
-    <!-- 前往第五章的連結 -->
     <div class="letter-navigation">
-      <a href="#letterChapter" class="go-letter-button">
-        讀最後一封信 →
-      </a>
+      <a href="#giftChapter" class="go-letter-button">前往包裝最後一份禮物 →</a>
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 第五章：最後的一封信 -->
-  <!-- ===================================================== -->
-  <section class="letter-chapter" id="letterChapter">
-    <div class="letter-envelope">
-      <div class="letter-paper">
-        
-        <div class="letter-header">
-          <span class="letter-date">2026.08.18 · FOR YOUR 18TH</span>
+  <!-- 第五章：包裝禮物 -->
+  <section class="gift-chapter" id="giftChapter">
+    <header class="gift-header">
+      <div class="gift-kicker">BIRTHDAY WORKSHOP · 05</div>
+      <h2>親手包裝最後一份禮物</h2>
+      <p>選一張包裝紙、一條緞帶和一枚貼紙，把最後的心意慢慢包好。</p>
+    </header>
+
+    <div class="gift-layout">
+      <!-- 左側預覽 -->
+      <div class="gift-preview-area">
+        <div class="gift-frame">
+          <div class="tape-sticker">HANDMADE<br>WITH LOVE</div>
+          <div class="gift-box-wrapper">
+            <div class="box-body" id="previewBox">
+              <div class="box-ribbon-v" id="previewRibbonV"></div>
+              <div class="box-ribbon-h" id="previewRibbonH"></div>
+              <div class="box-sticker" id="previewSticker">A·E</div>
+            </div>
+          </div>
         </div>
-        
-        <h2>親愛的王小吉鼻鼻：</h2>
-        
-        <div class="letter-body">
+      </div>
+
+      <!-- 右側選項 -->
+      <div class="gift-controls">
+        <!-- 包裝紙 -->
+        <div class="control-group">
+          <div class="control-title"><span>01 包裝紙</span><span class="check-icon">✓</span></div>
+          <div class="options-row">
+            <button class="option-btn active" data-type="paper" data-value="#e2e8ef"><div class="color-circle" style="background:#e2e8ef"></div><span>霧霾藍</span></button>
+            <button class="option-btn" data-type="paper" data-value="#f6dcd7"><div class="color-circle" style="background:#f6dcd7"></div><span>玫瑰粉</span></button>
+            <button class="option-btn" data-type="paper" data-value="#ebe2cf"><div class="color-circle" style="background:#ebe2cf"></div><span>奶油黃</span></button>
+          </div>
+        </div>
+
+        <!-- 緞帶 -->
+        <div class="control-group">
+          <div class="control-title"><span>02 緞帶</span><span class="check-icon">✓</span></div>
+          <div class="options-row">
+            <button class="option-btn active" data-type="ribbon" data-value="#2d4a6b"><div class="color-circle" style="background:#2d4a6b"></div><span>深海藍</span></button>
+            <button class="option-btn" data-type="ribbon" data-value="#d4af37"><div class="color-circle" style="background:#d4af37"></div><span>金色緞帶</span></button>
+            <button class="option-btn" data-type="ribbon" data-value="#c26a8a"><div class="color-circle" style="background:#c26a8a"></div><span>玫瑰緞帶</span></button>
+          </div>
+        </div>
+
+        <!-- 貼紙 -->
+        <div class="control-group">
+          <div class="control-title"><span>03 貼紙</span><span class="check-icon">✓</span></div>
+          <div class="options-row">
+            <button class="option-btn active" data-type="sticker" data-value="★"><div class="symbol-icon">★</div><span>幸運星</span></button>
+            <button class="option-btn" data-type="sticker" data-value="♥"><div class="symbol-icon">♥</div><span>小愛心</span></button>
+            <button class="option-btn" data-type="sticker" data-value="A·E"><div class="symbol-icon" style="font-size:12px">A·E</div><span>專屬印記</span></button>
+          </div>
+        </div>
+
+        <a href="#letterChapter" class="claim-gift-btn">去領取禮物 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第六章：信封與信件 -->
+  <section class="letter-chapter" id="letterChapter">
+    
+    <!-- 信封畫面 (點擊後加上 is-open) -->
+    <div class="final-envelope-wrapper" id="finalEnvelopeWrapper">
+      <div class="final-envelope">
+        <div class="env-flap-top"></div>
+        <div class="env-body">
+          <div class="env-seal">W.L</div>
+        </div>
+        <p class="env-hint">點擊打開信封</p>
+      </div>
+    </div>
+
+    <!-- 米色信紙 -->
+    <div class="final-letter-content" id="finalLetterContent">
+      <div class="letter-header">
+        <span class="letter-date">2026.08.18 · FOR YOUR 18TH</span>
+      </div>
+      <h2>親愛的王韋琳：</h2>
+      <div class="letter-body">
           <p>在這個萬籟俱寂的深夜，看著桌上倒數的日期，我突然驚覺，你居然就要十八歲了。在這個人生的十字路口，在這個被試卷和焦慮填滿的備考期，有些話哪怕當面說會顯得肉麻，我也一定要寫在信里，慢慢講給你聽。</p>
           <p>最近學測要到了，我也能感覺得到你有壓力也有點焦慮..但就算現在覺得自己走得很慢、晃了一點，遇到挫折覺得很難過也沒關係的，這是變成大人必經的陣痛期呀！就像飛機起飛前也要在地上滑行好長一段路，你現在累積的每一滴眼淚和每一個熬夜的夜晚，以後都會變成你最美的煙火！我記得看過一句話：“你會焦慮，是因為你有能力做到。”哪怕遇到了想掉眼淚的時刻，那就拍拍灰，發揮你最擅長的特質，繼續跌跌撞撞地往前走。哪怕有的路慢了一點，你終究會走到你想去的遠方。因為眼淚是向下流的，但像你這樣認真又努力的人，一定是向上走的。</p>
           <p>18 歲代表著長大，也代表著更多自由和無限可能。希望未來的妳，依然可以勇敢、自由，做自己喜歡的事。不管未來遇到什麼挑戰，記得妳身邊一直有我。</p>
@@ -332,23 +296,16 @@
           <p>With Love,</p>
           <p class="signature">林牙寶</p>
         </div>
-
-      </div>
     </div>
+
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 第二章：回憶信 Modal (彈出視窗) -->
-  <!-- ===================================================== -->
+  <!-- 回憶信 Modal -->
   <div class="memory-letter-modal" id="memoryLetterModal" aria-hidden="true">
     <div class="memory-letter-backdrop"></div>
     <article class="memory-letter-card">
-      <button class="memory-letter-close" id="memoryLetterClose" type="button" aria-label="關閉回憶信">
-        ×
-      </button>
-      <div class="memory-letter-image-wrap">
-        <img id="memoryLetterImage" src="" alt="回憶照片">
-      </div>
+      <button class="memory-letter-close" id="memoryLetterClose" type="button" aria-label="關閉回憶信">×</button>
+      <div class="memory-letter-image-wrap"><img id="memoryLetterImage" src="" alt="回憶照片"></div>
       <div class="memory-letter-content">
         <div class="memory-letter-kicker" id="memoryLetterKicker">MEMORY 01</div>
         <h3 id="memoryLetterTitle">回憶標題</h3>
@@ -360,7 +317,6 @@
     </article>
   </div>
 
-  <!-- JavaScript 腳本放置在最後 -->
   <script src="./script.js"></script>
 </body>
 </html>
