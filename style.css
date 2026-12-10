@@ -243,3 +243,553 @@ button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px
 
 @media (max-width: 800px) { .memory-layout, .wish-layout, .fortune-layout, .gift-layout { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .magazine-modal { padding: 22px 10px 70px; } .magazine-card { width: 94vw; height: 76vh; } .big-eighteen { font-size: 155px; } .chapter-two, .wish-chapter, .fortune-chapter, .gift-chapter, .letter-chapter { padding: 70px 14px; } }
+/* =====================================================
+   第五、六章修正與裝飾拖曳
+===================================================== */
+
+/* 沒有被指定時，絕對不能提前顯示 */
+.gift-chapter:not(:target),
+.letter-chapter:not(:target) {
+  display: none !important;
+}
+
+.gift-chapter:target {
+  display: block !important;
+}
+
+.letter-chapter:target {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 包裝頁 */
+.gift-chapter {
+  color: #574438;
+}
+
+.gift-layout {
+  align-items: start;
+}
+
+.gift-preview-hint {
+  max-width: 380px;
+  margin: 20px auto 0;
+  color: #9b8272;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.gift-controls {
+  color: #675349;
+}
+
+.options-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option-btn {
+  min-width: 0;
+  color: #675349;
+}
+
+.option-btn > span:last-child {
+  line-height: 1.4;
+}
+
+.color-circle,
+.symbol-icon {
+  flex: 0 0 auto;
+}
+
+.box-body {
+  --box-color: #b9cddd;
+  --ribbon-color: #2d4a6b;
+  position: relative;
+  overflow: hidden;
+}
+
+.box-ribbon-v,
+.box-ribbon-h {
+  pointer-events: none;
+}
+
+.box-sticker {
+  z-index: 3;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.gift-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 裝飾工作區 */
+.decor-workshop {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 24px;
+  border: 1px solid #ded0c2;
+  background: rgba(255, 252, 245, 0.88);
+  box-shadow: 7px 8px 0 rgba(115, 86, 66, 0.07);
+}
+
+.decor-workshop-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #786052;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.decor-workshop-title small {
+  color: #b18e9c;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.decor-palette {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.decor-source {
+  display: flex;
+  min-width: 0;
+  min-height: 105px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed #d6bec5;
+  padding: 8px 4px;
+  color: #806572;
+  background: #fffaf5;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: 0.25s ease;
+}
+
+.decor-source:hover {
+  border-color: #b68b9d;
+  background: #fff2f5;
+  transform: translateY(-3px);
+}
+
+.decor-source:active {
+  cursor: grabbing;
+}
+
+.decor-source small {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.decor-preview,
+.placed-decor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 已放到禮物上的裝飾 */
+.placed-decor {
+  position: absolute;
+  z-index: 10;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}
+
+.placed-decor:active {
+  z-index: 20;
+  cursor: grabbing;
+}
+
+.decor-remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 30;
+  display: flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c79aa9;
+  border-radius: 50%;
+  padding: 0;
+  color: #9d6175;
+  background: #fffaf5;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.placed-decor:hover .decor-remove,
+.placed-decor:focus-within .decor-remove {
+  opacity: 1;
+}
+
+.clear-decor-button {
+  display: block;
+  margin: 20px auto 0;
+  border: 0;
+  border-bottom: 1px solid #ba929e;
+  padding: 5px 2px;
+  color: #9c7783;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.claim-gift-btn {
+  max-width: 520px;
+  margin: 35px auto 0;
+}
+
+/* =========================
+   八種 CSS 裝飾
+========================= */
+
+/* 蕾絲框 */
+.decor-lace {
+  width: 76px;
+  height: 57px;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 6px 6px,
+      transparent 2px,
+      rgba(255, 255, 255, 0.88) 2.5px,
+      transparent 3.5px
+    );
+  background-size: 12px 12px;
+  box-shadow:
+    0 0 0 1px rgba(209, 172, 184, 0.65),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.22),
+    0 3px 5px rgba(87, 57, 66, 0.12);
+}
+
+.decor-lace::after {
+  color: #d2a3b2;
+  content: '♡';
+  font-size: 20px;
+  text-shadow: 0 0 3px white;
+}
+
+/* 白蝴蝶結 */
+.decor-bow {
+  width: 65px;
+  height: 38px;
+}
+
+.decor-bow::before,
+.decor-bow::after {
+  position: absolute;
+  top: 3px;
+  width: 29px;
+  height: 27px;
+  border: 2px solid #e0c3cd;
+  background: #fffaf7;
+  content: '';
+  box-shadow: 0 2px 3px rgba(91, 64, 72, 0.12);
+}
+
+.decor-bow::before {
+  left: 3px;
+  border-radius: 70% 25% 60% 25%;
+  transform: rotate(15deg);
+}
+
+.decor-bow::after {
+  right: 3px;
+  border-radius: 25% 70% 25% 60%;
+  transform: rotate(-15deg);
+}
+
+.decor-bow .decor-art,
+.decor-bow::marker {
+  display: none;
+}
+
+.decor-bow {
+  background:
+    radial-gradient(
+      circle at center,
+      #f0d8df 0 7px,
+      #fffaf7 7.5px 10px,
+      transparent 10.5px
+    );
+}
+
+/* 小花 */
+.decor-flower .decor-art {
+  color: #fffdf5;
+  font-size: 48px;
+  line-height: 1;
+  text-shadow:
+    0 0 2px #d3b17a,
+    2px 3px 4px rgba(83, 61, 43, 0.18);
+}
+
+/* 珍珠 */
+.decor-pearls {
+  width: 70px;
+  height: 22px;
+  background:
+    radial-gradient(
+      circle,
+      #fff 0 3px,
+      #e2d5cf 3.5px 4px,
+      transparent 4.5px
+    );
+  background-position: center;
+  background-size: 15px 15px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(83, 61, 43, 0.2));
+}
+
+/* 星星 */
+.decor-star .decor-art {
+  color: #fff3b5;
+  font-size: 42px;
+  text-shadow:
+    0 0 2px #b59551,
+    0 0 9px rgba(255, 240, 163, 0.8);
+}
+
+/* 雲朵 */
+.decor-cloud .decor-art {
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  text-shadow:
+    0 0 2px #a9b7c8,
+    2px 3px 4px rgba(83, 101, 125, 0.2);
+}
+
+/* 手作標籤 */
+.decor-label .decor-art {
+  display: block;
+  border: 1px solid #cbb49f;
+  padding: 7px 10px;
+  color: #8c6d59;
+  background: #fff7df;
+  box-shadow: 2px 3px 0 rgba(93, 67, 48, 0.12);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+}
+
+/* 生日郵戳 */
+.decor-stamp .decor-art {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #b7808d;
+  border-radius: 50%;
+  color: #a36676;
+  background: rgba(255, 246, 241, 0.85);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  transform: rotate(10deg);
+}
+
+/* =========================
+   最後信封：修正位置
+========================= */
+
+.final-envelope-wrapper {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 90vw);
+  cursor: pointer;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.final-envelope-wrapper:focus-visible {
+  outline: 2px solid #a77b88;
+  outline-offset: 8px;
+}
+
+.final-envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+  border: 2px solid #d8c8b3;
+  background: #f4ead5;
+  box-shadow: 0 20px 40px rgba(80, 58, 40, 0.12);
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      145deg,
+      transparent 49.5%,
+      rgba(211, 191, 164, 0.3) 50%,
+      transparent 50.5%
+    ),
+    #f4ead5;
+}
+
+.env-flap-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 55%;
+  background: #ebdcc5;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.65s ease;
+}
+
+.env-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  width: 62px;
+  height: 62px;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #9e3939;
+  border-radius: 50%;
+  color: #ffe8c9;
+  background: #b84743;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.22),
+    0 4px 8px rgba(88, 45, 40, 0.18);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+}
+
+/* 提示文字固定在信封下方 */
+.env-hint {
+  margin: 22px 0 0;
+  color: #8a6b57;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+/* 打開信封 */
+.letter-chapter.is-opening .env-flap-top {
+  transform: rotateX(180deg);
+}
+
+.letter-chapter.is-opening .final-envelope-wrapper {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-25px);
+}
+
+.letter-chapter.is-open .final-envelope-wrapper {
+  display: none;
+}
+
+/* 信紙一開始完全不顯示 */
+.final-letter-content {
+  position: relative;
+  display: none;
+  width: min(700px, 95vw);
+  padding: 60px clamp(30px, 8vw, 80px);
+  color: #4a3b32;
+  background: #fffaf2;
+  box-shadow:
+    0 20px 50px rgba(90, 70, 50, 0.15),
+    0 0 0 1px rgba(200, 180, 160, 0.3);
+}
+
+.letter-chapter.is-open .final-letter-content {
+  display: block;
+  animation: final-letter-in 0.85s ease both;
+}
+
+.final-letter-content h2 {
+  color: #573b4c;
+}
+
+@keyframes final-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 手機 */
+@media (max-width: 900px) {
+  .decor-palette {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .decor-workshop {
+    padding: 16px 12px;
+  }
+
+  .decor-workshop-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .decor-source {
+    min-height: 92px;
+  }
+
+  .decor-source small {
+    font-size: 8px;
+  }
+
+  .options-row {
+    gap: 7px;
+  }
+
+  .option-btn {
+    padding: 10px 3px;
+  }
+
+  .decor-remove {
+    opacity: 0.9;
+  }
+
+  .final-letter-content {
+    padding: 40px 25px;
+  }
+}
