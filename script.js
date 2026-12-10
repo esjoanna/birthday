@@ -1,8 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-  /* =====================================================
-     第一章：生日邀請函
-  ===================================================== */
-
   const envelopeWrap = document.getElementById('envelopeWrap');
   const envelopeFlap = document.getElementById('envelopeFlap');
   const waxSeal = document.getElementById('waxSeal');
@@ -13,81 +9,22 @@ document.addEventListener('DOMContentLoaded', function () {
   const birthdayCandle = document.getElementById('birthdayCandle');
   const wishText = document.getElementById('wishText');
   let isOpening = false;
-
   if (envelopeWrap) {
-    envelopeWrap.addEventListener('pointermove', function (event) {
-      if (isOpening || event.pointerType === 'touch') return;
+    envelopeWrap.addEventListener('pointermove', function (e) {
+      if (isOpening || e.pointerType === 'touch') return;
       const rect = envelopeWrap.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const rotateY = ((x / rect.width) - 0.5) * 8;
-      const rotateX = ((y / rect.height) - 0.5) * -6;
-      envelopeWrap.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+      envelopeWrap.style.transform = `rotateX(${((y/rect.height)-0.5)*-6}deg) rotateY(${((x/rect.width)-0.5)*8}deg)`;
     });
-
-    envelopeWrap.addEventListener('pointerleave', function () {
-      if (isOpening) return;
-      envelopeWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    });
+    envelopeWrap.addEventListener('pointerleave', function(){ if(!isOpening) envelopeWrap.style.transform='rotateX(0) rotateY(0)'; });
   }
-
-  function openInvitation() {
-    if (isOpening) return;
-    isOpening = true;
-
-    if (envelopeWrap) envelopeWrap.style.transform = 'none';
-    if (waxSeal) waxSeal.classList.add('is-hidden');
-    if (envelopeFlap) envelopeFlap.classList.add('is-open');
-    
-    if (openGiftButton) {
-      openGiftButton.disabled = true;
-      openGiftButton.textContent = '正在打開這份禮物…';
-    }
-
-    setTimeout(function () {
-      if (magazineModal) {
-        magazineModal.classList.add('is-visible');
-        magazineModal.setAttribute('aria-hidden', 'false');
-      }
-      document.body.style.overflow = 'hidden';
-    }, 1050);
-  }
-
-  function closeInvitation() {
-    if (!magazineModal) return;
-
-    magazineModal.classList.remove('is-visible');
-    magazineModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-
-    setTimeout(function () {
-      if (waxSeal) waxSeal.classList.remove('is-hidden');
-      if (envelopeFlap) envelopeFlap.classList.remove('is-open');
-      if (openGiftButton) {
-        openGiftButton.disabled = false;
-        openGiftButton.textContent = '拆開這份禮物 →';
-      }
-      isOpening = false;
-    }, 650);
-  }
-
-  if (waxSeal) waxSeal.addEventListener('click', openInvitation);
-  if (openGiftButton) openGiftButton.addEventListener('click', openInvitation);
-  if (closeMagazine) closeMagazine.addEventListener('click', closeInvitation);
-  if (magazineBackdrop) magazineBackdrop.addEventListener('click', closeInvitation);
-
-  if (birthdayCandle) {
-    birthdayCandle.addEventListener('click', function () {
-      const isOff = birthdayCandle.classList.toggle('is-off');
-      if (!wishText) return;
-      wishText.textContent = isOff ? 'WISH SEALED' : 'MAKE A WISH';
-      wishText.classList.toggle('is-off', isOff);
-    });
-  }
-
-  /* =====================================================
-     第二章：回憶扭蛋機
-  ===================================================== */
+  function openInvitation(){ if(isOpening) return; isOpening=true; if(envelopeWrap) envelopeWrap.style.transform='none'; if(waxSeal) waxSeal.classList.add('is-hidden'); if(envelopeFlap) envelopeFlap.classList.add('is-open'); if(openGiftButton){ openGiftButton.disabled=true; openGiftButton.textContent='正在打開這份禮物…'; } setTimeout(function(){ if(magazineModal){ magazineModal.classList.add('is-visible'); magazineModal.setAttribute('aria-hidden','false'); } document.body.style.overflow='hidden'; },1050); }
+  function closeInvitation(){ if(!magazineModal) return; magazineModal.classList.remove('is-visible'); magazineModal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; setTimeout(function(){ if(waxSeal) waxSeal.classList.remove('is-hidden'); if(envelopeFlap) envelopeFlap.classList.remove('is-open'); if(openGiftButton){ openGiftButton.disabled=false; openGiftButton.textContent='拆開這份禮物 →'; } isOpening=false; },650); }
+  if(waxSeal) waxSeal.addEventListener('click', openInvitation);
+  if(openGiftButton) openGiftButton.addEventListener('click', openInvitation);
+  if(closeMagazine) closeMagazine.addEventListener('click', closeInvitation);
+  if(magazineBackdrop) magazineBackdrop.addEventListener('click', closeInvitation);
+  if(birthdayCandle) birthdayCandle.addEventListener('click', function(){ const isOff=birthdayCandle.classList.toggle('is-off'); if(wishText){ wishText.textContent=isOff?'WISH SEALED':'MAKE A WISH'; wishText.classList.toggle('is-off', isOff); } });
 
   const memoryData = [
     { title: '第一次一起出門', date: '2025.09.28', text: '那時候還不太熟，一開始都還放不太開，但是邊吃飯邊聊天的時候漸漸就開始放鬆下來了。還去了化妝快閃店一起試色跟瘋狂購物。', image: 'memory-1.jpg', color: '#e78ca9' },
@@ -97,373 +34,50 @@ document.addEventListener('DOMContentLoaded', function () {
     { title: '帶著王彥吉出門', date: '2026.11.02', text: '王彥吉還沒組裝出生的兩個人，別人來比賽，我們來當網美。', image: 'memory-5.jpg', color: '#dd817c' },
     { title: '王彥吉拿第一！', date: '2026.11.02', text: '兩個人超有自信，聽到結果還一起跳起來尖叫，超級好笑！', image: 'memory-6.jpg', color: '#c85680' }
   ];
+  const nextChapterButton=document.getElementById('nextChapterButton'), chapterTwo=document.getElementById('chapterTwo'), machineHandle=document.getElementById('machineHandle'), capsuleMachine=document.querySelector('.capsule-machine'), openedCount=document.getElementById('openedCount'), emptyBoardMessage=document.getElementById('emptyBoardMessage'), memorySlots=document.querySelectorAll('.memory-slot'), memoryLetterModal=document.getElementById('memoryLetterModal'), memoryLetterClose=document.getElementById('memoryLetterClose'), memoryLetterBackdrop=document.querySelector('.memory-letter-modal .memory-letter-backdrop'), memoryLetterImage=document.getElementById('memoryLetterImage'), memoryLetterTitle=document.getElementById('memoryLetterTitle'), memoryLetterDate=document.getElementById('memoryLetterDate'), memoryLetterText=document.getElementById('memoryLetterText'), memoryLetterKicker=document.getElementById('memoryLetterKicker');
+  let openedMemories=[], isCapsuleOpening=false;
+  function updateMemoryBoard(){ if(openedCount) openedCount.textContent=String(openedMemories.length).padStart(2,'0'); memorySlots.forEach(function(s,i){ const m=memoryData[i], isOpened=openedMemories.includes(i); s.classList.toggle('is-opened', isOpened); const n=s.querySelector('span'), sm=s.querySelector('small'); if(isOpened){ if(n){ n.textContent=String(i+1); n.style.background=m.color;} if(sm) sm.textContent='OPENED'; } else { if(n){ n.textContent='?'; n.style.background=''; } if(sm) sm.textContent='LOCKED'; } }); if(emptyBoardMessage) emptyBoardMessage.textContent=openedMemories.length===0?'轉動扭蛋機，開始收藏我們的回憶。':'點擊已解鎖的回憶，可以再次閱讀。'; }
+  function showMemory(idx){ const m=memoryData[idx]; if(!m) return; if(!openedMemories.includes(idx)) openedMemories.push(idx); updateMemoryBoard(); if(memoryLetterImage){ memoryLetterImage.src=m.image; memoryLetterImage.alt=m.title; } if(memoryLetterTitle) memoryLetterTitle.textContent=m.title; if(memoryLetterDate) memoryLetterDate.textContent=m.date; if(memoryLetterText) memoryLetterText.textContent=m.text; if(memoryLetterKicker) memoryLetterKicker.textContent=`MEMORY ${String(idx+1).padStart(2,'0')}`; if(memoryLetterModal){ memoryLetterModal.classList.add('is-visible'); memoryLetterModal.setAttribute('aria-hidden','false'); } }
+  function closeMemoryLetter(){ if(memoryLetterModal){ memoryLetterModal.classList.remove('is-visible'); memoryLetterModal.setAttribute('aria-hidden','true'); } }
+  function openCapsule(){ if(!capsuleMachine||isCapsuleOpening) return; isCapsuleOpening=true; let t; if(openedMemories.length>=memoryData.length) t=Math.floor(Math.random()*memoryData.length); else { const u=memoryData.map((_,i)=>i).filter(i=>!openedMemories.includes(i)); t=u[Math.floor(Math.random()*u.length)]; } capsuleMachine.classList.remove('is-spinning'); void capsuleMachine.offsetWidth; capsuleMachine.classList.add('is-spinning'); setTimeout(function(){ capsuleMachine.classList.remove('is-spinning'); isCapsuleOpening=false; showMemory(t); },850); }
+  if(nextChapterButton) nextChapterButton.addEventListener('click', function(){ closeInvitation(); if(chapterTwo){ chapterTwo.style.display='block'; setTimeout(()=>chapterTwo.scrollIntoView({behavior:'smooth'}),120); } });
+  if(machineHandle) machineHandle.addEventListener('click', openCapsule);
+  memorySlots.forEach(s=>s.addEventListener('click', function(){ const idx=Number(s.dataset.memoryId); if(openedMemories.includes(idx)) showMemory(idx); else openCapsule(); }));
+  if(memoryLetterClose) memoryLetterClose.addEventListener('click', closeMemoryLetter);
+  if(memoryLetterBackdrop) memoryLetterBackdrop.addEventListener('click', closeMemoryLetter);
 
-  const nextChapterButton = document.getElementById('nextChapterButton');
-  const chapterTwo = document.getElementById('chapterTwo');
-  const machineHandle = document.getElementById('machineHandle');
-  const capsuleMachine = document.querySelector('.capsule-machine');
-  const openedCount = document.getElementById('openedCount');
-  const emptyBoardMessage = document.getElementById('emptyBoardMessage');
-  const memorySlots = document.querySelectorAll('.memory-slot');
-  const memoryLetterModal = document.getElementById('memoryLetterModal');
-  const memoryLetterClose = document.getElementById('memoryLetterClose');
-  const memoryLetterBackdrop = document.querySelector('.memory-letter-modal .memory-letter-backdrop');
-  const memoryLetterImage = document.getElementById('memoryLetterImage');
-  const memoryLetterTitle = document.getElementById('memoryLetterTitle');
-  const memoryLetterDate = document.getElementById('memoryLetterDate');
-  const memoryLetterText = document.getElementById('memoryLetterText');
-  const memoryLetterKicker = document.getElementById('memoryLetterKicker');
+  const goWishButton=document.getElementById('goWishButton'), wishChapter=document.getElementById('wishChapter'), wishInput=document.getElementById('wishInput'), wishCounter=document.getElementById('wishCounter'), wishBalloonPreview=document.getElementById('wishBalloonPreview'), previewWish=document.getElementById('previewWish'), releaseWishButton=document.getElementById('releaseWishButton'), wishResult=document.getElementById('wishResult'), wishNote=document.getElementById('wishNote'), writeAnotherWish=document.getElementById('writeAnotherWish'), wishStyles=document.querySelectorAll('.wish-style');
+  let selectedWishStyle='heart', selectedWishSymbol='♥', isWishLaunching=false;
+  if(goWishButton&&wishChapter) goWishButton.addEventListener('click', function(){ wishChapter.style.display='block'; setTimeout(()=>wishChapter.scrollIntoView({behavior:'smooth'}),100); });
+  wishStyles.forEach(b=>b.addEventListener('click', function(){ if(isWishLaunching) return; wishStyles.forEach(x=>x.classList.remove('is-selected')); b.classList.add('is-selected'); selectedWishStyle=b.dataset.style||'heart'; selectedWishSymbol=b.dataset.symbol||'♥'; if(wishBalloonPreview){ wishBalloonPreview.className=`wish-balloon-preview balloon-${selectedWishStyle}`; const s=wishBalloonPreview.querySelector('.preview-symbol'); if(s) s.textContent=selectedWishSymbol; } }));
+  if(wishInput) wishInput.addEventListener('input', function(){ const v=wishInput.value.trim(); if(wishCounter) wishCounter.textContent=String(wishInput.value.length); if(previewWish) previewWish.textContent=v||'你的願望'; if(releaseWishButton) releaseWishButton.disabled=v.length===0||isWishLaunching; });
+  if(releaseWishButton&&wishInput&&wishBalloonPreview) releaseWishButton.addEventListener('click', function(){ const w=wishInput.value.trim(); if(!w||isWishLaunching) return; isWishLaunching=true; releaseWishButton.disabled=true; wishInput.disabled=true; wishBalloonPreview.classList.remove('is-launching'); void wishBalloonPreview.offsetWidth; wishBalloonPreview.classList.add('is-launching'); if(wishNote) wishNote.textContent='願望正在飛往 18 歲的星空……'; setTimeout(function(){ if(wishResult) wishResult.classList.add('is-visible'); if(wishNote) wishNote.textContent='你的願望已經被好好收藏。'; },1900); });
+  if(writeAnotherWish) writeAnotherWish.addEventListener('click', function(){ if(wishResult) wishResult.classList.remove('is-visible'); if(wishInput){ wishInput.value=''; wishInput.disabled=false; } if(wishCounter) wishCounter.textContent='0'; if(previewWish) previewWish.textContent='你的願望'; if(wishBalloonPreview) wishBalloonPreview.className=`wish-balloon-preview balloon-${selectedWishStyle}`; if(releaseWishButton) releaseWishButton.disabled=true; if(wishNote) wishNote.textContent='願望會被好好收藏在這片天空裡。'; isWishLaunching=false; });
 
-  let openedMemories = [];
-  let isCapsuleOpening = false;
+  const goFortuneButton=document.getElementById('goFortuneButton'), fortuneChapter=document.getElementById('fortuneChapter'), drawFortuneButton=document.getElementById('drawFortuneButton'), sticksContainer=document.getElementById('sticksContainer'), fortuneCard=document.getElementById('fortuneCard'), fortuneCardTitle=document.getElementById('fortuneCardTitle'), fortuneCardText=document.getElementById('fortuneCardText'), drawnCountText=document.getElementById('drawnCount'), historySlots=[document.getElementById('history-0'),document.getElementById('history-1'),document.getElementById('history-2')];
+  const fortuneData=[{title:'成績 <span>up up</span>', text:'願每一份認真複習都有回報，成績一路 up up！'},{title:'越來越可愛', text:'願你繼續閃閃發光，每一天都比昨天更可愛、更快樂。'},{title:'財源滾滾', text:'18 歲的你，錢包和快樂都滿滿！'}];
+  let drawnFortunes=[], isDrawingFortune=false;
+  if(drawFortuneButton) drawFortuneButton.addEventListener('click', function(){ if(isDrawingFortune||drawnFortunes.length>=3) return; isDrawingFortune=true; drawFortuneButton.disabled=true; sticksContainer.classList.add('is-shaking'); setTimeout(function(){ sticksContainer.classList.remove('is-shaking'); const avail=fortuneData.map((_,i)=>i).filter(i=>!drawnFortunes.includes(i)); const r=avail[Math.floor(Math.random()*avail.length)]; drawnFortunes.push(r); const f=fortuneData[r]; fortuneCardTitle.innerHTML=f.title; fortuneCardText.textContent=f.text; drawnCountText.textContent=String(drawnFortunes.length).padStart(2,'0'); const slot=historySlots[drawnFortunes.length-1]; if(slot){ slot.classList.add('is-filled'); slot.textContent=f.title.replace(/<[^>]+>/g,''); } if(drawnFortunes.length>=3) drawFortuneButton.textContent='已抽完所有幸運籤'; else { drawFortuneButton.textContent=`正在抽第 ${drawnFortunes.length+1} 支`; drawFortuneButton.disabled=false; } isDrawingFortune=false; },800); });
 
-  function updateMemoryBoard() {
-    if (openedCount) openedCount.textContent = String(openedMemories.length).padStart(2, '0');
-    
-    memorySlots.forEach(function (slot, index) {
-      const memory = memoryData[index];
-      const isOpened = openedMemories.includes(index);
-      const numberElement = slot.querySelector('span');
-      const statusElement = slot.querySelector('small');
-
-      slot.classList.toggle('is-opened', isOpened);
-      
-      if (isOpened) {
-        if (numberElement) {
-          numberElement.textContent = String(index + 1);
-          numberElement.style.background = memory.color;
-        }
-        if (statusElement) statusElement.textContent = 'OPENED';
-      } else {
-        if (numberElement) {
-          numberElement.textContent = '?';
-          numberElement.style.background = '';
-        }
-        if (statusElement) statusElement.textContent = 'LOCKED';
-      }
-    });
-
-    if (emptyBoardMessage) {
-      emptyBoardMessage.textContent = openedMemories.length === 0 
-        ? '轉動扭蛋機，開始收藏我們的回憶。' 
-        : '點擊已解鎖的回憶，可以再次閱讀。';
-    }
-  }
-
-  function showMemory(memoryIndex) {
-    const memory = memoryData[memoryIndex];
-    if (!memory) return;
-
-    if (!openedMemories.includes(memoryIndex)) openedMemories.push(memoryIndex);
-    updateMemoryBoard();
-
-    if (memoryLetterImage) { memoryLetterImage.src = memory.image; memoryLetterImage.alt = memory.title; }
-    if (memoryLetterTitle) memoryLetterTitle.textContent = memory.title;
-    if (memoryLetterDate) memoryLetterDate.textContent = memory.date;
-    if (memoryLetterText) memoryLetterText.textContent = memory.text;
-    if (memoryLetterKicker) memoryLetterKicker.textContent = `MEMORY ${String(memoryIndex + 1).padStart(2, '0')}`;
-    
-    if (memoryLetterModal) {
-      memoryLetterModal.classList.add('is-visible');
-      memoryLetterModal.setAttribute('aria-hidden', 'false');
-    }
-  }
-
-  function closeMemoryLetter() {
-    if (!memoryLetterModal) return;
-    memoryLetterModal.classList.remove('is-visible');
-    memoryLetterModal.setAttribute('aria-hidden', 'true');
-  }
-
-  function openCapsule() {
-    if (!capsuleMachine || isCapsuleOpening || memoryData.length === 0) return;
-    isCapsuleOpening = true;
-
-    let targetIndex;
-    if (openedMemories.length >= memoryData.length) {
-      targetIndex = Math.floor(Math.random() * memoryData.length);
-    } else {
-      const unopenedIndexes = memoryData.map(function (_, index) { return index; })
-        .filter(function (index) { return !openedMemories.includes(index); });
-      targetIndex = unopenedIndexes[Math.floor(Math.random() * unopenedIndexes.length)];
-    }
-
-    capsuleMachine.classList.remove('is-spinning');
-    void capsuleMachine.offsetWidth;
-    capsuleMachine.classList.add('is-spinning');
-
-    setTimeout(function () {
-      capsuleMachine.classList.remove('is-spinning');
-      isCapsuleOpening = false;
-      showMemory(targetIndex);
-    }, 850);
-  }
-
-  if (nextChapterButton) {
-    nextChapterButton.addEventListener('click', function () {
-      closeInvitation();
-      if (!chapterTwo) return;
-      chapterTwo.style.display = 'block';
-      setTimeout(function () {
-        chapterTwo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
-    });
-  }
-
-  if (machineHandle) machineHandle.addEventListener('click', openCapsule);
-  
-  memorySlots.forEach(function (slot) {
-    slot.addEventListener('click', function () {
-      const memoryIndex = Number(slot.dataset.memoryId);
-      if (openedMemories.includes(memoryIndex)) {
-        showMemory(memoryIndex);
-      } else {
-        openCapsule();
-      }
-    });
-  });
-
-  if (memoryLetterClose) memoryLetterClose.addEventListener('click', closeMemoryLetter);
-  if (memoryLetterBackdrop) memoryLetterBackdrop.addEventListener('click', closeMemoryLetter);
-
-  /* =====================================================
-     第三章：18 歲生日願望
-  ===================================================== */
-
-  const goWishButton = document.getElementById('goWishButton');
-  const wishChapter = document.getElementById('wishChapter');
-  const wishInput = document.getElementById('wishInput');
-  const wishCounter = document.getElementById('wishCounter');
-  const wishBalloonPreview = document.getElementById('wishBalloonPreview');
-  const previewWish = document.getElementById('previewWish');
-  const releaseWishButton = document.getElementById('releaseWishButton');
-  const wishResult = document.getElementById('wishResult');
-  const wishNote = document.getElementById('wishNote');
-  const writeAnotherWish = document.getElementById('writeAnotherWish');
-  const wishStyles = document.querySelectorAll('.wish-style');
-
-  let selectedWishStyle = 'heart';
-  let selectedWishSymbol = '♥';
-  let isWishLaunching = false;
-
-  if (goWishButton && wishChapter) {
-    goWishButton.addEventListener('click', function () {
-      wishChapter.style.display = 'block';
-      setTimeout(function () {
-        wishChapter.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    });
-  }
-
-  wishStyles.forEach(function (styleButton) {
-    styleButton.addEventListener('click', function () {
-      if (isWishLaunching) return;
-      
-      wishStyles.forEach(function (button) { button.classList.remove('is-selected'); });
-      styleButton.classList.add('is-selected');
-      
-      selectedWishStyle = styleButton.dataset.style || 'heart';
-      selectedWishSymbol = styleButton.dataset.symbol || '♥';
-      
-      if (wishBalloonPreview) {
-        wishBalloonPreview.className = `wish-balloon-preview balloon-${selectedWishStyle}`;
-        const symbol = wishBalloonPreview.querySelector('.preview-symbol');
-        if (symbol) symbol.textContent = selectedWishSymbol;
-      }
-    });
-  });
-
-  if (wishInput) {
-    wishInput.addEventListener('input', function () {
-      const value = wishInput.value.trim();
-      if (wishCounter) wishCounter.textContent = String(wishInput.value.length);
-      if (previewWish) previewWish.textContent = value || '你的願望';
-      if (releaseWishButton) releaseWishButton.disabled = value.length === 0 || isWishLaunching;
-    });
-  }
-
-  if (releaseWishButton && wishInput && wishBalloonPreview) {
-    releaseWishButton.addEventListener('click', function () {
-      const wish = wishInput.value.trim();
-      if (!wish || isWishLaunching) { wishInput.focus(); return; }
-
-      isWishLaunching = true;
-      releaseWishButton.disabled = true;
-      wishInput.disabled = true;
-
-      wishBalloonPreview.classList.remove('is-launching');
-      void wishBalloonPreview.offsetWidth;
-      wishBalloonPreview.classList.add('is-launching');
-
-      if (wishNote) wishNote.textContent = '願望正在飛往 18 歲的星空……';
-      try { localStorage.setItem('birthday-wish-18', wish); } catch (error) { console.warn('無法儲存', error); }
-
-      setTimeout(function () {
-        if (wishResult) wishResult.classList.add('is-visible');
-        if (wishNote) wishNote.textContent = '你的願望已經被好好收藏。';
-      }, 1900);
-    });
-  }
-
-  if (writeAnotherWish) {
-    writeAnotherWish.addEventListener('click', function () {
-      if (wishResult) wishResult.classList.remove('is-visible');
-      if (wishInput) { wishInput.value = ''; wishInput.disabled = false; }
-      if (wishCounter) wishCounter.textContent = '0';
-      if (previewWish) previewWish.textContent = '你的願望';
-      if (wishBalloonPreview) wishBalloonPreview.className = `wish-balloon-preview balloon-${selectedWishStyle}`;
-      if (releaseWishButton) releaseWishButton.disabled = true;
-      if (wishNote) wishNote.textContent = '願望會被好好收藏在這片天空裡。';
-      
-      isWishLaunching = false;
-      if (wishInput) wishInput.focus();
-    });
-  }
-
-  /* =====================================================
-     第四章：幸運籤與信
-  ===================================================== */
-
-  const goFortuneButton = document.getElementById('goFortuneButton');
-  const fortuneChapter = document.getElementById('fortuneChapter');
-  const drawFortuneButton = document.getElementById('drawFortuneButton');
-  const sticksContainer = document.getElementById('sticksContainer');
-  const fortuneCard = document.getElementById('fortuneCard');
-  const fortuneCardTitle = document.getElementById('fortuneCardTitle');
-  const fortuneCardText = document.getElementById('fortuneCardText');
-  const drawnCountText = document.getElementById('drawnCount');
-  const historySlots = [
-    document.getElementById('history-0'),
-    document.getElementById('history-1'),
-    document.getElementById('history-2')
-  ];
-
-  const fortuneData = [
-    { title: '籤號一', text: '願每一份認真複習都有回報，成績一路 up up！' },
-    { title: '籤號二', text: '祝你在成為一個井井有條的大人之前，多擁有一些勇敢!' },
-    { title: '籤號三', text: '希望你一年比一年自由開心，遇到很多個對你好的人，臭魚爛蝦統統滾開，18歲以幸福開始！' }
-  ];
-
-  let drawnFortunes = [];
-  let isDrawingFortune = false;
-
-  if (goFortuneButton && fortuneChapter) {
-    goFortuneButton.addEventListener('click', function () {
-      fortuneChapter.style.display = 'block';
-      setTimeout(function () {
-        fortuneChapter.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    });
-  }
-
-  if (drawFortuneButton) {
-    drawFortuneButton.addEventListener('click', function () {
-      if (isDrawingFortune || drawnFortunes.length >= 3) return;
-      
-      isDrawingFortune = true;
-      drawFortuneButton.disabled = true;
-      sticksContainer.classList.add('is-shaking');
-
-      setTimeout(function () {
-        sticksContainer.classList.remove('is-shaking');
-        
-        // 隨機抽取一支未抽過的籤
-        const availableIndexes = fortuneData.map((_, i) => i).filter(i => !drawnFortunes.includes(i));
-        const randomIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
-        const fortune = fortuneData[randomIndex];
-        
-        drawnFortunes.push(randomIndex);
-
-        // 更新卡片內容
-        fortuneCardTitle.innerHTML = fortune.title;
-        fortuneCardText.textContent = fortune.text;
-
-        // 更新數量文字
-        drawnCountText.textContent = String(drawnFortunes.length).padStart(2, '0');
-
-        // 更新下方歷史格子
-        const slot = historySlots[drawnFortunes.length - 1];
-        if (slot) {
-          slot.classList.add('is-filled');
-          slot.textContent = fortuneData[randomIndex].title.replace(/<[^>]+>/g, '');
-        }
-
-        // 更新按鈕狀態
-        if (drawnFortunes.length >= 3) {
-          drawFortuneButton.textContent = '已抽完所有幸運籤';
-        } else {
-          drawFortuneButton.textContent = `正在抽第 ${drawnFortunes.length + 1} 支`;
-          drawFortuneButton.disabled = false;
-        }
-
-        // 觸發卡片翻轉動畫
-        fortuneCard.classList.remove('is-flipping');
-        void fortuneCard.offsetWidth;
-        fortuneCard.classList.add('is-flipping');
-
-        isDrawingFortune = false;
-      }, 800);
-    });
-  }
-
-  /* =====================================================
-     共用 & 初始化
-  ===================================================== */
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
-    if (magazineModal && magazineModal.classList.contains('is-visible')) closeInvitation();
-    if (memoryLetterModal && memoryLetterModal.classList.contains('is-visible')) closeMemoryLetter();
-  });
-
-  if (chapterTwo) chapterTwo.style.display = 'none';
-  if (wishChapter) wishChapter.style.display = 'none';
-  if (fortuneChapter) fortuneChapter.style.display = 'none';
-  if (releaseWishButton) releaseWishButton.disabled = true;
-
-  updateMemoryBoard();
-    /* =====================================================
-     第五章：包裝禮物預覽
-  ===================================================== */
-  const optionBtns = document.querySelectorAll('.option-btn');
-  const previewBox = document.getElementById('previewBox');
-  const previewRibbonV = document.getElementById('previewRibbonV');
-  const previewRibbonH = document.getElementById('previewRibbonH');
-  const previewSticker = document.getElementById('previewSticker');
-
-  if (optionBtns.length > 0) {
-    optionBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const type = btn.dataset.type;
-        const value = btn.dataset.value;
-
-        // 移除同組的 active
-        document.querySelectorAll(`.option-btn[data-type="${type}"]`).forEach(b => b.classList.remove('active'));
+  const optionBtns=document.querySelectorAll('.option-btn'), previewBox=document.getElementById('previewBox'), previewRibbonV=document.getElementById('previewRibbonV'), previewRibbonH=document.getElementById('previewRibbonH'), previewSticker=document.getElementById('previewSticker');
+  if(optionBtns.length>0){
+    optionBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const type=btn.dataset.type, value=btn.dataset.value;
+        document.querySelectorAll(`.option-btn[data-type="${type}"]`).forEach(b=>b.classList.remove('active'));
         btn.classList.add('active');
-
-        // 更新樣式
-        if (type === 'paper') {
-          previewBox.style.setProperty('--box-color', value);
-        } else if (type === 'ribbon') {
-          previewRibbonV.style.setProperty('--ribbon-color', value);
-          previewRibbonH.style.setProperty('--ribbon-color', value);
-        } else if (type === 'sticker') {
-          previewSticker.textContent = value;
-        }
+        if(type==='paper') previewBox.style.setProperty('--box-color', value);
+        else if(type==='ribbon'){ previewRibbonV.style.setProperty('--ribbon-color', value); previewRibbonH.style.setProperty('--ribbon-color', value); }
+        else if(type==='sticker') previewSticker.textContent=value;
       });
     });
   }
+  const letterChapter=document.getElementById('letterChapter'), finalEnvelopeWrapper=document.getElementById('finalEnvelopeWrapper');
+  if(finalEnvelopeWrapper&&letterChapter){ finalEnvelopeWrapper.addEventListener('click', ()=>{ letterChapter.classList.add('is-open'); }); }
 
-  /* =====================================================
-     第六章：打開信封
-  ===================================================== */
-  const letterChapter = document.getElementById('letterChapter');
-  const finalEnvelopeWrapper = document.getElementById('finalEnvelopeWrapper');
-
-  if (finalEnvelopeWrapper && letterChapter) {
-    finalEnvelopeWrapper.addEventListener('click', () => {
-      letterChapter.classList.add('is-open');
-    });
-  }
-
+  document.addEventListener('keydown', function(e){ if(e.key!=='Escape') return; if(magazineModal&&magazineModal.classList.contains('is-visible')) closeInvitation(); if(memoryLetterModal&&memoryLetterModal.classList.contains('is-visible')) closeMemoryLetter(); });
+  if(chapterTwo) chapterTwo.style.display='none';
+  if(wishChapter) wishChapter.style.display='none';
+  if(fortuneChapter) fortuneChapter.style.display='none';
+  updateMemoryBoard();
 });
