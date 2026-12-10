@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-  /* 第一章 */
+  /* =====================================================
+     第一章：生日邀請函
+  ===================================================== */
+
   const envelopeWrap = document.getElementById('envelopeWrap');
   const envelopeFlap = document.getElementById('envelopeFlap');
   const waxSeal = document.getElementById('waxSeal');
@@ -21,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const rotateX = ((y / rect.height) - 0.5) * -6;
       envelopeWrap.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
+
     envelopeWrap.addEventListener('pointerleave', function () {
       if (isOpening) return;
       envelopeWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
@@ -30,13 +34,16 @@ document.addEventListener('DOMContentLoaded', function () {
   function openInvitation() {
     if (isOpening) return;
     isOpening = true;
+
     if (envelopeWrap) envelopeWrap.style.transform = 'none';
     if (waxSeal) waxSeal.classList.add('is-hidden');
     if (envelopeFlap) envelopeFlap.classList.add('is-open');
+    
     if (openGiftButton) {
       openGiftButton.disabled = true;
       openGiftButton.textContent = '正在打開這份禮物…';
     }
+
     setTimeout(function () {
       if (magazineModal) {
         magazineModal.classList.add('is-visible');
@@ -48,9 +55,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function closeInvitation() {
     if (!magazineModal) return;
+
     magazineModal.classList.remove('is-visible');
     magazineModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+
     setTimeout(function () {
       if (waxSeal) waxSeal.classList.remove('is-hidden');
       if (envelopeFlap) envelopeFlap.classList.remove('is-open');
@@ -76,7 +85,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* 第二章 */
+  /* =====================================================
+     第二章：回憶扭蛋機
+  ===================================================== */
+
   const memoryData = [
     { title: '第一次一起出門', date: '2025.09.28', text: '那時候還不太熟，一開始都還放不太開，但是邊吃飯邊聊天的時候漸漸就開始放鬆下來了。還去了化妝快閃店一起試色跟瘋狂購物。', image: 'memory-1.jpg', color: '#e78ca9' },
     { title: '第一張拍貼', date: '2025.09.28', text: '就是很可愛的照片！然後你快點跟我去拍更多更多拍貼！', image: 'memory-2.jpg', color: '#e7bb55' },
@@ -101,41 +113,60 @@ document.addEventListener('DOMContentLoaded', function () {
   const memoryLetterDate = document.getElementById('memoryLetterDate');
   const memoryLetterText = document.getElementById('memoryLetterText');
   const memoryLetterKicker = document.getElementById('memoryLetterKicker');
+
   let openedMemories = [];
   let isCapsuleOpening = false;
 
   function updateMemoryBoard() {
     if (openedCount) openedCount.textContent = String(openedMemories.length).padStart(2, '0');
+    
     memorySlots.forEach(function (slot, index) {
       const memory = memoryData[index];
       const isOpened = openedMemories.includes(index);
       const numberElement = slot.querySelector('span');
       const statusElement = slot.querySelector('small');
+
       slot.classList.toggle('is-opened', isOpened);
+      
       if (isOpened) {
-        if (numberElement) { numberElement.textContent = String(index + 1); numberElement.style.background = memory.color; }
+        if (numberElement) {
+          numberElement.textContent = String(index + 1);
+          numberElement.style.background = memory.color;
+        }
         if (statusElement) statusElement.textContent = 'OPENED';
       } else {
-        if (numberElement) { numberElement.textContent = '?'; numberElement.style.background = ''; }
+        if (numberElement) {
+          numberElement.textContent = '?';
+          numberElement.style.background = '';
+        }
         if (statusElement) statusElement.textContent = 'LOCKED';
       }
     });
+
     if (emptyBoardMessage) {
-      emptyBoardMessage.textContent = openedMemories.length === 0 ? '轉動扭蛋機，開始收藏我們的回憶。' : '點擊已解鎖的回憶，可以再次閱讀。';
+      emptyBoardMessage.textContent = openedMemories.length === 0 
+        ? '轉動扭蛋機，開始收藏我們的回憶。' 
+        : '點擊已解鎖的回憶，可以再次閱讀。';
     }
   }
 
   function showMemory(memoryIndex) {
     const memory = memoryData[memoryIndex];
     if (!memory) return;
+
     if (!openedMemories.includes(memoryIndex)) openedMemories.push(memoryIndex);
     updateMemoryBoard();
+
     if (memoryLetterImage) { memoryLetterImage.src = memory.image; memoryLetterImage.alt = memory.title; }
     if (memoryLetterTitle) memoryLetterTitle.textContent = memory.title;
     if (memoryLetterDate) memoryLetterDate.textContent = memory.date;
     if (memoryLetterText) memoryLetterText.textContent = memory.text;
     if (memoryLetterKicker) memoryLetterKicker.textContent = `MEMORY ${String(memoryIndex + 1).padStart(2, '0')}`;
-    if (memoryLetterModal) { memoryLetterModal.classList.add('is-visible'); memoryLetterModal.setAttribute('aria-hidden', 'false'); }
+    
+    if (memoryLetterModal) {
+      memoryLetterModal.classList.add('is-visible');
+      memoryLetterModal.setAttribute('aria-hidden', 'false');
+    }
   }
 
   function closeMemoryLetter() {
@@ -147,16 +178,20 @@ document.addEventListener('DOMContentLoaded', function () {
   function openCapsule() {
     if (!capsuleMachine || isCapsuleOpening || memoryData.length === 0) return;
     isCapsuleOpening = true;
+
     let targetIndex;
     if (openedMemories.length >= memoryData.length) {
       targetIndex = Math.floor(Math.random() * memoryData.length);
     } else {
-      const unopenedIndexes = memoryData.map(function (_, index) { return index; }).filter(function (index) { return !openedMemories.includes(index); });
+      const unopenedIndexes = memoryData.map(function (_, index) { return index; })
+        .filter(function (index) { return !openedMemories.includes(index); });
       targetIndex = unopenedIndexes[Math.floor(Math.random() * unopenedIndexes.length)];
     }
+
     capsuleMachine.classList.remove('is-spinning');
     void capsuleMachine.offsetWidth;
     capsuleMachine.classList.add('is-spinning');
+
     setTimeout(function () {
       capsuleMachine.classList.remove('is-spinning');
       isCapsuleOpening = false;
@@ -176,6 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (machineHandle) machineHandle.addEventListener('click', openCapsule);
+  
   memorySlots.forEach(function (slot) {
     slot.addEventListener('click', function () {
       const memoryIndex = Number(slot.dataset.memoryId);
@@ -186,10 +222,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+
   if (memoryLetterClose) memoryLetterClose.addEventListener('click', closeMemoryLetter);
   if (memoryLetterBackdrop) memoryLetterBackdrop.addEventListener('click', closeMemoryLetter);
 
-  /* 第三章 */
+  /* =====================================================
+     第三章：18 歲生日願望
+  ===================================================== */
+
   const goWishButton = document.getElementById('goWishButton');
   const wishChapter = document.getElementById('wishChapter');
   const wishInput = document.getElementById('wishInput');
@@ -201,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const wishNote = document.getElementById('wishNote');
   const writeAnotherWish = document.getElementById('writeAnotherWish');
   const wishStyles = document.querySelectorAll('.wish-style');
+
   let selectedWishStyle = 'heart';
   let selectedWishSymbol = '♥';
   let isWishLaunching = false;
@@ -216,10 +257,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   wishStyles.forEach(function (styleButton) {
     styleButton.addEventListener('click', function () {
+      if (isWishLaunching) return;
+      
       wishStyles.forEach(function (button) { button.classList.remove('is-selected'); });
       styleButton.classList.add('is-selected');
+      
       selectedWishStyle = styleButton.dataset.style || 'heart';
       selectedWishSymbol = styleButton.dataset.symbol || '♥';
+      
       if (wishBalloonPreview) {
         wishBalloonPreview.className = `wish-balloon-preview balloon-${selectedWishStyle}`;
         const symbol = wishBalloonPreview.querySelector('.preview-symbol');
@@ -241,14 +286,18 @@ document.addEventListener('DOMContentLoaded', function () {
     releaseWishButton.addEventListener('click', function () {
       const wish = wishInput.value.trim();
       if (!wish || isWishLaunching) { wishInput.focus(); return; }
+
       isWishLaunching = true;
       releaseWishButton.disabled = true;
       wishInput.disabled = true;
+
       wishBalloonPreview.classList.remove('is-launching');
       void wishBalloonPreview.offsetWidth;
       wishBalloonPreview.classList.add('is-launching');
+
       if (wishNote) wishNote.textContent = '願望正在飛往 18 歲的星空……';
       try { localStorage.setItem('birthday-wish-18', wish); } catch (error) { console.warn('無法儲存', error); }
+
       setTimeout(function () {
         if (wishResult) wishResult.classList.add('is-visible');
         if (wishNote) wishNote.textContent = '你的願望已經被好好收藏。';
@@ -265,12 +314,102 @@ document.addEventListener('DOMContentLoaded', function () {
       if (wishBalloonPreview) wishBalloonPreview.className = `wish-balloon-preview balloon-${selectedWishStyle}`;
       if (releaseWishButton) releaseWishButton.disabled = true;
       if (wishNote) wishNote.textContent = '願望會被好好收藏在這片天空裡。';
+      
       isWishLaunching = false;
       if (wishInput) wishInput.focus();
     });
   }
 
-  /* 共用 & 初始化 */
+  /* =====================================================
+     第四章：幸運籤與信
+  ===================================================== */
+
+  const goFortuneButton = document.getElementById('goFortuneButton');
+  const fortuneChapter = document.getElementById('fortuneChapter');
+  const drawFortuneButton = document.getElementById('drawFortuneButton');
+  const sticksContainer = document.getElementById('sticksContainer');
+  const fortuneCard = document.getElementById('fortuneCard');
+  const fortuneCardTitle = document.getElementById('fortuneCardTitle');
+  const fortuneCardText = document.getElementById('fortuneCardText');
+  const drawnCountText = document.getElementById('drawnCount');
+  const historySlots = [
+    document.getElementById('history-0'),
+    document.getElementById('history-1'),
+    document.getElementById('history-2')
+  ];
+
+  const fortuneData = [
+    { title: '成績 <span>up up</span>', text: '願每一份認真複習都有回報，成績一路 up up！' },
+    { title: '越來越可愛', text: '願你繼續閃閃發光，每一天都比昨天更可愛、更快樂。' },
+    { title: '財源滾滾', text: '18 歲的你，錢包和快樂都滿滿！' }
+  ];
+
+  let drawnFortunes = [];
+  let isDrawingFortune = false;
+
+  if (goFortuneButton && fortuneChapter) {
+    goFortuneButton.addEventListener('click', function () {
+      fortuneChapter.style.display = 'block';
+      setTimeout(function () {
+        fortuneChapter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    });
+  }
+
+  if (drawFortuneButton) {
+    drawFortuneButton.addEventListener('click', function () {
+      if (isDrawingFortune || drawnFortunes.length >= 3) return;
+      
+      isDrawingFortune = true;
+      drawFortuneButton.disabled = true;
+      sticksContainer.classList.add('is-shaking');
+
+      setTimeout(function () {
+        sticksContainer.classList.remove('is-shaking');
+        
+        // 隨機抽取一支未抽過的籤
+        const availableIndexes = fortuneData.map((_, i) => i).filter(i => !drawnFortunes.includes(i));
+        const randomIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+        const fortune = fortuneData[randomIndex];
+        
+        drawnFortunes.push(randomIndex);
+
+        // 更新卡片內容
+        fortuneCardTitle.innerHTML = fortune.title;
+        fortuneCardText.textContent = fortune.text;
+
+        // 更新數量文字
+        drawnCountText.textContent = String(drawnFortunes.length).padStart(2, '0');
+
+        // 更新下方歷史格子
+        const slot = historySlots[drawnFortunes.length - 1];
+        if (slot) {
+          slot.classList.add('is-filled');
+          slot.textContent = fortuneData[randomIndex].title.replace(/<[^>]+>/g, '');
+        }
+
+        // 更新按鈕狀態
+        if (drawnFortunes.length >= 3) {
+          drawFortuneButton.textContent = '已抽完所有幸運籤';
+        } else {
+          drawFortuneButton.textContent = `正在抽第 ${drawnFortunes.length + 1} 支`;
+          drawFortuneButton.disabled = false;
+        }
+
+        // 觸發卡片翻轉動畫
+        fortuneCard.classList.remove('is-flipping');
+        void fortuneCard.offsetWidth;
+        fortuneCard.classList.add('is-flipping');
+
+        isDrawingFortune = false;
+      }, 800);
+    });
+  }
+
+  /* =====================================================
+     共用 & 初始化
+  ===================================================== */
+
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
     if (magazineModal && magazineModal.classList.contains('is-visible')) closeInvitation();
@@ -279,6 +418,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (chapterTwo) chapterTwo.style.display = 'none';
   if (wishChapter) wishChapter.style.display = 'none';
+  if (fortuneChapter) fortuneChapter.style.display = 'none';
   if (releaseWishButton) releaseWishButton.disabled = true;
 
   updateMemoryBoard();
