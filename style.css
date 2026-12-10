@@ -948,3 +948,15 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+/* 讓連結維持按鈕外觀 */
+.go-fortune-button {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 連結指定第四章時，直接顯示抽籤頁面 */
+.fortune-chapter:target {
+  display: block !important;
+  visibility: visible !important;
+}
