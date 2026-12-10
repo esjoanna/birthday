@@ -960,3 +960,144 @@ button:focus-visible {
   display: block !important;
   visibility: visible !important;
 }
+/* =====================================================
+   第五章：最後的一封信
+===================================================== */
+
+/* 前往信件的按鈕 */
+.letter-navigation {
+  text-align: center;
+  margin-top: 50px;
+  padding-bottom: 20px;
+}
+
+.go-letter-button {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid #8a6b57;
+  padding: 14px 30px;
+  color: #574438;
+  background: transparent;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  transition: 0.3s ease;
+}
+
+.go-letter-button:hover {
+  background: #574438;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* 信件頁面本體 */
+.letter-chapter {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: #eae0d5; /* 溫暖的信封底色 */
+  background-image: radial-gradient(#d4c5b7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 藉由網址 #letterChapter 顯示信件 */
+.letter-chapter:target {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 信封信紙容器 */
+.letter-envelope {
+  width: min(700px, 95vw);
+  position: relative;
+  animation: letter-fade-in 1.2s ease both;
+}
+
+/* 信紙樣式 */
+.letter-paper {
+  position: relative;
+  background: #fffaf2;
+  padding: 60px clamp(30px, 8vw, 80px);
+  box-shadow: 
+    0 20px 50px rgba(90, 70, 50, 0.15),
+    0 0 0 1px rgba(200, 180, 160, 0.3);
+  color: #4a3b32;
+}
+
+/* 信紙上的裝飾線 */
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 100%;
+  background: rgba(200, 180, 160, 0.2);
+  z-index: 0;
+}
+
+.letter-header {
+  position: relative;
+  z-index: 1;
+  text-align: right;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #e0d4c8;
+  padding-bottom: 15px;
+}
+
+.letter-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #9c8270;
+}
+
+.letter-paper h2 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 500;
+  color: #573b4c;
+  margin-bottom: 30px;
+}
+
+.letter-body {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  line-height: 2.2;
+  color: #5a4a41;
+}
+
+.letter-body p {
+  margin-bottom: 20px;
+  text-indent: 2em; /* 首行縮排 */
+}
+
+.letter-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 60px;
+  text-align: right;
+  font-size: 15px;
+  color: #5a4a41;
+}
+
+.letter-footer .signature {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  color: #573b4c;
+  margin-top: 10px;
+}
+
+/* 進入信件的淡入動畫 */
+@keyframes letter-fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .letter-chapter { padding: 40px 15px; }
+  .letter-paper { padding: 40px 25px; }
+  .letter-body { font-size: 14px; line-height: 2; }
+}
