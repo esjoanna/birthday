@@ -4,529 +4,184 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>王韋琳的生日特刊</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="./style.css?v=21">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
 
-  <!-- 第一章：生日邀請函 -->
+  <!-- 第一章 -->
   <main class="invitation-page" id="invitationPage">
-
     <header class="topbar">
       <div class="club-name">The Birthday Club</div>
       <div class="edition-number">No. 01 / Invitation</div>
     </header>
-
     <section class="hero">
       <div class="overline">A Private Invitation</div>
-
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope">
-
-          <div class="envelope-letter">
-            <div class="preview-paper">
-              <span>FOR YOU</span>
-            </div>
-          </div>
-
+          <div class="envelope-letter"><div class="preview-paper"><span>FOR YOU</span></div></div>
           <div class="envelope-body">
-            <div class="envelope-left-fold"></div>
-            <div class="envelope-right-fold"></div>
-            <div class="envelope-bottom-fold"></div>
-            <div class="envelope-texture"></div>
+            <div class="envelope-left-fold"></div><div class="envelope-right-fold"></div>
+            <div class="envelope-bottom-fold"></div><div class="envelope-texture"></div>
           </div>
-
           <div class="envelope-flap" id="envelopeFlap">
-            <div class="flap-front"></div>
-            <div class="flap-back"></div>
+            <div class="flap-front"></div><div class="flap-back"></div>
           </div>
-
-          <button
-            class="wax-seal"
-            id="waxSeal"
-            type="button"
-            aria-label="打開生日邀請函"
-          >
-            <img src="wailin.jpg" alt="王韋琳童年照片">
-            <span>W · L</span>
+          <button class="wax-seal" id="waxSeal" type="button" aria-label="打開生日邀請函">
+            <img src="wailin.jpg" alt="王韋琳童年照片"><span>W · L</span>
           </button>
-
-          <div class="envelope-label">
-            Private Correspondence
-          </div>
+          <div class="envelope-label">Private Correspondence</div>
         </div>
       </div>
-
       <div class="main-title">
-        <h1>
-          一份只為「王韋琳」
-          <br>
-          發行的生日特刊
-        </h1>
+        <h1>一份只為「王韋琳」<br>發行的生日特刊</h1>
         <p>A SPECIAL EDITION JUST FOR YOU</p>
       </div>
-
-      <button
-        class="open-gift-button"
-        id="openGiftButton"
-        type="button"
-      >
-        拆開這份禮物 →
-      </button>
-
+      <button class="open-gift-button" id="openGiftButton" type="button">拆開這份禮物 →</button>
       <div class="hint">TAP THE SEAL TO BEGIN</div>
     </section>
   </main>
 
-
-  <!-- 第一章：生日特刊 -->
-  <section
-    class="magazine-modal"
-    id="magazineModal"
-    aria-hidden="true"
-  >
+  <!-- 第一章：特刊 Modal -->
+  <section class="magazine-modal" id="magazineModal" aria-hidden="true">
     <div class="modal-backdrop"></div>
-
-    <div
-      class="magazine-card"
-      role="dialog"
-      aria-label="王韋琳的生日特刊"
-    >
+    <div class="magazine-card" role="dialog" aria-label="王韋琳的生日特刊">
       <div class="magazine-cover">
-
-        <div class="magazine-topline">
-          ✦ HEY, BIRTHDAY GIRL! ✦
-        </div>
-
+        <div class="magazine-topline">✦ HEY, BIRTHDAY GIRL! ✦</div>
         <div class="magazine-title">
-          <span class="happy-letter navy-letter">H</span>
-          <span class="happy-letter blue-letter">A</span>
-          <span class="happy-letter cream-letter">P</span>
-          <span class="happy-letter navy-letter">P</span>
-          <span class="happy-letter blue-letter">Y</span>
-          <span class="birthday-word">birthday!</span>
+          <span class="happy-letter navy-letter">H</span><span class="happy-letter blue-letter">A</span>
+          <span class="happy-letter cream-letter">P</span><span class="happy-letter navy-letter">P</span>
+          <span class="happy-letter blue-letter">Y</span><span class="birthday-word">birthday!</span>
         </div>
-
         <div class="big-eighteen">18</div>
-
-        <div class="balloon balloon-one">
-          <span>18</span>
-        </div>
-
-        <div class="balloon balloon-two">
-          <span>★</span>
-        </div>
-
+        <div class="balloon balloon-one"><span>18</span></div>
+        <div class="balloon balloon-two"><span>★</span></div>
         <div class="sticker-label">BEAUTIFUL GIRL</div>
-
-        <div class="sticker-badge">
-          ORIGINAL
-          <strong>18</strong>
-          LIMITED
-        </div>
-
-        <div class="date-card">
-          <span>BIRTHDAY</span>
-          <strong>18</strong>
-        </div>
-
-        <div class="star star-one">★</div>
-        <div class="star star-two">★</div>
-        <div class="star star-three">✦</div>
-
-        <div class="handwritten-text">
-          Still my favorite...
-        </div>
-
+        <div class="sticker-badge">ORIGINAL<strong>18</strong>LIMITED</div>
+        <div class="date-card"><span>BIRTHDAY</span><strong>18</strong></div>
+        <div class="star star-one">★</div><div class="star star-two">★</div><div class="star star-three">✦</div>
+        <div class="handwritten-text">Still my favorite...</div>
         <div class="portrait-frame">
           <img src="wailin.jpg" alt="王韋琳童年照片">
-          <div class="party-hat">🎉</div>
-          <div class="portrait-tag">MY BABY</div>
+          <div class="party-hat">🎉</div><div class="portrait-tag">MY BABY</div>
         </div>
-
-        <button
-          class="birthday-candle"
-          id="birthdayCandle"
-          type="button"
-          aria-label="熄滅生日蠟燭"
-        >
-          <span class="flame"></span>
-          <span class="candle-stick"></span>
-          <span class="candle-base"></span>
+        <button class="birthday-candle" id="birthdayCandle" type="button" aria-label="熄滅生日蠟燭">
+          <span class="flame"></span><span class="candle-stick"></span><span class="candle-base"></span>
         </button>
-
-        <div class="wish-text" id="wishText">
-          MAKE A WISH
-        </div>
-
-        <div class="bottom-message">
-          給 我的寶貝
-        </div>
+        <div class="wish-text" id="wishText">MAKE A WISH</div>
+        <div class="bottom-message">給 我的寶貝</div>
       </div>
-
-      <button
-        class="next-chapter-button"
-        id="nextChapterButton"
-        type="button"
-      >
-        進入回憶扭蛋機 →
-      </button>
-
-      <button
-        class="close-magazine"
-        id="closeMagazine"
-        type="button"
-      >
-        關閉信件 ×
-      </button>
+      <button class="next-chapter-button" id="nextChapterButton" type="button">進入回憶扭蛋機 →</button>
+      <button class="close-magazine" id="closeMagazine" type="button">關閉信件 ×</button>
     </div>
   </section>
 
-
-  <!-- 第二章：粉色回憶扭蛋機 -->
+  <!-- 第二章：扭蛋機 -->
   <section class="chapter-two" id="chapterTwo">
-
     <header class="memory-header">
-      <div class="memory-small-title">
-        MEMORY CAPSULE · 02
-      </div>
-
+      <div class="memory-small-title">MEMORY CAPSULE · 02</div>
       <h2>轉出一顆屬於我們的回憶</h2>
-
-      <p>
-        每一顆扭蛋裡，都藏著一件只屬於我們的小事。
-      </p>
+      <p>每一顆扭蛋裡，都藏著一件只屬於我們的小事。</p>
     </header>
-
     <div class="memory-layout">
-
       <div class="capsule-machine-area">
         <div class="capsule-machine">
-
           <div class="machine-globe">
             <div class="globe-shine"></div>
-
-            <div class="capsule capsule-pink capsule-1">
-              <span>♡</span>
-            </div>
-
-            <div class="capsule capsule-yellow capsule-2">
-              <span>18</span>
-            </div>
-
-            <div class="capsule capsule-purple capsule-3">
-              <span>✦</span>
-            </div>
-
-            <div class="capsule capsule-blue capsule-4">
-              <span>★</span>
-            </div>
-
-            <div class="capsule capsule-coral capsule-5">
-              <span>1</span>
-            </div>
-
-            <div class="capsule capsule-rose capsule-6">
-              <span>♡</span>
-            </div>
+            <div class="capsule capsule-pink capsule-1"><span>♡</span></div>
+            <div class="capsule capsule-yellow capsule-2"><span>18</span></div>
+            <div class="capsule capsule-purple capsule-3"><span>✦</span></div>
+            <div class="capsule capsule-blue capsule-4"><span>★</span></div>
+            <div class="capsule capsule-coral capsule-5"><span>1</span></div>
+            <div class="capsule capsule-rose capsule-6"><span>♡</span></div>
           </div>
-
           <div class="machine-body">
             <div class="machine-decoration"></div>
-
-            <button
-              class="machine-handle"
-              id="machineHandle"
-              type="button"
-              aria-label="轉動扭蛋機"
-            >
-              <span>↻</span>
-            </button>
-
-            <div class="machine-handle-label">
-              TURN TO REMEMBER
-            </div>
-
-            <div class="machine-output">
-              <span>MEMORY</span>
-            </div>
+            <button class="machine-handle" id="machineHandle" type="button" aria-label="轉動扭蛋機"><span>↻</span></button>
+            <div class="machine-handle-label">TURN TO REMEMBER</div>
+            <div class="machine-output"><span>MEMORY</span></div>
           </div>
-
-          <div class="machine-base">
-            <span>♡</span>
-            <strong>MEMORY MACHINE</strong>
-            <span>♡</span>
-          </div>
+          <div class="machine-base"><span>♡</span><strong>MEMORY MACHINE</strong><span>♡</span></div>
         </div>
-
-        <p class="machine-hint">
-          TURN THE HANDLE TO RELEASE A MEMORY
-        </p>
+        <p class="machine-hint">TURN THE HANDLE TO RELEASE A MEMORY</p>
       </div>
-
       <div class="memory-board">
-
         <div class="board-top">
           <span>COLLECTION SHELF</span>
-          <strong>
-            <span id="openedCount">00</span> / 06
-          </strong>
+          <strong><span id="openedCount">00</span> / 06</strong>
         </div>
-
         <div class="memory-grid">
-          <button class="memory-slot" data-memory-id="0" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
-
-          <button class="memory-slot" data-memory-id="1" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
-
-          <button class="memory-slot" data-memory-id="2" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
-
-          <button class="memory-slot" data-memory-id="3" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
-
-          <button class="memory-slot" data-memory-id="4" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
-
-          <button class="memory-slot" data-memory-id="5" type="button">
-            <span>?</span>
-            <small>LOCKED</small>
-          </button>
+          <button class="memory-slot" data-memory-id="0" type="button"><span>?</span><small>LOCKED</small></button>
+          <button class="memory-slot" data-memory-id="1" type="button"><span>?</span><small>LOCKED</small></button>
+          <button class="memory-slot" data-memory-id="2" type="button"><span>?</span><small>LOCKED</small></button>
+          <button class="memory-slot" data-memory-id="3" type="button"><span>?</span><small>LOCKED</small></button>
+          <button class="memory-slot" data-memory-id="4" type="button"><span>?</span><small>LOCKED</small></button>
+          <button class="memory-slot" data-memory-id="5" type="button"><span>?</span><small>LOCKED</small></button>
         </div>
-
-        <div
-          class="empty-board-message"
-          id="emptyBoardMessage"
-        >
-          轉動扭蛋機，開始收藏我們的回憶。
-        </div>
+        <div class="empty-board-message" id="emptyBoardMessage">轉動扭蛋機，開始收藏我們的回憶。</div>
       </div>
     </div>
-
-    <button
-      class="go-wish-button"
-      id="goWishButton"
-      type="button"
-    >
-      寫下 18 歲的願望 →
-    </button>
+    <button class="go-wish-button" id="goWishButton" type="button">寫下 18 歲的願望 →</button>
   </section>
 
-
-  <!-- 第三章：18 歲生日願望 -->
-  <section
-    class="wish-chapter"
-    id="wishChapter"
-    aria-hidden="true"
-  >
-
+  <!-- 第三章：願望氣球 -->
+  <section class="wish-chapter" id="wishChapter">
     <header class="wish-header">
-      <div class="wish-kicker">
-        BIRTHDAY WISH POOL · 03
-      </div>
-
+      <div class="wish-kicker">BIRTHDAY WISH POOL · 03</div>
       <h2>把 18 歲的願望放飛</h2>
-
-      <p>
-        選一顆氣球，寫下你想送給未來的願望。
-      </p>
+      <p>選一顆氣球，寫下你想送給未來的願望。</p>
     </header>
-
     <div class="wish-layout">
-
       <div class="wish-sky">
-        <div class="sky-cloud cloud-one"></div>
-        <div class="sky-cloud cloud-two"></div>
-
-        <div class="sky-label">
-          WISHES IN THE SKY · 18
-        </div>
-
-        <div
-          class="wish-balloon-preview balloon-heart"
-          id="wishBalloonPreview"
-        >
+        <div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div>
+        <div class="sky-label">WISHES IN THE SKY · 18</div>
+        <div class="wish-balloon-preview balloon-heart" id="wishBalloonPreview">
           <span class="preview-symbol">♥</span>
-
-          <span class="preview-wish" id="previewWish">
-            你的願望
-          </span>
+          <span class="preview-wish" id="previewWish">你的願望</span>
         </div>
-
         <div class="sky-ground"></div>
       </div>
-
       <div class="wish-panel">
-
-        <div class="wish-step">
-          01 · 選擇你的氣球
-        </div>
-
+        <div class="wish-step">01 · 選擇你的氣球</div>
         <div class="wish-style-list">
-
-          <button
-            class="wish-style is-selected"
-            type="button"
-            data-style="heart"
-            data-symbol="♥"
-          >
-            <span class="style-icon">♥</span>
-            <small>愛心氣球</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="round"
-            data-symbol="●"
-          >
-            <span class="style-icon">●</span>
-            <small>圓形氣球</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="star"
-            data-symbol="★"
-          >
-            <span class="style-icon">★</span>
-            <small>星星氣球</small>
-          </button>
-
-          <button
-            class="wish-style"
-            type="button"
-            data-style="diamond"
-            data-symbol="◆"
-          >
-            <span class="style-icon">◆</span>
-            <small>菱形氣球</small>
-          </button>
+          <button class="wish-style is-selected" type="button" data-style="heart" data-symbol="♥"><span class="style-icon">♥</span><small>愛心氣球</small></button>
+          <button class="wish-style" type="button" data-style="round" data-symbol="●"><span class="style-icon">●</span><small>圓形氣球</small></button>
+          <button class="wish-style" type="button" data-style="star" data-symbol="★"><span class="style-icon">★</span><small>星星氣球</small></button>
+          <button class="wish-style" type="button" data-style="diamond" data-symbol="◆"><span class="style-icon">◆</span><small>菱形氣球</small></button>
         </div>
-
-        <div class="wish-step">
-          02 · 寫下 18 歲的願望
-        </div>
-
-        <textarea
-          class="wish-input"
-          id="wishInput"
-          maxlength="80"
-          placeholder="例如：希望新的 18 歲，可以一直做喜歡的事……"
-        ></textarea>
-
-        <div class="wish-counter">
-          <span id="wishCounter">0</span> / 80
-        </div>
-
-        <button
-          class="release-wish-button"
-          id="releaseWishButton"
-          type="button"
-          disabled
-        >
-          放飛願望，成為星星 →
-        </button>
-
-        <p class="wish-note" id="wishNote">
-          願望會被好好收藏在這片天空裡。
-        </p>
+        <div class="wish-step">02 · 寫下 18 歲的願望</div>
+        <textarea class="wish-input" id="wishInput" maxlength="80" placeholder="例如：希望新的 18 歲，可以一直做喜歡的事……"></textarea>
+        <div class="wish-counter"><span id="wishCounter">0</span> / 80</div>
+        <button class="release-wish-button" id="releaseWishButton" type="button" disabled>放飛願望，成為星星 →</button>
+        <p class="wish-note" id="wishNote">願望會被好好收藏在這片天空裡。</p>
       </div>
     </div>
-
     <div class="wish-result" id="wishResult">
       <span>18 YEARS OLD</span>
       <strong>你的願望已經飛上天空。</strong>
-
-      <p>
-        願 18 歲的你，勇敢、自由，成為你想成為的人。
-      </p>
-
-      <button id="writeAnotherWish" type="button">
-        再寫一個願望
-      </button>
+      <button id="writeAnotherWish" type="button">再寫一個願望</button>
     </div>
   </section>
 
-
-  <!-- 第二章：回憶信 -->
-  <div
-    class="memory-letter-modal"
-    id="memoryLetterModal"
-    aria-hidden="true"
-  >
+  <!-- 回憶信 Modal -->
+  <div class="memory-letter-modal" id="memoryLetterModal" aria-hidden="true">
     <div class="memory-letter-backdrop"></div>
-
     <article class="memory-letter-card">
-
-      <button
-        class="memory-letter-close"
-        id="memoryLetterClose"
-        type="button"
-        aria-label="關閉回憶信"
-      >
-        ×
-      </button>
-
-      <div class="memory-letter-image-wrap">
-        <img
-          id="memoryLetterImage"
-          src=""
-          alt="回憶照片"
-        >
-      </div>
-
+      <button class="memory-letter-close" id="memoryLetterClose" type="button" aria-label="關閉回憶信">×</button>
+      <div class="memory-letter-image-wrap"><img id="memoryLetterImage" src="" alt="回憶照片"></div>
       <div class="memory-letter-content">
-        <div
-          class="memory-letter-kicker"
-          id="memoryLetterKicker"
-        >
-          MEMORY 01
-        </div>
-
+        <div class="memory-letter-kicker" id="memoryLetterKicker">MEMORY 01</div>
         <h3 id="memoryLetterTitle">回憶標題</h3>
-
-        <div
-          class="memory-letter-date"
-          id="memoryLetterDate"
-        >
-          2025.09.28
-        </div>
-
+        <div class="memory-letter-date" id="memoryLetterDate">2025.09.28</div>
         <div class="memory-letter-line"></div>
-
-        <p id="memoryLetterText">
-          這裡會顯示你的回憶內容。
-        </p>
-
-        <div class="memory-letter-footer">
-          WITH LOVE · W.L.
-        </div>
+        <p id="memoryLetterText">這裡會顯示你的回憶內容。</p>
+        <div class="memory-letter-footer">WITH LOVE · W.L.</div>
       </div>
     </article>
   </div>
 
-  <script src="./script.js?v=21"></script>
+  <script src="./script.js"></script>
 </body>
 </html>
