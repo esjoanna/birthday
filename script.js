@@ -422,4 +422,48 @@ document.addEventListener('DOMContentLoaded', function () {
   if (releaseWishButton) releaseWishButton.disabled = true;
 
   updateMemoryBoard();
+    /* =====================================================
+     第五章：包裝禮物預覽
+  ===================================================== */
+  const optionBtns = document.querySelectorAll('.option-btn');
+  const previewBox = document.getElementById('previewBox');
+  const previewRibbonV = document.getElementById('previewRibbonV');
+  const previewRibbonH = document.getElementById('previewRibbonH');
+  const previewSticker = document.getElementById('previewSticker');
+
+  if (optionBtns.length > 0) {
+    optionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.type;
+        const value = btn.dataset.value;
+
+        // 移除同組的 active
+        document.querySelectorAll(`.option-btn[data-type="${type}"]`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // 更新樣式
+        if (type === 'paper') {
+          previewBox.style.setProperty('--box-color', value);
+        } else if (type === 'ribbon') {
+          previewRibbonV.style.setProperty('--ribbon-color', value);
+          previewRibbonH.style.setProperty('--ribbon-color', value);
+        } else if (type === 'sticker') {
+          previewSticker.textContent = value;
+        }
+      });
+    });
+  }
+
+  /* =====================================================
+     第六章：打開信封
+  ===================================================== */
+  const letterChapter = document.getElementById('letterChapter');
+  const finalEnvelopeWrapper = document.getElementById('finalEnvelopeWrapper');
+
+  if (finalEnvelopeWrapper && letterChapter) {
+    finalEnvelopeWrapper.addEventListener('click', () => {
+      letterChapter.classList.add('is-open');
+    });
+  }
+
 });
