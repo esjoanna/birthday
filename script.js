@@ -453,28 +453,17 @@ document.addEventListener('DOMContentLoaded', function () {
   let isWishLaunching = false;
 
   if (goWishButton && wishChapter) {
-    goWishButton.addEventListener('click', function (event) {
-      event.preventDefault();
-  
-      wishChapter.classList.add('wish-open');
+    goWishButton.addEventListener('click', function () {
       wishChapter.style.display = 'block';
-      wishChapter.setAttribute('aria-hidden', 'false');
-  
-      document.body.style.overflow = '';
-  
+
       setTimeout(function () {
-        const targetTop =
-          wishChapter.getBoundingClientRect().top +
-          window.pageYOffset;
-  
-        window.scrollTo({
-          top: targetTop,
-          behavior: 'smooth'
+        wishChapter.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
         });
-      }, 120);
+      }, 100);
     });
   }
-
 
   wishStyles.forEach(function (styleButton) {
     styleButton.addEventListener('click', function () {
@@ -639,12 +628,205 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (wishChapter) {
-    wishChapter.classList.remove('wish-open');
-    wishChapter.setAttribute('aria-hidden', 'true');
+    wishChapter.style.display = 'none';
   }
+
   if (releaseWishButton) {
     releaseWishButton.disabled = true;
   }
 
   updateMemoryBoard();
+  /* =====================================================
+     第三章：18 歲願望氣球
+  ===================================================== */
+
+  (function initWishChapter() {
+    const goWishButton =
+      document.getElementById('goWishButton');
+
+    const wishChapter =
+      document.getElementById('wishChapter');
+
+    const wishInput =
+      document.getElementById('wishInput');
+
+    const wishCounter =
+      document.getElementById('wishCounter');
+
+    const wishBalloon =
+      document.getElementById('wishBalloonPreview');
+
+    const previewWish =
+      document.getElementById('previewWish');
+
+    const releaseButton =
+      document.getElementById('releaseWishButton');
+
+    const wishResult =
+      document.getElementById('wishResult');
+
+    const wishNote =
+      document.getElementById('wishNote');
+
+    const writeAnotherWish =
+      document.getElementById('writeAnotherWish');
+
+    const styleButtons =
+      document.querySelectorAll('.wish-style');
+
+    if (!wishChapter || !wishInput || !wishBalloon) {
+      return;
+    }
+
+    let selectedStyle = 'heart';
+    let selectedSymbol = '♥';
+    let isLaunching = false;
+
+    /* 從扭蛋機前往願望氣球 */
+    if (goWishButton) {
+      goWishButton.addEventListener('click', function () {
+        wishChapter.style.display = 'block';
+
+        setTimeout(function () {
+          wishChapter.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }, 100);
+      });
+    }
+
+    /* 選擇氣球 */
+    styleButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (isLaunching) return;
+
+        styleButtons.forEach(function (item) {
+          item.classList.remove('is-selected');
+        });
+
+        button.classList.add('is-selected');
+
+        selectedStyle =
+          button.dataset.style || 'heart';
+
+        selectedSymbol =
+          button.dataset.symbol || '♥';
+
+        wishBalloon.className =
+          `wish-balloon balloon-${selectedStyle}`;
+
+        const symbol =
+          wishBalloon.querySelector('.preview-symbol');
+
+        if (symbol) {
+          symbol.textContent = selectedSymbol;
+        }
+      });
+    });
+
+    /* 願望即時預覽 */
+    wishInput.addEventListener('input', function () {
+      const value = wishInput.value.trim();
+
+      if (wishCounter) {
+        wishCounter.textContent =
+          String(wishInput.value.length);
+      }
+
+      if (previewWish) {
+        previewWish.textContent =
+          value || '你的願望';
+      }
+
+      if (releaseButton) {
+        releaseButton.disabled =
+          value.length === 0 || isLaunching;
+      }
+    });
+
+    /* 放飛願望 */
+    if (releaseButton) {
+      releaseButton.addEventListener('click', function () {
+        const wish = wishInput.value.trim();
+
+        if (!wish || isLaunching) {
+          wishInput.focus();
+          return;
+        }
+
+        isLaunching = true;
+
+        releaseButton.disabled = true;
+        wishInput.disabled = true;
+
+        wishBalloon.classList.remove('is-launching');
+
+        /* 重新播放動畫 */
+        void wishBalloon.offsetWidth;
+
+        wishBalloon.classList.add('is-launching');
+
+        if (wishNote) {
+          wishNote.textContent =
+            '願望正在飛往 18 歲的星空……';
+        }
+
+        try {
+          localStorage.setItem(
+            'birthday-wish-18',
+            wish
+          );
+        } catch (error) {
+          console.warn('目前無法儲存願望。', error);
+        }
+
+        setTimeout(function () {
+          if (wishResult) {
+            wishResult.classList.add('is-visible');
+          }
+
+          if (wishNote) {
+            wishNote.textContent =
+              '你的願望已經被好好收藏。';
+          }
+        }, 1850);
+      });
+    }
+
+    /* 再寫一個願望 */
+    if (writeAnotherWish) {
+      writeAnotherWish.addEventListener('click', function () {
+        if (wishResult) {
+          wishResult.classList.remove('is-visible');
+        }
+
+        wishInput.value = '';
+        wishInput.disabled = false;
+
+        if (wishCounter) {
+          wishCounter.textContent = '0';
+        }
+
+        if (previewWish) {
+          previewWish.textContent = '你的願望';
+        }
+
+        wishBalloon.className =
+          `wish-balloon balloon-${selectedStyle}`;
+
+        if (releaseButton) {
+          releaseButton.disabled = true;
+        }
+
+        if (wishNote) {
+          wishNote.textContent =
+            '願望會被好好收藏在這片天空裡。';
+        }
+
+        isLaunching = false;
+        wishInput.focus();
+      });
+    }
+  })();
 });
