@@ -339,9 +339,9 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
 
   const fortuneData = [
-    { title: '成績 <span>up up</span>', text: '願每一份認真複習都有回報，成績一路 up up！' },
-    { title: '越來越可愛', text: '願你繼續閃閃發光，每一天都比昨天更可愛、更快樂。' },
-    { title: '財源滾滾', text: '18 歲的你，錢包和快樂都滿滿！' }
+    { title: '籤號一', text: '願每一份認真複習都有回報，成績一路 up up！' },
+    { title: '籤號二', text: '祝你在成為一個井井有條的大人之前，多擁有一些勇敢!' },
+    { title: '籤號三', text: '希望你一年比一年自由開心，遇到很多個對你好的人，臭魚爛蝦統統滾開，18歲以幸福開始！' }
   ];
 
   let drawnFortunes = [];
